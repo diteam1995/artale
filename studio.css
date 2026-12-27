@@ -1,0 +1,32 @@
+[hidden]{display:none!important}
+:root{--green:#196954;--ink:#193934;--muted:#546d68;--pale:#dcf3e9;--line:#d9e6e3;--bg:#f1f6f5;--radius:16px}
+body{font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{height:72px;padding:0 5%}nav{justify-content:flex-end}.brand{font-size:20px;letter-spacing:0}
+.nav{font-size:15px;padding:10px 18px}.nav:hover,.mini:hover,.pick-row:hover,.chosen{background:var(--pale)}
+main{padding:20px 4% 64px}h1{font-size:25px}summary{cursor:pointer;font-weight:600}.saved-plans.box{padding:13px 20px;margin-bottom:16px}#plan-count{font:14px monospace;color:var(--green)}
+.workspace{gap:18px;grid-template-columns:290px minmax(0,1fr)}
+#config,.box,.result-summary{padding:20px}
+#config label,label,.primary,.secondary,.mini,.solution-switch button,.equipment-table,.equipment-table th,.metric span,.tabs button,.weapon-edit,.check,.field-caption,.catalog-item p,.small,.budget-summary{font-size:14px}
+input:not([type=checkbox]),select{font-size:16px;min-width:0;color:var(--ink);padding:8px 10px;border-radius:8px}
+input:focus,select:focus{outline:2px solid #42b89a}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23196954' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:30px}
+#config label{margin-bottom:10px}#config hr{margin:16px 0}.primary{justify-content:center;border-radius:9px}#config .primary{position:sticky;bottom:10px;z-index:2}
+.weapon-panel{background:linear-gradient(112deg,#113932,#205847);color:white;grid-template-columns:86px 1fr auto;padding:18px 22px;gap:12px;margin-bottom:16px}
+.weapon-art{height:86px;grid-row:auto;background:#ffffff14;border:1px solid #ffffff35;border-radius:20px}.weapon-art img{max-height:68px;filter:drop-shadow(2px 5px 4px #102c28)}
+.weapon-detail .eyebrow,.weapon-stats,.metric small,.result-summary>.section-heading>.muted{display:none}
+.weapon-detail p,.weapon-edit label,.weapon-edit summary{color:#c6e7dc;font-size:14px;margin:0}.weapon-detail h2{cursor:pointer}
+.weapon-edit .fields{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px}.weapon-edit label{margin:0}.weapon-panel>.secondary{grid-column:auto;justify-self:end}
+.growth-panel{color:var(--ink);background:white}.metrics{margin:8px 0}.metric b{font-size:28px}.solution-switch{margin-bottom:10px;overflow:auto}.solution-switch button{white-space:nowrap}.budget-summary{margin:8px 0}.result-summary .fine:empty{display:none}
+.equipment-table{display:table}.equipment-table td{padding:8px 4px}.equipment-table td:last-child{max-width:none;width:185px}.gear-price{width:154px;text-align:right}.item-note,.fine{font-size:13px}.history{background:none;border:none;text-align:left;color:var(--ink);padding:0;font-weight:600;font-size:16px}.history:hover,#weapon-name:hover{text-decoration:underline}
+#result-detail{overflow:auto}.catalog-item{position:relative}.quote{float:right}.catalog-item .item-cell{min-height:56px}.catalog-item p{margin:6px 0}.catalog-actions{margin:10px 0}.catalog-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+#market .primary,.upload{width:auto;margin:0;cursor:pointer}.tools,.prices,.pair,#entry,#queue form{display:grid;gap:12px;align-items:center}.prices{grid-template-columns:280px minmax(0,1fr);align-items:start}.prices>*{min-width:0}.tools{grid-template-columns:120px minmax(140px,320px) auto auto;justify-content:start}
+#preview{width:100%;max-width:720px;touch-action:none;cursor:crosshair}#state,#raw{font-size:14px;color:var(--muted);margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tape{margin:16px 0}#matches{height:55vh;overflow:auto}#matches button{font-size:14px}.pair,#entry{grid-template-columns:1fr 1fr;margin:14px 0}.pair>div{background:#eaf6f1;border-radius:12px;padding:16px;font-size:14px}.pair strong{display:block;font-size:clamp(18px,2vw,26px);overflow-wrap:anywhere}.line{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}.line span{flex:1;overflow-wrap:anywhere}.line small{display:block;color:var(--muted)}
+#queue form{margin:12px 0;padding:10px;background:var(--bg);grid-template-columns:2fr 100px 1.4fr 2fr 1.5fr}#queue small{grid-column:1/-2;overflow-wrap:anywhere}
+@media(max-width:1150px){.equipment-table{display:block}.equipment-table td:last-child{min-width:104px}.workspace{grid-template-columns:250px minmax(0,1fr)}.weapon-edit .fields{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){header{height:auto;flex-direction:column;padding:12px 2% 0;gap:10px}nav{gap:0;justify-content:center;width:100%}.nav{padding:12px 9px;font-size:14px}.workspace,.prices,#queue form,#entry{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1.5fr}.tools>*{text-align:center}#matches{height:120px}.weapon-panel{padding:14px;grid-template-columns:60px minmax(0,1fr) auto}.weapon-art{height:60px}.weapon-art img{max-width:50px;max-height:50px}.weapon-detail h2{font-size:19px}.weapon-detail p{font-size:12px}.metric b{font-size:23px}.pair>div{padding:10px}.box,.result-summary{padding:14px}.equipment-table td:last-child .mini{font-size:14px}.equipment-table .item-name{font-size:15px;min-width:90px}.equipment-table td:last-child{min-width:110px}.equipment-table td{padding:8px}.section-heading.spread{flex-wrap:wrap}.weapon-edit .fields{grid-template-columns:repeat(2,1fr)}#queue small{grid-column:auto}}
+.metric:nth-child(2) small{display:inline;color:var(--muted);font-size:16px}
+#weapon-stats{display:inline-flex;margin:0}#weapon-stats span:not(:last-child){display:none}#weapon-stats span:last-child,#weapon-stats span b{color:#c6e7dc;font-size:14px;display:inline;padding:0;border:0;margin:0 4px}
+#config .primary{position:static}#config .section-heading{margin-bottom:6px}#config label{margin-bottom:6px}#config .fields{gap:8px}#config hr{margin:10px 0}
+@media(min-width:851px){#config{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+
