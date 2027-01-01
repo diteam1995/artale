@@ -35,9 +35,12 @@ export function marketUI(items,records,norm,esc,icon,toast){
  let selected='',stream,worker,timer,epoch=0,seen=new Set(),crop,start
  root.innerHTML=`<div class="section-heading spread"><h1>拍卖行情</h1><button id="record" class="primary">● 开始录制</button></div>
  <div class="box tape">
- <div class="tools"><select id="kind" aria-label="画面类型"><option>成交</option><option>挂牌</option></select><input id="fallback" list="names" placeholder="单品页可指定装备" aria-label="画面装备"><label class="secondary upload">导入截图<input type="file" id="file" accept="image/*" hidden></label><button id="reset" class="mini" hidden>重置选区</button></div>
+ <div class="tools"><select id="kind" aria-label="画面类型"><option>成交</option><option>挂牌</option></select><input id="fallback" list="names" placeholder="单品页可指定装备" aria-label="画面装备"><label class="secondary upload">导入截图<input type="file" id="file" accept="image/*" hidden></label></div>
  <p id="state" role="status">选择成交或挂牌，再共享游戏窗口。仅本机识别，不保存视频。</p>
- <video id="screen" muted playsinline hidden></video><canvas id="preview" hidden></canvas>
+ <div id="capture" hidden>
+ <div id="surface"><video id="screen" muted playsinline disablepictureinpicture></video><canvas id="still" hidden></canvas><div id="selection" hidden></div></div>
+ <div class="read-tools"><button class="primary" id="read-now">刷新识别</button><button id="reset" class="secondary">重置选区</button>
+ <label id="auto-label" class="check"><input type="checkbox" id="auto-read" checked>自动识别</label><small>拖选列表，松开即识别</small></div></div>
  <details id="ocr" hidden><summary>识别原文</summary><pre id="raw"></pre></details>
  <div id="queue"></div><button id="accept" class="primary" hidden>确认保存全部</button></div>
  <datalist id="names">${items.map(i=>`<option value="${esc(i.name)}">`).join('')}</datalist>
@@ -60,7 +63,7 @@ export function marketUI(items,records,norm,esc,icon,toast){
   let last=k=>{const r=a.find(x=>label(x)===k);return `<div>${k==='挂牌'?'最近采集挂牌':'最近成交'}<strong>${r?money(r.price):'—'}</strong><small>${esc(r?.date.replace('T',' ')||'暂无记录')}</small></div>`}
   $('quotes').innerHTML=`<h2>${esc(selected)} · 枫币</h2><div class="pair">${last('挂牌')}${last('成交')}</div>`
   $('entry').innerHTML=form({name:selected,kind:'成交',date:stamp()})+'<input name="note" placeholder="备注"><button class="primary">保存</button>'
-  $('history').innerHTML=a.map(r=>`<article class="line"><span>${label(r)} · ${esc(r.date.replace('T',' '))}<small>${esc(r.stats)} ${esc(r.note)}</small></span><b>${money(r.price)}</b><button class="mini danger" data-del="${esc(r.id)}">删除</button></article>`).join('')||'<p class="empty">还没有价格记录</p>'
+  $('history').innerHTML=a.map(r=>`<article class="line"><span>${label(r)} · ${esc(r.date.replace('T',' '))}<small>${esc(r.stats)} ${esc(r.note)}</small></span><b>${money(r.price)}</b><button class="mini" data-mesos="${r.price}">换算</button><button class="mini danger" data-del="${esc(r.id)}">删除</button></article>`).join('')||'<p class="empty">还没有价格记录</p>'
   list()
  }
  function persist(next){
@@ -89,79 +92,162 @@ export function marketUI(items,records,norm,esc,icon,toast){
   let f=document.createElement('form')
   f.innerHTML=form(r)+'<small>'+esc(r.raw)+'</small><button class="mini danger" type="button">忽略</button>'
   f.onsubmit=e=>e.preventDefault()
-  f.querySelector('button').onclick=()=>{f.remove();$('accept').hidden=!$('queue').children.length}
-  $('queue').append(f);$('accept').hidden=false
+  f.querySelector('button').onclick=()=>{seen.delete(key);f.remove();$('accept').hidden=!$('queue').children.length}
+  $('queue').prepend(f);$('accept').hidden=false
  }
- const canvas=$('preview'),video=$('screen'),status=t=>$('state').textContent=t
+ const panel=$('capture'), video=$('screen'), still=$('still'), box=$('selection')
+ const status=t=>$('state').textContent=t
+ let revision=0, busy=false, pending=false, previous='', ready=false, scriptLoad
+ const thumb=document.createElement('canvas')
+ thumb.width=128;thumb.height=64
+ const tiny=thumb.getContext('2d',{willReadFrequently:true})
+ function loadEngine(){
+  if(worker)return worker
+  const base=new URL('.',location.href).href
+  scriptLoad??=new Promise((resolve,reject)=>{
+   const tag=document.createElement('script')
+   tag.src=base+'tesseract.min.js'
+   tag.onload=resolve;tag.onerror=reject;document.head.append(tag)
+  })
+  worker=scriptLoad.then(()=>Tesseract.createWorker(['chi_tra','eng'],1,{
+   workerPath:base+'worker.min.js',corePath:base+'tesseract-core-lstm.wasm.js',
+   langPath:base.slice(0,-1),workerBlobURL:false,errorHandler:()=>{}
+  })).then(engine=>{ready=true;return engine})
+  return worker
+ }
  function stop(){
-  epoch++;clearTimeout(timer)
+  epoch++;revision++;clearTimeout(timer);pending=false;previous=''
   stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null
-  canvas.hidden=$('reset').hidden=true;canvas.width=0;crop=start=null
+  panel.hidden=true;still.width=0;crop=start=null;box.hidden=true
   $('record').textContent='● 开始录制';$('record').disabled=false
   status('已停止 · 请核对识别结果')
  }
+ function display(live){
+  panel.hidden=false;video.hidden=!live;still.hidden=!!live
+  $('auto-label').hidden=!live
+  $('raw').textContent='';$('ocr').hidden=true
+  status('请拖选拍卖列表，松开即识别')
+ }
  function point(e){
-  let r=canvas.getBoundingClientRect()
-  return [Math.round((e.clientX-r.left)*canvas.width/r.width),Math.round((e.clientY-r.top)*canvas.height/r.height)]
+  const r=$('surface').getBoundingClientRect()
+  const clamp=n=>Math.min(1,Math.max(0,n))
+  return [clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)]
  }
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=point(e)}
- canvas.onpointerup=e=>{if(!start)return;let [x,y]=point(e),[a,b]=start;start=null
-  if(Math.abs(a-x)>30&&Math.abs(b-y)>10)crop=[Math.min(x,a),Math.min(y,b),Math.abs(a-x),Math.abs(b-y)]
+ function rectangle(e){
+  const [x,y]=point(e),[a,b]=start
+  return [Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b)]
  }
- $('reset').onclick=()=>crop=null
- async function scan(src,id){
-  if(id!==epoch)return
+ function draw(rect){
+  box.hidden=!rect
+  if(rect){
+   const [x,y,w,h]=rect.map(n=>n*100+'%')
+   Object.assign(box.style,{left:x,top:y,width:w,height:h})
+  }
+ }
+ const surface=$('surface')
+ surface.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  surface.setPointerCapture(e.pointerId)
+  clearTimeout(timer);revision++;pending=false;start=point(e);draw(null)
+ }
+ surface.onpointermove=e=>{if(start&&e.isPrimary)draw(rectangle(e))}
+ surface.onpointerup=e=>{
+  if(!start||!e.isPrimary)return
+  const next=rectangle(e);start=null
+  if(next[2]*surface.clientWidth>8&&next[3]*surface.clientHeight>5)crop=next
+  draw(crop);requestScan()
+ }
+ surface.onpointercancel=()=>{start=null;draw(crop);schedule()}
+ $('reset').onclick=()=>{crop=null;draw(null);requestScan()}
+ $('read-now').onclick=requestScan
+ $('auto-read').onchange=()=>{if($('auto-read').checked)requestScan();else clearTimeout(timer)}
+ $('kind').onchange=$('fallback').onchange=()=>{if(!panel.hidden)requestScan()}
+ function schedule(){
+  clearTimeout(timer)
+  if(stream&&!start&&$('auto-read').checked)timer=setTimeout(()=>scan(false),650)
+ }
+ function requestScan(){
+  if(panel.hidden||start)return
+  revision++;clearTimeout(timer)
+  $('raw').textContent='';$('ocr').hidden=true
+  if(busy){pending=true;status('选区已更新 · 即将识别最新画面');return}
+  scan(true)
+ }
+ function changed(src,area){
+  tiny.drawImage(src,...area,0,0,128,64)
+  const pixels=tiny.getImageData(0,0,128,64).data
+  let signature=2166136261
+  for(let i=0;i<pixels.length;i+=4)signature=Math.imul(signature^(pixels[i+1]>>3),16777619)
+  const same=signature===previous;previous=signature
+  return !same
+ }
+ async function scan(force){
+  if(panel.hidden||busy||start)return
+  const id=revision,source=stream?video:still
+  busy=true
   try{
-   let w=src.videoWidth||src.width,h=src.videoHeight||src.height
-   canvas.width=w;canvas.height=h;canvas.hidden=false;$('reset').hidden=!stream
-   let ctx=canvas.getContext('2d');ctx.drawImage(src,0,0)
-   let [x,y,cw,ch]=crop||[0,0,w,h]
-   let img=document.createElement('canvas'),scale=Math.min(3,3200/cw,2400/ch)
-   img.width=cw*scale;img.height=ch*scale
-   let c=img.getContext('2d');c.drawImage(canvas,x,y,cw,ch,0,0,img.width,img.height)
-   if(crop){ctx.strokeStyle='#39edb7';ctx.lineWidth=4;ctx.strokeRect(...crop)}
-   const pixels=c.getImageData(0,0,img.width,img.height),p=pixels.data
-   let avg=0;for(let i=0;i<p.length;i+=16)avg+=p[i+1]
-   let invert=avg*16/p.length<120
-   for(let i=0;i<p.length;i+=4){let l=(p[i]+2*p[i+1]+p[i+2])/4;p[i]=p[i+1]=p[i+2]=((invert?255-l:l)-128)*1.55+128}
-   c.putImageData(pixels,0,0)
-   let now=stamp(),kind=$('kind').value,fallback=$('fallback').value.trim()
-   if(!worker){
-    status('加载本地识别模型…')
-    const base=new URL('.',location.href).href
-    if(!window.Tesseract) await new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=base+'tesseract.min.js';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)})
-    if(id!==epoch)return
-    worker=Tesseract.createWorker(['chi_tra','eng'],1,{workerPath:base+'worker.min.js',corePath:base+'tesseract-core-lstm.wasm.js',langPath:base.slice(0,-1),workerBlobURL:false,errorHandler:()=>{if(id===epoch)status('识别模型加载失败，请刷新重试')}})
-   }
-   let engine=await worker;if(id!==epoch)return
-   status(stream?'录制中 · 可在预览上拖选列表范围':'正在识别截图…')
-   let {data:{text}}=await engine.recognize(img)
-   if(id!==epoch)return
-   $('raw').textContent=text;$('ocr').hidden=false
-   parseLines(text,names,norm,fallback,kind,now).forEach(enqueue)
-   status((stream?'录制中 · 拖选列表可提高识别率':'截图已识别')+' · '+$('queue').children.length+' 条待核对（上限 100）')
-   if(stream)timer=setTimeout(()=>scan(video,id),3000)
-  }catch{if(id===epoch){stop();worker=null;status('识别失败，请重试或手动记价')}}
+   if(!ready)status('正在加载识别模型 · 可先框选')
+   const engine=await loadEngine()
+   if(id!==revision)return
+   const w=source.videoWidth||source.width,h=source.videoHeight||source.height
+   if(!w||!h)return
+   const area=(crop||[0,0,1,1]).map((n,i)=>Math.round(n*(i%2?h:w)))
+   if(!changed(source,area)&&!force)return
+   const [,,cw,ch]=area
+   const now=stamp(),kind=$('kind').value,fallback=$('fallback').value.trim()
+   const img=document.createElement('canvas')
+   const scale=Math.min(cw<850?2.3:1.55,2200/cw,1600/ch)
+   img.width=Math.max(1,cw*scale);img.height=Math.max(1,ch*scale)
+   const c=img.getContext('2d')
+   const sample=tiny.getImageData(0,0,128,64).data
+   let sum=0;for(let i=1;i<sample.length;i+=4)sum+=sample[i]
+   c.filter='grayscale(1) '+(sum<120*128*64?'invert(1) ':'')+'contrast(150%)'
+   c.drawImage(source,...area,0,0,img.width,img.height)
+   status(crop?'识别选区中…':'正在识别整张画面 · 可拖选列表加速')
+   const {data:{text}}=await engine.recognize(img)
+   if(id!==revision)return
+   $('raw').textContent=text||'未读取到文字';$('ocr').hidden=false
+   const rows=parseLines(text,names,norm,fallback,kind,now)
+   rows.reverse().forEach(enqueue)
+   status('本次识别 '+rows.length+' 条 · '+$('queue').children.length+' 条待核对'+($('queue').children.length>=100?'（已满，请先保存）':''))
+  }catch{
+   previous=''
+   if(!ready){scriptLoad=null;worker=null}
+   if(id===revision){$('auto-read').checked=false;status('识别失败，请点击刷新识别重试')}
+  }finally{
+   busy=false
+   if(pending&&!panel.hidden){pending=false;scan(true)}
+   else schedule()
+  }
  }
  $('record').onclick=async()=>{
   if(stream)return stop()
   if(!navigator.mediaDevices?.getDisplayMedia)return status('当前浏览器不支持录屏，请用桌面 Chrome 或导入截图')
   stop();let id=epoch;seen.clear();$('record').disabled=true
   try{
-   let media=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})
+   const media=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})
    if(id!==epoch){media.getTracks().forEach(t=>t.stop());return}
    stream=media;media.getVideoTracks()[0].onended=()=>{if(id===epoch)stop()}
    video.srcObject=media;await video.play()
    if(id!==epoch)return
-   $('record').disabled=false;$('record').textContent='停止录制';scan(video,id)
+   $('record').disabled=false;$('record').textContent='停止录制'
+   display(true)
+   loadEngine().catch(()=>{if(id===epoch&&!busy){worker=null;scriptLoad=null;status('模型加载失败，请刷新识别')}})
+   if($('auto-read').checked)timer=setTimeout(()=>scan(true),1500)
   }catch{if(id===epoch){stop();status('未共享窗口，请检查录屏权限或导入截图')}}
  }
  $('file').onchange=async e=>{
-  let file=e.target.files[0];if(!file)return
-  stop();seen.clear();let id=epoch;e.target.value=''
-  try{let img=await createImageBitmap(file);await scan(img,id);img.close()}catch{status('图片无法读取')}
+  const file=e.target.files[0];if(!file)return
+  stop();seen.clear();const id=epoch;e.target.value=''
+  try{
+   const img=await createImageBitmap(file)
+   if(id!==epoch){img.close();return}
+   still.width=img.width;still.height=img.height
+   still.getContext('2d').drawImage(img,0,0);img.close()
+   display(false);requestScan()
+  }catch{status('图片无法读取')}
  }
  window.addEventListener('pagehide',stop)
  select(records[0]?.name||'香菇')
- return {select,stop:()=>{if(stream||!canvas.hidden||$('record').disabled)stop()}}
+ return {select,stop:()=>{if(stream||!panel.hidden||$('record').disabled)stop()}}
 }
