@@ -101,6 +101,20 @@ export function marketUI(items,records,norm,esc,icon,toast){
  const thumb=document.createElement('canvas')
  thumb.width=128;thumb.height=64
  const tiny=thumb.getContext('2d',{willReadFrequently:true})
+ function reportProgress({status:stage,progress}){
+  if(panel.hidden||start||(pending&&ready))return
+  const labels={
+   'loading tesseract core':'加载识别引擎',
+   'initializing tesseract':'启动引擎',
+   'loading language traineddata':'加载语言模型',
+   'initializing api':'准备识别'
+  }
+  if(labels[stage])status(labels[stage]+'… 仍可拖选范围')
+  if(stage==='recognizing text'&&busy){
+   const percent=Math.max(0,Math.min(100,Math.round(progress*100)))
+   status((crop?'识别选区':'识别整张画面')+' · '+percent+'%')
+  }
+ }
  function loadEngine(){
   if(worker)return worker
   const base=new URL('.',location.href).href
@@ -111,9 +125,20 @@ export function marketUI(items,records,norm,esc,icon,toast){
   })
   worker=scriptLoad.then(()=>Tesseract.createWorker(['chi_tra','eng'],1,{
    workerPath:base+'worker.min.js',corePath:base+'tesseract-core-lstm.wasm.js',
-   langPath:base.slice(0,-1),workerBlobURL:false,errorHandler:()=>{}
+   langPath:base.slice(0,-1),workerBlobURL:false,logger:reportProgress,errorHandler:()=>{}
   })).then(engine=>{ready=true;return engine})
   return worker
+ }
+ function warmUp(){
+  if(ready||worker)return
+  loadEngine().then(()=>{
+   if(!panel.hidden&&!busy)status('识别已就绪 · 拖选列表或点击刷新识别')
+  }).catch(()=>{
+   if(!busy){
+    worker=scriptLoad=null
+    if(!panel.hidden)status('模型加载失败，请点击刷新识别重试')
+   }
+  })
  }
  function stop(){
   epoch++;revision++;clearTimeout(timer);pending=false;previous=''
@@ -170,7 +195,7 @@ export function marketUI(items,records,norm,esc,icon,toast){
   if(panel.hidden||start)return
   revision++;clearTimeout(timer)
   $('raw').textContent='';$('ocr').hidden=true
-  if(busy){pending=true;status('选区已更新 · 即将识别最新画面');return}
+  if(busy){pending=true;status(ready?'选区已更新 · 即将识别最新画面':'加载识别模型中 · 已记录最新选区');return}
   scan(true)
  }
  function changed(src,area){
@@ -225,14 +250,16 @@ export function marketUI(items,records,norm,esc,icon,toast){
   if(!navigator.mediaDevices?.getDisplayMedia)return status('当前浏览器不支持录屏，请用桌面 Chrome 或导入截图')
   stop();let id=epoch;seen.clear();$('record').disabled=true
   try{
-   const media=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})
+   const request=navigator.mediaDevices.getDisplayMedia({video:true,audio:false})
+   warmUp()
+   const media=await request
    if(id!==epoch){media.getTracks().forEach(t=>t.stop());return}
    stream=media;media.getVideoTracks()[0].onended=()=>{if(id===epoch)stop()}
    video.srcObject=media;await video.play()
    if(id!==epoch)return
    $('record').disabled=false;$('record').textContent='停止录制'
    display(true)
-   loadEngine().catch(()=>{if(id===epoch&&!busy){worker=null;scriptLoad=null;status('模型加载失败，请刷新识别')}})
+   warmUp()
    if($('auto-read').checked)timer=setTimeout(()=>scan(true),1500)
   }catch{if(id===epoch){stop();status('未共享窗口，请检查录屏权限或导入截图')}}
  }
@@ -249,5 +276,5 @@ export function marketUI(items,records,norm,esc,icon,toast){
  }
  window.addEventListener('pagehide',stop)
  select(records[0]?.name||'香菇')
- return {select,stop:()=>{if(stream||!panel.hidden||$('record').disabled)stop()}}
+ return {select,warmUp,stop:()=>{if(stream||!panel.hidden||$('record').disabled)stop()}}
 }
