@@ -44,7 +44,7 @@ h1{font-size:clamp(34px,4.6vw,51px);font-weight:650;letter-spacing:-.04em;margin
 .floatArea{width:326px}
 #pop{margin:11px auto 0;color:#fff;display:block;background:#10314bc9;padding:7px 18px;font-size:13px;border:1px solid #ffffff36}
 #pop:hover{background:#10314b}
-#preview{border-radius:16px;box-shadow:0 16px 48px #0e345849}
+#preview{border-radius:16px;background:linear-gradient(145deg,#34798e,#17394f);box-shadow:0 16px 48px #0e345849}
 .hud{line-height:1.28;background:#102c40f7;color:#e5f3fa;padding:14px 18px;border-radius:16px;font-size:13px;overflow:hidden;min-width:242px}
 .hud .line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;white-space:nowrap}
 .hud .line span{color:#b4cfdf;display:flex;align-items:center;gap:7px}
@@ -52,7 +52,7 @@ h1{font-size:clamp(34px,4.6vw,51px);font-weight:650;letter-spacing:-.04em;margin
 .hud .top{font:600 11px/1.5 "Avenir Next",Arial,sans-serif;letter-spacing:1.55px}
 .hud .top span{color:#fff}
 .hud .top b{color:#accbdc;font-size:12px}
-.hud .money strong{color:#a0eedc;font-size:18px;font-weight:650}
+.hud .money strong{color:#a0eedc}
 .hud .money.loss strong{color:#ffacb7}
 .hud hr{border:0;border-top:1px solid #fff2;margin:7px 0}
 .hud .label{display:flex;justify-content:space-between;font-size:11px;color:#93b4c6;margin-bottom:2px}.hud .sync{font-size:11px;color:#93b4c6;margin-top:3px;white-space:normal}
@@ -83,7 +83,7 @@ input:disabled{opacity:.6}
 .record{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding:11px 0}
 .record p{font-size:12px;color:var(--muted);margin-top:4px}
 .record .num{font-size:14px}
-.record button,.record small{font-size:12px;background:var(--ice);padding:5px 8px;border-radius:7px}
+.record button,.record small{flex-shrink:0;white-space:nowrap;font-size:12px;background:var(--ice);padding:5px 8px;border-radius:7px}
 .record.excl{color:#986232}
 .summary{background:#ecf7f6;padding:11px 14px;font-size:13px;border-radius:9px;color:#215d64;margin-bottom:10px;line-height:1.9}
 #notice{background:#fff5da;padding:12px 20px;margin-top:16px;border-radius:10px;color:#754414}
@@ -122,7 +122,7 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 .shade{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:13px}
 .shade input{flex:1;min-width:55px;accent-color:#248487;margin:0}
 .shade output{font:12px Menlo,Consolas,monospace;text-align:right;width:38px}
-.hud{background:rgb(13 38 56 / var(--shade,.88));text-shadow:0 1px 3px #041827cc}
+.hud{background:rgb(13 38 56 / var(--shade,.92));text-shadow:0 1px 3px #041827cc}
 .hud .top b{margin-left:auto}
 .hud .top .gear,.reviewNow{display:inline-flex;align-items:center;gap:5px;border:1px solid #d6ecfc40;background:#18384e88;font-size:12px;font-weight:500;line-height:1.2;color:#deeff9;padding:5px 8px;letter-spacing:0;border-radius:7px;white-space:nowrap}
 .hud .top .gear:hover,.reviewNow:hover{background:#356783}
@@ -140,16 +140,18 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 #confirmReset button{margin-left:10px}
 .floating,.floating body{color:#ecf8ff;background:#18394c;font:13px/1.35 "PingFang SC","Microsoft YaHei",sans-serif}
 .floating body{background:linear-gradient(145deg,#34798e,#17394f);min-height:100vh}
-.floating .hud{border-radius:0;min-height:100vh;padding:11px 14px}
-#backdrop{position:fixed;inset:0;width:100%;height:100%;max-height:none;pointer-events:none;z-index:0;object-fit:fill}
+.floating .hud{border-radius:0;min-height:100vh;padding:10px 14px}
+#wash{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#backdrop{position:absolute;object-fit:fill;filter:blur(19px) saturate(.85);opacity:.48;pointer-events:none}
 #controls,#floatReadout{position:relative;z-index:1}
-#controls{min-height:100vh;padding:12px 15px;background:rgb(8 27 43 / var(--shade,.88));text-shadow:0 1px 3px #001627;color:#f4f9ff}
+#controls{min-height:100vh;padding:12px 15px;background:rgb(8 27 43 / var(--shade,.92));text-shadow:0 1px 3px #001627;color:#f4f9ff}
 .ctrlTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .ctrlTop strong{font-size:15px}
 #controls button{color:#bcf3ee;background:#28495d;border-radius:7px;font-size:12px}
 #controls button:hover{background:#365870}
+.selectFloat{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 #controls .liveButton{width:100%;background:#a0eedc;color:#10314b;padding:10px;font-size:14px}
-#controls .liveButton:hover{background:#bef9eb}
+#controls .liveButton:enabled:hover{background:#bef9eb}
 #controls .check{font-size:13px;min-height:34px}
 #controls input[type=checkbox],#controls input[type=range]{accent-color:#89dcca}
 #floatInfo,#backInfo{font-size:11.5px;color:#b1ccdb;margin:6px 0 9px}
@@ -173,6 +175,83 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
  .floating #editor button{font-size:11px;padding:5px 6px}
  .floating #canvas{max-height:45vh}
  .floating #editor .sectionHead{min-height:22px}
+}
+/* One compact hierarchy for the in-page preview and the PiP window. */
+#preview,#floatReadout{container-type:inline-size}
+.hud .top em{font:500 11px/1.3 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;color:#b1ccdb}
+.hud .focus{padding:1px 0}
+.hud .focus span{font-weight:550;color:#edf7ff}
+.hud .focus strong{font-size:clamp(16px,6.65cqw,22px);font-weight:700;letter-spacing:-.043em}
+.hud .ten strong{color:#95dafe}
+.hud .approx{font:500 .84em/1 Arial,sans-serif;opacity:.78;margin-right:4px}
+.hud .missing{font:500 13px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:#ffdb97;letter-spacing:0}
+.hud .total strong{display:flex;align-items:center;justify-content:flex-end;column-gap:8px;flex-wrap:wrap}
+.hud .growth{font-size:12px;color:#99dbff;font-weight:600;letter-spacing:-.035em}
+.hud .growth.down{color:#ffb6b0}
+.hud .line strong{min-width:0;text-align:right}
+.hud .line.focus strong{overflow-wrap:anywhere;white-space:normal}
+.hud .line.focus strong:has(.missing){line-height:1.04}
+.hud .sync{margin-top:5px}
+#controls #backInfo{margin:-1px 0 4px 23px;color:#c5d8e6}
+#floatInfo{min-height:1.5em}
+#controls .shade{margin-bottom:4px}
+#controls .check{min-height:31px}
+@container(max-width:295px){
+ .hud,.floating .hud{padding:8px 10px;font-size:12px}
+ .hud .line{gap:5px}
+ .hud .line span{gap:4px}
+ .hud .top em{display:none}
+ .hud .total strong{gap:3px 6px}
+ .hud .growth{font-size:11px}
+}
+@container(max-width:230px){
+ .hud .focus{flex-wrap:wrap}
+ .hud .focus strong{margin-left:auto}
+ .hud .top{letter-spacing:.3px}
+ .hud .top .gear{padding:5px}
+ .hud .top .gear svg{display:none}
+}
+/* EXP crop is rendered at integer multiples of the original pixels.
+   Only the view changes. The saved coordinates stay in frame space. */
+#xpTools,.xpOptions,.xpSteps{display:flex;align-items:center}
+#xpTools{gap:12px;flex-wrap:wrap;margin:13px 0 9px;padding-top:12px;border-top:1px solid var(--rule)}
+.xpOptions,.xpSteps{background:var(--ice);padding:3px;border-radius:9px;gap:3px}
+#xpTools button{font-size:13px;color:var(--blue);padding:6px 12px}
+#xpTools button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #163c5526;color:#12364b;font-weight:650}
+#xpTools output{font:600 13px/1.4 Menlo,Consolas,monospace;text-align:center;min-width:40px}
+#xpTools .xpSteps button{font:600 17px/1.2 Arial,sans-serif;min-width:32px;padding:5px 8px}
+#xpTools #xpAuto{margin-left:auto;background:#ddf2eb;color:#16604d}
+#xpTools #xpAuto:hover{background:#cbebe1}
+#canvasArea.enlarged{background:#102e41;overflow:hidden;padding:7px;min-height:100px}
+#canvasArea.enlarged #canvas{flex:none;max-width:none;max-height:none;image-rendering:pixelated}
+#canvas:focus-visible{outline:2px solid #269eae;outline-offset:2px}
+#checkRead.verified,#checkRead.needsFix{background:#e2f5ee;color:#165e4a;padding:9px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+#checkRead.needsFix{color:#8e491b;background:#fff2dc}
+.floating #xpTools{margin:8px 0 5px;padding-top:8px}
+.floating #editor.editingXp #canvas{max-height:max(150px,calc(100vh - 270px))}
+.floating #editor.editingXp #canvasArea.enlarged #canvas{max-height:none}
+.floating #editor.editingXp #canvasArea{margin:9px 0}
+@media(max-width:510px){
+ .selectButtons{gap:5px}.selectButtons button{font-size:12px;padding:7px}
+ .settings .sectionHead{gap:6px;flex-wrap:wrap}
+ #xpTools{gap:5px}
+ #xpTools button,#xpTools .xpSteps button,.floating #xpTools button{font-size:12px;padding:5px 6px}
+ #xpTools .xpSteps button{min-width:22px}
+ #xpTools output{font-size:12px;min-width:27px}
+ .selectFloat .liveButton{font-size:12px}
+}
+@media(max-width:365px){
+ .wrap{padding-inline:10px}
+ .bar .tools button{padding-inline:6px}
+ .hero{padding-inline:15px}
+ .sheet{padding-inline:12px}
+ .shade{font-size:12px;gap:6px}
+ .shade input{width:0}
+ .record .num{font-size:12px;overflow-wrap:anywhere}
+ .record button{flex:none;padding-inline:5px}
+ .brand svg{width:29px}
+ .settings .sectionHead .selectButtons{gap:4px}
+ .selectButtons button{padding-inline:5px}
 }
 </style>
 </head>
@@ -218,12 +297,13 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <p id="notice" role="status" hidden></p>
 <div class="grid">
 <section class="sheet settings">
-<div class="sectionHead"><h2>追踪设置</h2><button class="small" id="edit">框选识别范围</button></div>
+<div class="sectionHead"><h2>追踪设置</h2><div class="tools selectButtons"><button class="small" id="editXp">放大经验条</button><button class="small" id="edit">框选背包</button></div></div>
 <div class="fields"><span>记录项目</span><span>单价（金／个）</span><span>识别范围</span></div>
 <div id="prefs"></div>
 <div class="opts">
 <label class="check"><input type="checkbox" id="showRate">显示每小时净收益</label>
-<label class="shade">浮窗不透明度<input id="opacity" aria-label="浮窗不透明度" type="range" min="25" max="100" step="1"><output id="opacityValue"></output></label>
+<label class="check" title="默认关闭，避免快速移动时出现延迟画面"><input type="checkbox" id="softBg">使用柔化游戏背景</label>
+<label class="shade">浮窗底色不透明度<input id="opacity" aria-label="浮窗不透明度" type="range" min="25" max="100" step="1"><output id="opacityValue"></output></label>
 </div>
 <div class="hint">只统计勾选项，单价可随时更改。每组数量单独框选，自动求和。</div>
 <div class="tools end"><button id="fromPic">用截图校准</button><input id="pic" type="file" accept="image/*" hidden><button id="reset">恢复预设范围</button></div>
@@ -234,12 +314,15 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <div class="tools end"><button id="fresh">新建记录</button><button id="formula">查看计算方式</button></div>
 </section>
 </div>
-<footer>ARTALE　/　练级追踪　 ·　 网页版 0.2 <span id="saveState">设置自动保存在当前浏览器</span></footer>
+<footer>ARTALE　/　练级追踪　 ·　 网页版 0.3 <span id="saveState">设置自动保存在当前浏览器</span></footer>
 </main>
-<dialog id="guide"><div class="sectionHead"><h2>如何统计收益</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<dialog id="guide"><div class="sectionHead"><h2>使用说明</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<h3>经验条可以单独放大</h3>
+<p>共享游戏窗口后，点击「设置 → 放大经验条」。只框数字、方括号和百分比，检查读数后保存，无需打开背包。可以用加减按钮或滚轮调节 1～6 倍。拖动四角改变大小，方向键移动选框，Shift 加方向键调整右边或下边。按住空格拖动画面，也可以切到「全图」后点击其他位置重新放大。</p>
+<p>累计经验旁显示本次经验条的净变化。比如从 99.80% 升级到 0.50%，累计增长为 +0.70%。升级时经验值按上一等级的进度估算。开局未满 10 分钟或 1 小时时，带有 ≈ 的经验效率按当前速度折算。</p>
 <h3>在游戏上方直接框选</h3>
 <p>共享游戏窗口，打开置顶浮窗。在游戏里打开背包「消耗」页，点击浮窗中的「设置 → 框选当前画面」。在放大的置顶画面中拖框，检查底部读数，保存后回到小窗。若画面已变化，可重新取帧。无需上传截图。</p>
-<p>不透明度控制面板底色。共享单个游戏窗口时，小窗用当前游戏画面合成背景，游戏最大化且与浮窗在同一屏幕时对位最佳。共享整个屏幕时使用静态底色，防止画面重复嵌套。浏览器标题栏保持原样。</p>
+<p>默认使用静态底色，移动时画面不会分层。不透明度只调节面板底色，浏览器无法直接透出桌面。共享单个游戏窗口时可以勾选柔化游戏背景，显示共享画面的模糊色块，仍会有采集延迟。</p>
 <h3>第一次开包建立起点</h3>
 <p>选择游戏窗口，打开背包「消耗」页并保持 1～2 秒。默认范围对应 1920 像素宽游戏截图，记录第六排前四组樱桃派。HP、MP 请先框选实际使用的物品。试算示例使用模拟数据，导入录屏可按实际时间采样。</p>
 <h3>想结算时再打开一次</h3>
@@ -253,9 +336,14 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <dialog id="editor">
 <div class="sectionHead"><h2>框选识别范围</h2><button id="closeEdit">取消</button></div>
 <div id="choices"></div>
+<div id="xpTools" hidden>
+<div class="xpOptions"><button id="xpMag" aria-pressed="true">放大经验条</button><button id="xpFull" aria-pressed="false">全图</button></div>
+<div class="xpSteps"><button id="minus" aria-label="缩小经验条">−</button><output id="zoomRead"></output><button id="plus" aria-label="放大经验条">＋</button></div>
+<button id="xpAuto">自动定位</button>
+</div>
 <div id="instructions"></div>
-<div id="canvasArea"><canvas id="canvas"></canvas></div>
-<div class="tools" id="calTools"><button id="undo">撤销</button><button id="clearBox">清空本项</button><button id="retake">重新取帧</button><label class="check"><input type="checkbox" id="zoom">放大背包</label><button id="apply" class="primary">保存范围</button></div>
+<div id="canvasArea"><canvas id="canvas" tabindex="0" aria-label="在画面上拖动框选识别范围"></canvas></div>
+<div class="tools" id="calTools"><button id="undo">撤销</button><button id="clearBox">清空本项</button><button id="retake">重新取帧</button><label class="check" id="bagZoom"><input type="checkbox" id="zoom">放大背包</label><button id="apply" class="primary">保存范围</button></div>
 <div id="checkRead" role="status"></div>
 <div id="confirmReset" hidden>药水范围已改变，保存会重置背包记录，保留经验。<button id="acceptReset" class="primary">确定保存</button></div>
 </dialog>
@@ -276,7 +364,7 @@ const KEYS=['hp','mp','pie'], NAMES={hp:'HP 药水',mp:'MP 药水',pie:'樱桃�
 function defaults(){
   return {bag:[690,141,516,708], xp:[1020,978,198,20], coin:[101,654,333,33],
    hp:[],mp:[],pie:[713,801,888,976].map((x,i)=>({r:[x-690,571,72,30],guard:FEATURES.pie[i].map(([u,v,...c])=>[u-690,v-141,...c])})),
-   enabled:{hp:false,mp:false,pie:true},price:{hp:'',mp:'',pie:''},anchor:[0,0],xpAuto:true,showRate:true,opacity:88};
+   enabled:{hp:false,mp:false,pie:true},price:{hp:'',mp:'',pie:''},anchor:[0,0],xpAuto:true,showRate:true,opacity:92,softBg:false};
 }
 const unhex=s=>Float32Array.from([...s],c=>parseInt(c,16)/15);
 const loadFont=o=>Object.entries(o).flatMap(([n,list])=>list.map(v=>[n,unhex(v)]));
@@ -423,7 +511,7 @@ function readLine(img,r,cash,threshold){
    raw+=n;worst=Math.max(worst,e);
  }
  if(cash)return worst<.115&&raw.length<=15&&/^(0|[1-9]\d{0,2}(,\d{3})*)$/.test(raw)?Number(raw.replaceAll(',','')):null;
- const m=raw.match(/^(\d+)\[(\d{1,2}\.\d{1,2})%/);
+ const m=raw.match(/^(\d+)\[(\d{1,2}(?:\.\d{1,2})?)%/);
  return m&&worst<.129?{value:Number(m[1]),pct:Number(m[2])}:null;
 }
 function quantity(img,r){
@@ -486,10 +574,47 @@ function detect(img,cfg,preferred,wide=true){
  }
  return {...meta,state:coin==null?'coin':'ok',coin,totals,details};
 }
-function readXp(img,cfg){
- if(!cfg.xpAuto)return line(img,cfg.xp,false);
- for(const dy of [0,-23,-24,-22])if(errorAt(img,FEATURES.xpTag,0,dy)<29)return line(img,add(cfg.xp,0,dy),false);
+const STANDARD_XP=[1020,978,198,20];
+function xpAt(img,box){
+ if(!box||!contains([0,0,img.width,img.height],box))return null;
+ const n=line(img,box,false);
+ if(!n||!Number.isSafeInteger(n.value)||n.value<0||!Number.isFinite(n.pct)||n.pct<0||n.pct>=100||(!n.value&&n.pct))return null;
+ return n;
+}
+function findXp(img,near=null,wide=true){
+ const tries=[near,...[0,-23,-24,-22,img.height-1040,img.height-1080].map(y=>add(STANDARD_XP,0,y))].filter(Boolean);
+ function match(box){
+   const dx=box[0]-STANDARD_XP[0],dy=box[1]-STANDARD_XP[1];
+   if(errorAt(img,FEATURES.xpTag,dx,dy,36)>36)return null;
+   const reading=xpAt(img,box);
+   return reading?{box,reading}:null;
+ }
+ for(const box of tries){
+   const candidate=match(box);
+   if(candidate)return candidate;
+ }
+ if(!wide)return null;
+ // Match the static white EXP label, then require a complete numeric reading.
+ // A sparse, early-exit test keeps a wide search out of the hot path.
+ const testPts=FEATURES.xpTag.filter((_,i)=>i%11===1||i%13===2);
+ for(let y=Math.max(0,img.height-260);y<=img.height-21;y++){
+   for(let x=Math.round(img.width*.18);x<img.width-198;x++){
+     const dx=x-1020,dy=y-978;
+     if(errorAt(img,testPts,dx,dy,34)>34)continue;
+     const found=match([x,y,198,20]);if(found)return found;
+   }
+ }
  return null;
+}
+function readXp(img,cfg,cache=null,time=0){
+ if(!cfg.xpAuto)return xpAt(img,cfg.xp);
+ const wide=!!cache&&time>=(cache.nextXpScan||0);
+ const found=findXp(img,cache?.xpBox,wide);
+ if(cache){
+   if(found)cache.xpBox=found.box;
+   if(wide)cache.nextXpScan=time+1.25;
+ }
+ return found?.reading||null;
 }
 
 const tracked=cfg=>KEYS.filter(k=>cfg.enabled[k]);
@@ -527,14 +652,17 @@ function sampleBag(s,reading,time){
  const last=s.snapshots.at(-1),continuing=s.active&&!!last&&time-last.time<30;
  if(continuing&&last.key===key){s.review=null;s.problem='';return false}
  const point={time:s.candidate.time,coin:reading.coin,totals:{...reading.totals},key};
- if(s.active&&!continuing)point.time=time;
  // A large balance movement may be a trade or a shifted decimal place.
  // Hold it outside the ledger until checked or superseded by a normal sample.
  if(reading.coin==null||last&&Math.abs(reading.coin-last.coin)>Math.max(50000,(time-last.time)*5000)){
-   const changed=s.review?.point.key!==key;
-   s.review={point,continuing};s.problem=reading.coin==null?'coin':'jump';
+   // Keep the object stable while the user is verifying the same amount.
+   // Replacing it on every tick made an open confirmation impossible to accept.
+   const changed=s.review?.point.key!==key||s.review?.point.time!==point.time;
+   if(changed)s.review={point,continuing};
+   s.problem=reading.coin==null?'coin':'jump';
    return changed;
  }
+ if(s.active&&!continuing)point.time=time;
  actualRecord(s,point,continuing);
  return true;
 }
@@ -567,7 +695,7 @@ function summarize(points,cfg){
  return {counts,span,coin,cost,net,rate:net===null?null:net*3600/span,excluded,steps};
 }
 function sampleExp(s,r,time){
- if(!r||r.pct<0||r.pct>=100||!Number.isSafeInteger(r.value)||r.value<0)return;
+ if(!r||!Number.isFinite(r.pct)||r.pct<0||r.pct>=100||!Number.isSafeInteger(r.value)||r.value<0||(!r.value&&r.pct))return;
  const prev=s.xp.at(-1);
  if(prev&&time-prev.time<.4)return;
  // Require two consistent readings before recording a new value.
@@ -575,19 +703,33 @@ function sampleExp(s,r,time){
    s.xpCandidate={...r,time};return;
  }
  if(time-s.xpCandidate.time<.05)return;
- let added=0;
+ // Store progress in hundredths of one percentage point. A full
+ // level contributes 10,000 units; death penalties reduce this total.
+ const pct100=Math.round(r.pct*100);
+ let added=0,progress=prev?.progress??0,levels=prev?.levels??0;
  if(prev){
     const wrap=prev.pct>=90&&r.pct<10&&r.value<prev.value*.5;
     const size=prev.pct>0?prev.value*100/(prev.pct+.005):null;
-    if(wrap)added=Math.round(size)-prev.value+r.value;
-    else{
+    if(wrap){
+      // A misplaced digit can shrink both readings. A genuine next level
+      // should cost at least as much as the previous one.
+      if(r.pct>=.5&&r.value*100/r.pct<size*.995)return;
+      added=Math.round(size)-prev.value+r.value;
+      levels++;
+    }else{
       if(r.pct<prev.pct-10)return;
       if(size&&prev.pct>0.5&&Math.abs((r.value*100/size)-(r.pct+.005))>.016+.006*r.pct/prev.pct)return;
       if(Math.abs(r.value-prev.value)>Math.max(500000,prev.value*.8)&&prev.pct>4)return;
       added=r.value-prev.value;
     }
+    progress+=pct100-Math.round(prev.pct*100)+(wrap?10000:0);
  }
- s.xp.push({...r,time,total:(prev?.total||0)+added});
+ s.xp.push({...r,time,total:(prev?.total||0)+added,progress,levels});
+ // Retain a little over one hour; lifetime progress travels with each point.
+ if(s.xp.length>10000){
+    const keep=s.xp.findIndex(pt=>pt.time>=time-3600);
+    if(keep>1)s.xp.splice(0,keep-1);
+ }
 }
 function xpStats(s){
  const latest=s.xp.at(-1);
@@ -603,7 +745,8 @@ function xpStats(s){
  };
  const hr=rate(3600),ten=rate(600);
  const eta=hr>0&&latest.pct>0?(latest.value*100/(latest.pct+.005)-latest.value)/hr*3600:null;
- return {latest,hr,ten,eta};
+ const elapsed=latest.time-s.xp[0].time;
+ return {latest,hr,ten,eta,growth:latest.progress/100,estimateTen:elapsed<600,estimateHour:elapsed<3600};
 }
 
 const $=id=>document.getElementById(id)||pip?.document.getElementById(id);
@@ -634,32 +777,61 @@ function settings(){
    el.oninput=()=>{cfg.price[k]=el.validity.valid?el.value:'';syncDisplay();save();render()};
    $('toggle-'+k).onchange=e=>{
      cfg.enabled[k]=e.target.checked;el.disabled=!cfg.enabled[k];session.active=false;session.candidate=null;session.review=null;session.problem='';
-     syncDisplay();save();render();note(cfg.enabled[k]&&!cfg[k].length?'请点击「去框选」，选中'+NAMES[k]+'的数字。框选完成前暂停新结算。':'');
+     syncDisplay();save();render();note(mode!=='example'&&cfg.enabled[k]&&!cfg[k].length?'请点击「去框选」，选中'+NAMES[k]+'的数字。框选完成前暂停新结算。':'');
    };
    $('roi-'+k).onclick=()=>startEdit(k);
  }
 }
-function hud(){
- const s=session, m=summarize(s.snapshots,cfg),x=xpStats(s),last=s.snapshots.at(-1),list=tracked(cfg);
- const row=(name,val,cls='')=>'<div class="line '+cls+'"><span>'+name+'</span><strong>'+val+'</strong></div>';
+function hud(s=session,list=tracked(cfg),m=summarize(s.snapshots,cfg)){
+ const x=xpStats(s),last=s.snapshots.at(-1);
+ const row=(name,val,cls='',tip='')=>'<div class="line '+cls+'"'+(tip?' title="'+tip+'"':'')+'><span>'+name+'</span><strong>'+val+'</strong></div>';
+ const efficiency=(n,est)=>(est&&Number.isFinite(n)?'<small class="approx">≈</small>':'')+fmt(n);
+ const growth=x.latest?'<small class="growth'+(x.growth<0?' down':'')+'">'+(x.growth>0?'+':'')+x.growth.toFixed(2)+'%</small>':'';
  const stale=last?(mode==='example'?'试算示例':('同步于 '+clock(last.time)+(s.now-last.time>=2?' · '+age(s.now-last.time)+'前':''))):'等待首次开包';
  const caption=(!last?'':!m.span?' · 等待下次':m.cost===null?' · 请填单价':!cfg.showRate?'':m.span<600?' · 短时估算':' · 区间均值')+(m.excluded?' · 已排除 '+m.excluded+' 段':'');
  const warn=s.review?'<button class="reviewNow" data-action="balance">'+(s.problem==='jump'?'金额跳变':'未读清金额')+' · 核对余额 ›</button>':!ended&&playing&&s.problem?'<div class="sync bad">未结算 · 检查'+(NAMES[s.problem]||'消耗页与滚动位置')+'</div>':'';
- return '<div class="hud"><div class="line top"><span><i class="'+(playing?'on':'')+'"></i>ARTALE　'+(mode==='example'?'示例':ended?'已结束':'')+'</span><b>'+clock(s.now)+'</b><button class="gear" data-action="settings" title="浮窗设置" aria-label="设置"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></svg>设置</button></div><hr>'+
- row('每小时经验',fmt(x.hr))+row('每 10 分钟经验',fmt(x.ten))+row('累计经验',signed(x.latest?.total))+row('预计升级',x.eta>0?clock(x.eta):'—')+
+ const lost=playing&&!ended&&s.now-(x.latest?.time||0)>5;
+ const noPrice=m.span&&m.cost===null;
+ const reading=row('每 10 分钟经验',efficiency(x.ten,x.estimateTen),'focus ten',x.estimateTen?'未满 10 分钟，按当前速度折算':'近 10 分钟经验')+
+ row('当前净收益',noPrice?'<small class="missing">待填单价</small>':signed(m.net),'focus money'+(m.net<0?' loss':''),'截至最近一次有效开包，金币变化减去勾选的药品成本')+
+ '<hr>'+row('累计经验',signed(x.latest?.total)+growth,'total','从首次识别起，经验条累计变化。每升一级计入 100%')+
+ row('每小时经验',efficiency(x.hr,x.estimateHour),'',x.estimateHour?'未满 1 小时，按当前速度折算':'近 1 小时经验')+
+ row('预计升级',x.eta>0?clock(x.eta):'—')+
  (list.length?'<hr><div class="label">药水消耗<span>已用 / 剩余</span></div>'+list.map(k=>row(icon(k)+NAMES[k],(m.span?fmt(m.counts[k]):'—')+' / '+fmt(last?.totals[k]))).join('')+row('消耗成本',m.span?fmt(m.cost):'—'):'')+
- '<hr>'+row('金币变化',m.span?signed(m.coin):'—')+row('当前净收益',signed(m.net),'money'+(m.net<0?' loss':''))+(cfg.showRate?row('每小时净收益',signed(m.rate),'rate'+(m.rate<0?' loss':'')):'')+'<div class="sync">'+stale+caption+'</div>'+warn+'</div>';
+ '<hr>'+row('金币变化',m.span?signed(m.coin):'—')+(cfg.showRate?row('每小时净收益',signed(m.rate),'rate'+(m.rate<0?' loss':'')):'')+'<div class="sync">'+stale+caption+'</div>'+warn+
+ (lost?'<button class="reviewNow" data-action="xp">经验未更新 · 放大校准 ›</button>':'');
+ return {reading,time:clock(s.now),label:mode==='example'?'示例':ended?'已结束':playing?'追踪中':'',on:playing};
+}
+// Keep the settings button mounted, even if a reading changes during a click.
+function paintHud(root,data){
+ if(!root.firstElementChild)root.innerHTML='<div class="hud"><div class="line top"><span><i></i>ARTALE <em></em></span><b></b><button class="gear" data-action="settings" title="浮窗设置" aria-label="设置"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></svg>设置</button></div><hr><div class="readings"></div></div>';
+ const prev=root._lastHud;
+ if(data.label!==prev?.label)root.querySelector('em').textContent=data.label;
+ if(data.on!==prev?.on)root.querySelector('i').className=data.on?'on':'';
+ if(data.time!==prev?.time)root.querySelector('b').textContent=data.time;
+ if(data.reading!==prev?.reading){
+   const el=root.querySelector('.readings');
+   if(el.querySelector('button:active'))return;
+   const focused=el.querySelector('button:focus')?.dataset.action;
+   el.innerHTML=data.reading;
+   if(focused)el.querySelector('[data-action="'+focused+'"]')?.focus({preventScroll:true});
+ }
+ root._lastHud=data;
 }
 function render(){
  const s=session, list=tracked(cfg), m=summarize(s.snapshots,cfg);
  $('status').textContent=mode==='example'?'试算示例 · 仅作演示':ended?'已结束':mode==='idle'?'待连接':mode==='file'?(playing?'录屏识别中':'录屏暂停'):'正在追踪';
  $('dot').className=playing?'on':'';
- const result=hud();$('preview').innerHTML=result;
+ const result=hud(s,list,m);paintHud($('preview'),result);
  renderOverlay(result);
  $('mainReview').hidden=!s.review&&!s.snapshots.length;
  $('mainReview').querySelector('span').textContent=s.review?(s.problem==='jump'?'余额变化较大，等待核对':'未读清金额，等待核对'):'最新余额　'+fmt(s.snapshots.at(-1)?.coin);
  $('count').textContent=s.snapshots.length+' 次';
- $('journal').innerHTML=s.snapshots.length?
+ const journal=$('journal');
+ const journalKey=JSON.stringify([s.snapshots.length,s.snapshots.at(-1),list,cfg.price,m.excluded,m.net,s.snapshots.map(p=>p.skip)]);
+ if(journal._key!==journalKey&&!journal.querySelector('button:active')){
+ journal._key=journalKey;
+ journal.innerHTML=s.snapshots.length?
  (m.span?'<div class="summary">有效时长　'+precise(m.span)+'　 ·　 金币 '+signed(m.coin)+'<br>区间净收益　'+(m.net===null?'待填写单价':signed(m.net))+(m.excluded?'　 ·　 已排除 '+m.excluded+' 段':'')+'</div>':'')+
  s.snapshots.map((p,i)=>{
     const step=m.steps[i-1];
@@ -667,6 +839,7 @@ function render(){
      (step?.problem?' · '+step.problem:'')+'</p></div>'+(i?step.forced?'<small>已排除</small>':'<button data-index="'+i+'">'+(step.omit?'恢复本段':'排除本段')+'</button>':'<small>起点</small>')+'</div>'
  }).reverse().join(''):
  '<div class="empty">'+icon('bag')+'<b>等待第一次打开背包</b><span>在「消耗」页停留约 1 秒，再次打开时结算。</span></div>';
+ }
  $('start').textContent=['live','file'].includes(mode)&&!ended?'停止追踪':'共享游戏窗口';
  $('player').hidden=mode!=='file'||ended;
  $('play').textContent=playing?'暂停':'继续';
@@ -734,16 +907,17 @@ function startTimer(){
 function tick(){
  if(!playing||vid.readyState<2||vid.paused)return;
  const t=mode==='file'?vid.currentTime:(performance.now()-started)/1000;
- if(t-session.now<.052&&session.now)return;
+ if(t-session.now<.07&&session.now)return;
  let img;
  try{img=drawFrame(vid)}catch(e){shutdown();note('无法取得可识别的游戏画面。'+e.message);return}
  liveFrame=img;
  const r=detect(img,cfg,session.pos,true);
  if(r.relative)latestBag=img;
- updateBackdrop();
  const changed=sampleBag(session,r,t);
  if(changed&&r.box)captureCoin(img,r.box);
- sampleExp(session,readXp(img,cfg),t);
+ // The ledger samples EXP at most once per 400 ms. Leave inventory
+ // recognition responsive without repeating EXP OCR in between.
+ if(!session.xp.length||t-session.xp.at(-1).time>=.4)sampleExp(session,readXp(img,cfg,session,t),t);
  if(changed||t-lastRender>.4){lastRender=t;render()}
 }
 async function begin(file){
@@ -771,7 +945,7 @@ $('clip').onchange=e=>{const f=e.target.files[0];if(f)begin(f);e.target.value=''
 $('importBtn').onclick=()=>$('clip').click();
 $('fresh').onclick=()=>{if(!canReplace())return;shutdown();mode='idle';ended=false;latestBag=liveFrame=null;resetSession()};
 $('reset').onclick=()=>{if(!confirm('恢复截图预设范围并重置背包记录？保留单价和勾选项。'))return;
- cfg={...defaults(),enabled:cfg.enabled,price:cfg.price,opacity:cfg.opacity,showRate:cfg.showRate};clearLedger();settings();save();render()};
+ cfg={...defaults(),enabled:cfg.enabled,price:cfg.price,opacity:cfg.opacity,softBg:cfg.softBg,showRate:cfg.showRate};clearLedger();settings();save();render()};
 
 // The overlay owns a stable settings panel. Only the dashboard is replaced on ticks.
 let overlay=null,cropForReview=null,reviewTarget=null;
@@ -781,9 +955,13 @@ function resizeFloat(w,h){
  if(!pip||pip.closed)return;
  try{pip.resizeTo(Math.round(w+pip.outerWidth-pip.innerWidth),Math.round(h+pip.outerHeight-pip.innerHeight))}catch{}
 }
+function sizeEditor(zoom){
+ if(!pip||pip.closed)return;
+ resizeFloat(Math.min(1060,pip.screen.availWidth*.9),Math.min(zoom?480:824,pip.screen.availHeight*.9));
+}
 function compact(){
  if(!overlay)return;
- overlay.controls.hidden=true;overlay.readout.hidden=false;overlay.readout.innerHTML=hud();
+ overlay.controls.hidden=true;overlay.readout.hidden=false;paintHud(overlay.readout,hud());
  resizeFloat(326,Math.max(318,$('preview').offsetHeight+8));
  updateBackdrop();
 }
@@ -791,8 +969,7 @@ function moveDialog(el,toFloat){
  if(el.open)el.close();
  if(toFloat&&pip){
    pip.document.body.append(el);
-   if(el===panel)resizeFloat(Math.min(1060,pip.screen.availWidth*.86),Math.min(824,pip.screen.availHeight*.9));
-   else resizeFloat(370,355);
+   if(el!==panel)resizeFloat(370,355);
  }else document.body.append(el);
 }
 function closeDialog(el){
@@ -803,16 +980,17 @@ function closeDialog(el){
 }
 for(const el of [panel,balance])el.addEventListener('cancel',e=>{e.preventDefault();closeDialog(el)});
 function syncDisplay(){
- const ratio=Math.max(25,Math.min(100,Number(cfg.opacity)||88));
+ const ratio=Math.max(25,Math.min(100,Number(cfg.opacity)||92));
  const alpha=ratio/100;
  document.documentElement.style.setProperty('--shade',alpha);
- $('opacity').value=ratio;$('opacityValue').textContent=ratio+'%';$('showRate').checked=cfg.showRate;
+ $('opacity').value=ratio;$('opacityValue').textContent=ratio+'%';$('showRate').checked=cfg.showRate;$('softBg').checked=cfg.softBg;
  if(!overlay)return;
  const d=overlay.doc;
  d.documentElement.style.setProperty('--shade',alpha);
  d.getElementById('floatShade').value=ratio;
  d.getElementById('shadeValue').textContent=ratio+'%';
  d.getElementById('floatRate').checked=cfg.showRate;
+ d.getElementById('floatSoft').checked=cfg.softBg;
  for(const k of KEYS){
    d.getElementById('f-'+k).checked=cfg.enabled[k];
    const input=d.getElementById('unit-'+k);
@@ -827,44 +1005,59 @@ function adjustShade(e){
 function setRate(e){cfg.showRate=e.target.checked;syncDisplay();render();save()}
 $('opacity').oninput=adjustShade;$('showRate').onchange=setRate;
 
+function setSoft(e){cfg.softBg=e.target.checked;syncDisplay();save()}
+$('softBg').onchange=setSoft;
 function updateBackdrop(){
  if(!overlay||!pip||pip.closed)return;
- const {bg}=overlay;
+ const {bg,doc}=overlay;
  const track=stream?.getVideoTracks()[0];
- const single=mode==='live'&&track?.getSettings().displaySurface==='window';
- // Never re-project a whole-display capture (it can include the overlay itself).
- const available=!ended&&vid.readyState>=2&&(mode==='file'||single);
- bg.hidden=!available||cfg.opacity===100;
- if(!available||bg.hidden)return;
- const sw=pip.screen.availWidth,sh=pip.screen.availHeight;
- const w=pip.innerWidth,h=pip.innerHeight;
+ const single=!ended&&mode==='live'&&track?.getSettings().displaySurface==='window';
+ // Default to a stable tint. A browser PiP window has no transparent desktop
+ // surface. Never loop a monitor capture (it may include this same window).
+ const active=single&&cfg.softBg&&cfg.opacity<100;
+ const info=!cfg.softBg?'静态底色 · 不重播游戏画面':cfg.opacity===100?'调低不透明度可查看柔化背景':!single?'仅共享单个游戏窗口时可用，当前为静态底色':'柔化背景来自共享画面，可能有轻微延迟';
+ const label=doc.getElementById('backInfo');
+ if(label.textContent!==info)label.textContent=info;
+ if(!active){
+   if(bg.srcObject){bg.pause();bg.srcObject=null}
+   bg.hidden=true;return;
+ }
+ // Let the browser display the original stream independently of OCR ticks.
+ // A soft low-contrast wash avoids duplicating edges around moving characters.
+ if(bg.srcObject!==stream){
+   bg.srcObject=stream;bg.muted=true;bg.disablePictureInPicture=true;
+   bg.play().catch(()=>{if(bg.srcObject===stream){bg.hidden=true;label.textContent='无法显示柔化背景，已切换为静态底色'}});
+ }
+ const sw=pip.screen.availWidth,sh=pip.screen.availHeight,w=pip.innerWidth,h=pip.innerHeight;
  if(!sw||!sh||!w||!h)return;
- if(bg.width!==w||bg.height!==h){bg.width=w;bg.height=h}
- const leftBorder=(pip.outerWidth-w)/2;
- const title=pip.outerHeight-h-leftBorder;
- const x=Math.max(0,Math.min(sw-w,pip.screenX+leftBorder-(pip.screen.availLeft||0)));
- const y=Math.max(0,Math.min(sh-h,pip.screenY+title-(pip.screen.availTop||0)));
- const sx=vid.videoWidth/sw,sy=vid.videoHeight/sh;
- const c=bg.getContext('2d');
- c.drawImage(vid,x*sx,y*sy,w*sx,h*sy,0,0,w,h);
+ const side=(pip.outerWidth-w)/2,top=pip.outerHeight-h-side;
+ const left=Math.round(Math.max(0,Math.min(sw-w,pip.screenX+side-(pip.screen.availLeft||0))));
+ const y=Math.round(Math.max(0,Math.min(sh-h,pip.screenY+top-(pip.screen.availTop||0))));
+ const position=[sw,sh,left,y].join('/');
+ if(overlay.position!==position){
+   Object.assign(bg.style,{width:sw+'px',height:sh+'px',left:-left+'px',top:-y+'px'});
+   overlay.position=position;
+ }
+ bg.hidden=false;
 }
 function renderOverlay(html){
  if(!overlay||!pip||pip.closed)return;
- if(!overlay.readout.hidden)overlay.readout.innerHTML=html;
+ updateBackdrop();
+ if(!overlay.readout.hidden)paintHud(overlay.readout,html);
  const d=overlay.doc;
  const ready=!!liveFrame&&!ended;
  d.getElementById('selectLive').textContent=ready?'框选当前画面':playing?'正在等待画面…':'共享游戏窗口';
  d.getElementById('selectLive').disabled=!ready&&playing;
+ d.getElementById('xpLive').disabled=!ready;
  d.getElementById('floatCheck').hidden=!session.review&&!session.snapshots.length;
  d.getElementById('floatCheck').textContent=session.review?'待核对金币 ›':'核对余额　'+fmt(session.snapshots.at(-1)?.coin)+' ›';
- d.getElementById('floatInfo').textContent=ready?(session.reason==='ok'?'已定位背包 · 可直接框选':'打开背包「消耗」页，点击上方按钮冻结画面。'):'选择单个游戏窗口后，即可在此处框选。';
- d.getElementById('backInfo').textContent=mode==='live'&&stream?.getVideoTracks()[0]?.getSettings().displaySurface!=='window'?'共享整个屏幕时使用静态底色':'游戏画面合成背景 · 最大化游戏时对位最佳';
+ d.getElementById('floatInfo').textContent=ready?(session.reason==='ok'?'背包已定位 · 可框选金币或药水':'经验可直接放大。框选金币或药水请打开消耗页。'):'先共享游戏窗口，即可在浮窗里放大经验条。';
 }
 function showPanel(){
  if(!overlay)return;
  overlay.controls.hidden=false;overlay.readout.hidden=true;
  syncDisplay();renderOverlay(hud());
- resizeFloat(358,Math.max(386,overlay.controls.scrollHeight+14));
+ resizeFloat(358,Math.max(430,overlay.controls.scrollHeight+14));
 }
 function instantFrame(){
  if(!ended&&vid.readyState>=2){
@@ -914,17 +1107,18 @@ $('acceptBalance').onclick=()=>{
 $('preview').onclick=e=>{
  const a=e.target.closest('[data-action]')?.dataset.action;
  if(a==='balance')reviewCoin();
+ if(a==='xp')startEdit('xp');
  if(a==='settings'){$('showRate').scrollIntoView({block:'center'});$('opacity').focus({preventScroll:true})}
 };
 function mountOverlay(win){
  const d=win.document;
  const style=d.createElement('style');style.textContent=document.querySelector('style').textContent;
  d.head.append(style);d.title='Artale 练级追踪';d.documentElement.lang='zh-CN';d.documentElement.className='floating';
- d.body.innerHTML='<canvas id="backdrop" hidden></canvas><div id="floatReadout"></div>'+
+ d.body.innerHTML='<div id="wash"><video id="backdrop" muted autoplay playsinline hidden></video></div><div id="floatReadout"></div>'+
  '<section id="controls" hidden><div class="ctrlTop"><strong>浮窗设置</strong><button id="back">返回统计</button></div>'+
- '<button id="selectLive" class="liveButton">框选当前画面</button><div id="floatInfo"></div>'+
- '<label class="shade">不透明度<input id="floatShade" aria-label="浮窗不透明度" type="range" min="25" max="100" step="1"><output id="shadeValue"></output></label>'+
- '<div id="backInfo"></div><label class="check"><input id="floatRate" type="checkbox">显示每小时净收益</label>'+
+ '<div class="selectFloat"><button id="xpLive" class="liveButton">放大经验条</button><button id="selectLive" class="liveButton">框选当前画面</button></div><div id="floatInfo"></div>'+
+ '<label class="shade">底色不透明度<input id="floatShade" aria-label="浮窗不透明度" type="range" min="25" max="100" step="1"><output id="shadeValue"></output></label>'+
+ '<label class="check"><input id="floatSoft" type="checkbox">使用柔化游戏背景</label><div id="backInfo"></div><label class="check"><input id="floatRate" type="checkbox">显示每小时净收益</label>'+
  KEYS.map(k=>'<div class="fDrug"><label class="check"><input id="f-'+k+'" type="checkbox">'+NAMES[k]+'</label><input id="unit-'+k+'" type="number" step="1" min="0" max="999999999" aria-label="'+NAMES[k]+'单价" placeholder="单价"><button data-pick="'+k+'">框选</button></div>').join('')+
  '<button id="floatCheck"></button></section>';
  const id=x=>d.getElementById(x);
@@ -933,8 +1127,11 @@ function mountOverlay(win){
    const a=e.target.closest('[data-action]')?.dataset.action;
    if(a==='settings')showPanel();
    if(a==='balance')reviewCoin(true);
+   if(a==='xp')floatEdit('xp');
  };
  id('selectLive').onclick=()=>floatEdit();
+ id('xpLive').onclick=()=>floatEdit('xp');
+ id('floatSoft').onchange=setSoft;
  id('floatCheck').onclick=()=>reviewCoin(true);
  id('back').onclick=()=>{compact();render()};
  id('floatShade').oninput=adjustShade;
@@ -944,8 +1141,9 @@ function mountOverlay(win){
    id('unit-'+k).oninput=e=>{$('price-'+k).value=e.target.value;$('price-'+k).oninput()};
    d.querySelector('[data-pick="'+k+'"]').onclick=()=>floatEdit(k)
  }
- win.addEventListener('resize',updateBackdrop);
+ win.addEventListener('resize',()=>{if(inFloat(panel))fitEditor();updateBackdrop()});
  win.addEventListener('pagehide',()=>{
+   id('backdrop').srcObject=null;
    for(const el of [panel,balance])if(el.ownerDocument===d){el.close();document.body.append(el)}
    if(pip===win){pip=null;overlay=null;$('pop').textContent='↗　打开置顶浮窗'}
  });
@@ -961,11 +1159,13 @@ $('pop').onclick=async()=>{
 };
 
 const canvas=$('canvas'),paint=canvas.getContext('2d');
-const palette={bag:'#182c48',coin:'#995808',xp:'#236b5c',hp:'#bf214b',mp:'#1162be',pie:'#be286a'};
-let draft,focusItem='bag',frozen,view,historyEd=[],pointer=null,want='bag',dirty=false;
-function pickImage(){
- $('pic').click()
-}
+const xpPatch=document.createElement('canvas'),pixels=xpPatch.getContext('2d');
+const palette={bag:'#182c48',coin:'#995808',xp:'#74ffcf',hp:'#bf214b',mp:'#1162be',pie:'#be286a'};
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let draft,focusItem='bag',frozen,view,historyEd=[],pointer=null,want='bag',xpFound=null;
+let lens=null,scale=0,editObserver=null,originalBag=null;
+function pickImage(){$('pic').click()}
 $('pic').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);
  try{const img=new Image();img.src=url;await img.decode();refPic=drawFrame(img);startEdit(want,refPic)}
@@ -974,115 +1174,323 @@ $('pic').onchange=async e=>{
 };
 $('fromPic').onclick=()=>{want='bag';pickImage()};
 $('edit').onclick=()=>startEdit('bag');
+$('editXp').onclick=()=>startEdit('xp');
+function alignDraft(obj,offset){
+ if(!offset)return;
+ obj.bag=add(obj.bag,offset[0]-obj.anchor[0],offset[1]-obj.anchor[1]);
+ obj.anchor=offset;
+}
+function freezeImage(img){
+ frozen=img;pointer=null;
+ const offset=locate(frozen,session.pos,true);
+ // Translate all in-progress selections together when the bag has moved.
+ for(const obj of [draft,originalBag,...historyEd])alignDraft(obj,offset);
+ if(offset&&errorAt(frozen,FEATURES.tab.slice(0,32).filter(p=>p[0]<1160),...offset)<32){
+   draft.tab=FEATURES.tab.map(([u,v])=>{
+     const i=((v+offset[1])*frozen.width+u+offset[0])*4;
+     return [u,v,frozen.data[i],frozen.data[i+1],frozen.data[i+2]];
+   });
+ }
+ xpFound=findXp(frozen,session.xpBox,true);
+ if(draft.xpAuto&&xpFound)draft.xp=[...xpFound.box];
+}
 function startEdit(k,picture,float=false){
  want=k;
- const img=picture||instantFrame()||latestBag||refPic||liveFrame;
- if(!img){note('请选一张打开背包「消耗」页的游戏截图，或共享游戏窗口并打开一次背包。');pickImage();return}
- moveDialog(panel,float);$('confirmReset').hidden=true;
- frozen=img;draft=structuredClone(cfg);historyEd=[];pointer=null;dirty=false;
- const offset=locate(frozen,session.pos,true);
- if(offset && errorAt(frozen,FEATURES.tab.slice(0,32).filter(p=>p[0]<1160),...offset)<26){
-    draft.tab=FEATURES.tab.map(([u,v])=>{
-        const i=((v+offset[1])*frozen.width+u+offset[0])*4;
-        return [u,v,frozen.data[i],frozen.data[i+1],frozen.data[i+2]];
-    })
+ const img=picture||instantFrame()||(k==='xp'?liveFrame:latestBag)||refPic||liveFrame;
+ if(!img){
+   note(k==='xp'?'请共享游戏窗口，或选择一张能看清经验数字的原图。':'请共享游戏窗口并打开背包，或选择一张「消耗」页截图。');
+   pickImage();return;
  }
- if(offset){draft.bag=add(draft.bag,offset[0]-draft.anchor[0],offset[1]-draft.anchor[1]);draft.anchor=offset}
- focusItem=k;
- $('zoom').checked=k!=='xp'&&k!=='bag';
+ moveDialog(panel,float);$('confirmReset').hidden=true;
+ draft=structuredClone(cfg);originalBag=structuredClone(cfg);historyEd=[];
+ freezeImage(img);
  if(!panel.open)panel.showModal();
- redraw()
+ pickSection(k);
+ editObserver?.disconnect();
+ const win=panel.ownerDocument.defaultView;
+ // An adopted dialog must be observed inside its own window. In particular
+ // Chromium applies the PiP size change asynchronously after a user click.
+ if(win.ResizeObserver){
+   let rect='';
+   editObserver=new win.ResizeObserver(()=>{
+     const key=[$('canvasArea').clientWidth,win.innerHeight].join('/');
+     if(key===rect)return;
+     rect=key;fitEditor();
+   });
+   editObserver.observe($('canvasArea'));
+ }
+ win.requestAnimationFrame(fitEditor);
 }
-const drawRect=(r,k,label)=>{
+function fitEditor(){
+ if(frozen&&panel.open&&focusItem==='xp'&&lens&&!pointer)redraw()
+}
+window.addEventListener('resize',()=>{if(!inFloat(panel))fitEditor()});
+panel.addEventListener('close',()=>{if(!panel.open){editObserver?.disconnect();pointer=null;frozen=null;historyEd=[]}});
+function remember(){historyEd.push(structuredClone(draft));if(historyEd.length>50)historyEd.shift()}
+function centerXP(box=draft.xp){
+ const [x,y,w,h]=box;
+ lens=[x+w/2,y+h/2];
+ if(!contains([0,0,frozen.width,frozen.height],box))lens=[frozen.width*.56,Math.max(0,frozen.height-52)];
+}
+function pickSection(k){
+ focusItem=k;pointer=null;releasePan();
+ $('zoom').checked=k!=='xp'&&k!=='bag';
+ if(k==='xp'){scale=0;centerXP()}else lens=null;
+ if(inFloat(panel))sizeEditor(k==='xp');
+ redraw();
+ if(k==='xp')canvas.focus({preventScroll:true})
+}
+function fittedZoom(){
+ const available=$('canvasArea').clientWidth-16;
+ return clamp(Math.floor(available/Math.max(248,draft.xp[2]+54)),1,4)
+}
+function lensView(){
+ const available=Math.max(200,$('canvasArea').clientWidth-16),ratio=scale||fittedZoom();
+ const width=Math.min(frozen.width,Math.floor(available/ratio));
+ const areaHeight=clamp(Math.round(panel.ownerDocument.defaultView.innerHeight*.32),118,300);
+ const height=Math.min(frozen.height,Math.max(36,Math.floor(areaHeight/ratio)));
+ // Leave the EXP label visible when fitting the whole reading.
+ const leftSpace=width-draft.xp[2];
+ const bias=!scale&&leftSpace>=54&&Math.abs(lens[0]-draft.xp[0]-draft.xp[2]/2)<2?Math.max(0,49-leftSpace/2):0;
+ return [clamp(Math.round(lens[0]-width/2-bias),0,frozen.width-width),
+         clamp(Math.round(lens[1]-height/2),0,frozen.height-height),width,height]
+}
+function currentView(){
+ if(focusItem==='xp'&&lens)return lensView();
+ if(focusItem!=='xp'&&$('zoom').checked){
+   const [x,y,w,h]=draft.bag,L=clamp(x-32,0,frozen.width-1),T=clamp(y-34,0,frozen.height-1);
+   return [L,T,Math.max(1,Math.min(frozen.width,x+w+32)-L),Math.max(1,Math.min(frozen.height,y+h+24)-T)]
+ }
+ return [0,0,frozen.width,frozen.height];
+}
+function drawRect(r,k,label){
  const [x,y,w,h]=add(r,-view[0],-view[1]);
  const c=palette[k];
+ if(k==='xp'&&focusItem==='xp'&&lens){
+   const f=scale||fittedZoom(),pad=2/f;
+   paint.save();
+   paint.fillStyle='#061d3569';paint.beginPath();paint.rect(0,0,canvas.width,canvas.height);paint.rect(x,y,w,h);paint.fill('evenodd');
+   paint.lineWidth=4/f;paint.strokeStyle='#041c26';paint.strokeRect(x-pad,y-pad,w+2*pad,h+2*pad);
+   paint.strokeStyle=c;paint.lineWidth=2/f;paint.strokeRect(x-pad,y-pad,w+2*pad,h+2*pad);
+   paint.fillStyle=c;
+   for(const a of [x-pad,x+w+pad])for(const b of [y-pad,y+h+pad])paint.fillRect(a-3.5/f,b-3.5/f,7/f,7/f);
+   paint.restore();return
+ }
  paint.lineWidth=4;paint.strokeStyle='white';paint.strokeRect(x,y,w,h);
- paint.lineWidth=2;paint.strokeStyle=c;paint.strokeRect(x,y,w,h);
+ paint.lineWidth=2;paint.strokeStyle=k==='xp'?'#186654':c;paint.strokeRect(x,y,w,h);
  paint.font='bold '+(view[2]<1000?14:21)+'px sans-serif';
  const height=view[2]<1000?22:30,top=y-height;
- paint.fillStyle=c;paint.fillRect(x,top,paint.measureText(label).width+14,height);
+ paint.fillStyle=paint.strokeStyle;paint.fillRect(x,top,paint.measureText(label).width+14,height);
  paint.fillStyle='#fff';paint.fillText(label,x+7,y-6)
-};
-function redraw(box){
- $('confirmReset').hidden=true;
- const choices=['bag','coin',...KEYS,'xp'],zoom=$('zoom').checked;
- $('choices').innerHTML=choices.map(k=>'<button data-k="'+k+'" class="'+(k===focusItem?'active':'')+'">'+NAMES[k]+(KEYS.includes(k)?' · '+draft[k].length:'')+'</button>').join('');
- $('instructions').textContent=focusItem==='bag'?'拖框选中含标题和底部金币的整个背包。之后切到金币或药品继续框选。':
- focusItem==='xp'?'框住完整经验数字和百分比，留出增长空间，避开 EXP 字母和进度条。':
- focusItem==='coin'?'框住浅底金额栏，左右留白，避开图标、文字和边框。':
- '每组单独拖一个框，紧贴左边第一位数字，向右留够四位，避开下一格。点击「清空本项」可重新框选。';
- const [x,y,w,h]=draft.bag;
- const l=Math.max(0,x-32),t=Math.max(0,y-34);
- view=zoom?[l,t,Math.min(frozen.width,x+w+32)-l,Math.min(frozen.height,y+h+24)-t]:[0,0,frozen.width,frozen.height];
- canvas.width=view[2];canvas.height=view[3];
- paint.putImageData(frozen,-view[0],-view[1]);
- drawRect(draft.bag,'bag','背包');
- if(draft.coin)drawRect(asAbs(draft.coin,draft.bag),'coin','金币');
- for(const k of KEYS) draft[k].forEach((a,i)=>drawRect(asAbs(a.r,draft.bag),k,NAMES[k]+' '+(i+1)));
- if(!zoom)drawRect(draft.xp,'xp','经验');
+}
+function paintView(box){
+ const xp=focusItem==='xp',factor=xp&&lens?(scale||fittedZoom()):1;
+ if(canvas.width!==view[2]*factor)canvas.width=view[2]*factor;
+ if(canvas.height!==view[3]*factor)canvas.height=view[3]*factor;
+ paint.setTransform(factor,0,0,factor,0,0);
+ if(factor>1){
+   if(xpPatch.width!==view[2])xpPatch.width=view[2];
+   if(xpPatch.height!==view[3])xpPatch.height=view[3];
+   pixels.putImageData(frozen,-view[0],-view[1],...view);
+   paint.imageSmoothingEnabled=false;
+   paint.drawImage(xpPatch,0,0);
+ }else paint.putImageData(frozen,-view[0],-view[1]);
+ if(!xp){
+   drawRect(draft.bag,'bag','背包');
+   if(draft.coin)drawRect(asAbs(draft.coin,draft.bag),'coin','金币');
+   for(const k of KEYS) draft[k].forEach((a,i)=>drawRect(asAbs(a.r,draft.bag),k,NAMES[k]+' '+(i+1)));
+ }
+ if((xp&&!box)||(!xp&&!$('zoom').checked))drawRect(draft.xp,'xp','经验');
  if(box)drawRect(box,focusItem,NAMES[focusItem]);
- $('undo').disabled=!historyEd.length;$('clearBox').disabled=!KEYS.includes(focusItem)&&focusItem!=='coin';
- $('retake').disabled=!liveFrame||ended;
- if(box)return;
+}
+function verifiedXp(box){
+ if(!box)return null;
+ const n=xpAt(frozen,box);
+ if(!n)return null;
+ // A cropped leading digit is still a valid number. Reject it if the
+ // full line next to the EXP label proves a different reading.
+ if(xpFound&&Math.abs(box[1]-xpFound.box[1])<25&&Math.abs(box[0]-xpFound.box[0])<190
+     &&(n.value!==xpFound.reading.value||n.pct!==xpFound.reading.pct))return null;
+ return n;
+}
+function readEditor(){
+ const xp=focusItem==='xp',read=xp?verifiedXp(draft.xp):null;
+ $('checkRead').className=xp?(read?'verified':'needsFix'):'';
+ if(xp){
+   $('checkRead').textContent=read?'已识别　'+fmt(read.value)+'　['+read.pct.toFixed(2)+'%]　·　'+draft.xp[2]+' × '+draft.xp[3]+' px':
+       '经验数字未读全。请包含第一位数字和百分号，或点击「自动定位」。';
+   return;
+ }
  const coin=draft.coin?line(frozen,asAbs(draft.coin,draft.bag),true):null;
  const group=KEYS.filter(k=>draft[k].length).map(k=>NAMES[k]+' '+draft[k].map(a=>fmt(quantity(frozen,asAbs(a.r,draft.bag)))).join(' + '));
  const result=detect(frozen,draft,null,true);
  const msg=result.state==='closed'?'未检测到匹配的道具栏标题':result.state==='tab'?'请打开消耗页并检查滚动位置':result.state==='ok'?'已识别':'检查'+NAMES[result.state]+'范围';
  $('checkRead').textContent=[msg,'金币 '+fmt(coin),...group,'经验 '+fmt(readXp(frozen,draft)?.value)].join('　·　')
 }
-$('choices').onclick=e=>{const k=e.target.dataset.k;if(!k)return;focusItem=k;$('zoom').checked=k!=='xp'&&k!=='bag';redraw()};
-$('zoom').onchange=()=>redraw();
-$('undo').onclick=()=>{if(historyEd.length)draft=historyEd.pop();redraw()};
-$('clearBox').onclick=()=>{historyEd.push(structuredClone(draft));draft[focusItem]=focusItem==='coin'?null:[];redraw()};
+function redraw(){
+ if(!frozen)return;
+ $('confirmReset').hidden=true;
+ const xp=focusItem==='xp',mag=!!lens&&xp,zoom=scale||fittedZoom();
+ const choices=$('choices'),key=[focusItem,...KEYS.map(k=>draft[k].length)].join('/');
+ if(choices.dataset.key!==key){
+  choices.dataset.key=key;
+  choices.innerHTML=['bag','coin',...KEYS,'xp'].map(k=>'<button data-k="'+k+'" class="'+(k===focusItem?'active':'')+'">'+NAMES[k]+(KEYS.includes(k)?' · '+draft[k].length:'')+'</button>').join('');
+ }
+ $('xpTools').hidden=!xp;$('bagZoom').hidden=xp;
+ $('xpMag').setAttribute('aria-pressed',String(mag));$('xpFull').setAttribute('aria-pressed',String(!mag));
+ $('zoomRead').textContent=mag?zoom+'×':'全图';
+ $('minus').disabled=!mag||zoom<=1;$('plus').disabled=mag&&zoom>=6;
+ panel.classList.toggle('editingXp',xp);$('canvasArea').classList.toggle('enlarged',mag);
+ $('instructions').textContent=focusItem==='bag'?'拖框选中含标题和底部金币的整个背包。之后切到金币或药品继续框选。':
+ xp?(mag?'框住完整数字和百分比。拖动四角调整，方向键微调，空格加拖动可平移画面。':'点击经验数字放大，或直接拖框。'):
+ focusItem==='coin'?'框住浅底金额栏，左右留白，避开图标、文字和边框。':
+ '每组单独拖一个框，紧贴左边第一位数字，向右留够四位，避开下一格。点击「清空本项」可重新框选。';
+ $('undo').disabled=!historyEd.length;$('clearBox').hidden=xp;
+ $('clearBox').disabled=!KEYS.includes(focusItem)&&focusItem!=='coin';
+ $('retake').disabled=!liveFrame||ended;
+ view=currentView();
+ if(mag&&draft.xp[2]>view[2])$('instructions').textContent='当前只显示局部。点击「放大经验条」恢复完整视图，或按住空格拖动画面。';
+ canvas.style.width=mag?(view[2]*zoom)+'px':'';
+ canvas.style.height=mag?(view[3]*zoom)+'px':'';
+ paintView();readEditor()
+}
+$('choices').onclick=e=>{const k=e.target.dataset.k;if(k)pickSection(k)};
+$('zoom').onchange=redraw;
+$('xpFull').onclick=()=>{lens=null;scale=0;if(inFloat(panel))sizeEditor(false);redraw()};
+$('xpMag').onclick=()=>{scale=0;centerXP();if(inFloat(panel))sizeEditor(true);redraw();canvas.focus({preventScroll:true})};
+function changeZoom(step,focus=null){
+ const old=scale||fittedZoom();
+ if(!lens){centerXP();scale=0;if(inFloat(panel))sizeEditor(true)}
+ else {
+   scale=clamp(old+step,1,6);
+   if(focus&&scale!==old)lens=[focus[0]+(lens[0]-focus[0])*old/scale,focus[1]+(lens[1]-focus[1])*old/scale];
+ }
+ redraw();canvas.focus({preventScroll:true})
+}
+$('plus').onclick=()=>changeZoom(1);
+$('minus').onclick=()=>changeZoom(-1);
+$('xpAuto').onclick=()=>{
+ if(!xpFound){$('checkRead').className='needsFix';$('checkRead').textContent='未找到完整的 EXP 标识。可切换全图，点击数字所在位置重新框选。';return}
+ remember();draft.xp=[...xpFound.box];draft.xpAuto=true;scale=0;if(inFloat(panel))sizeEditor(true);centerXP();redraw();canvas.focus({preventScroll:true})
+};
+$('undo').onclick=()=>{
+ if(historyEd.length)draft=historyEd.pop();
+ if(focusItem==='xp'&&lens)centerXP();redraw();
+};
+$('clearBox').onclick=()=>{remember();draft[focusItem]=focusItem==='coin'?null:[];redraw()};
 $('retake').onclick=()=>{
  const next=instantFrame();if(!next)return;
- const offset=locate(next,session.pos,true);
- if(offset){draft.bag=add(draft.bag,offset[0]-draft.anchor[0],offset[1]-draft.anchor[1]);draft.anchor=offset}
- frozen=next;pointer=null;dirty=dirty||historyEd.length>0;historyEd=[];redraw()
+ freezeImage(next);if(focusItem==='xp'&&lens)centerXP();redraw();
 };
 $('closeEdit').onclick=()=>closeDialog(panel);
 function pos(e){
  const b=canvas.getBoundingClientRect();
- return [Math.round(view[0]+Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*view[2]),Math.round(view[1]+Math.min(1,Math.max(0,(e.clientY-b.top)/b.height))*view[3])]
+ return [Math.round(view[0]+clamp((e.clientX-b.left)/b.width,0,1)*view[2]),Math.round(view[1]+clamp((e.clientY-b.top)/b.height,0,1)*view[3])]
 }
-function rect(e){const [x,y]=pos(e);return [Math.min(pointer[0],x),Math.min(pointer[1],y),Math.abs(pointer[0]-x),Math.abs(pointer[1]-y)]}
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointer=pos(e)};
-canvas.onpointermove=e=>{if(pointer)redraw(rect(e))};
-canvas.onpointercancel=()=>{pointer=null;redraw()};
+function corner(e){
+ if(focusItem!=='xp'||!lens||spaceDown)return null;
+ const [x,y,w,h]=draft.xp,bb=canvas.getBoundingClientRect();
+ const bx=(e.clientX-bb.x)*view[2]/bb.width+view[0],by=(e.clientY-bb.y)*view[3]/bb.height+view[1];
+ // The four visible handles sit just outside the crop. Keep the inside
+ // available for a fresh selection, even at the original first digit.
+ const f=bb.width/view[2];
+ for(const a of [-1,1])for(const b of [-1,1]){
+    const i=a===1?x+w:x,j=b===1?y+h:y;
+    if(Math.abs((bx-i)*f-a*3)<5&&Math.abs((by-j)*f-b*3)<5&&((bx-i)*a>0||(by-j)*b>0))
+      return {fixed:[a===1?x:x+w,b===1?y:y+h],cursor:a===b?'nwse-resize':'nesw-resize'};
+ }
+ return null
+}
+function rect(e){
+ const [x,y]=pos(e),[u,v]=pointer.fixed||pointer.start;
+ return [Math.min(u,x),Math.min(v,y),Math.abs(u-x),Math.abs(v-y)]
+}
+let spaceDown=false,lastWheel=0;
+canvas.onkeydown=e=>{
+ if(focusItem!=='xp'||pointer)return;
+ if(e.code==='Space'){e.preventDefault();spaceDown=true;canvas.style.cursor='grab';return}
+ const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(!dir)return;
+ e.preventDefault();
+ const r=[...draft.xp],offset=e.shiftKey?2:0;
+ r[offset]+=dir[0];r[offset+1]+=dir[1];
+ if(r[2]<20||r[3]<12||!contains([0,0,frozen.width,frozen.height],r))return;
+ remember();draft.xp=r;draft.xpAuto=false;
+ if(lens&&!contains(view,r))centerXP();redraw()
+};
+function releasePan(){spaceDown=false;canvas.style.cursor=''}
+canvas.onkeyup=e=>{if(e.code==='Space')releasePan()};
+canvas.onblur=releasePan;
+canvas.addEventListener('wheel',e=>{
+ if(focusItem!=='xp'||!lens||pointer||e.ctrlKey)return;
+ e.preventDefault();if(performance.now()-lastWheel<110)return;
+ lastWheel=performance.now();changeZoom(e.deltaY<0?1:-1,pos(e))
+},{passive:false});
+canvas.onpointerdown=e=>{
+ if(pointer||e.button!==0&&e.button!==1)return;
+ canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+ pointer={id:e.pointerId,start:pos(e),fixed:e.button===0?corner(e)?.fixed:null,dx:e.clientX,dy:e.clientY,pan:lens&&(spaceDown||e.button===1)?[...lens]:null}
+};
+canvas.onpointermove=e=>{
+ if(!pointer){if(!spaceDown)canvas.style.cursor=corner(e)?.cursor||'';return}
+ if(e.pointerId!==pointer.id)return;
+ if(pointer.pan){
+   const b=canvas.getBoundingClientRect();
+   lens=[clamp(pointer.pan[0]-(e.clientX-pointer.dx)*view[2]/b.width,0,frozen.width),clamp(pointer.pan[1]-(e.clientY-pointer.dy)*view[3]/b.height,0,frozen.height)];
+   view=currentView();paintView();return;
+ }
+ paintView(rect(e));
+};
+canvas.onpointercancel=()=>{pointer=null;releasePan();redraw()};
 canvas.onpointerup=e=>{
- if(!pointer)return;
- const r=rect(e),k=focusItem;pointer=null;redraw();
- const warn=t=>{$('checkRead').textContent=t};
+ if(!pointer||e.pointerId!==pointer.id)return;
+ const r=rect(e),k=focusItem,drag=pointer;pointer=null;
+ if(drag.pan||drag.fixed&&Math.hypot(e.clientX-drag.dx,e.clientY-drag.dy)<2){redraw();return}
+ if(k==='xp'&&!drag.fixed&&r[2]<6&&r[3]<6){
+   const full=!lens;
+   lens=full&&xpFound&&contains(xpFound.box,[...drag.start,0,0])?
+     [xpFound.box[0]+xpFound.box[2]/2,xpFound.box[1]+xpFound.box[3]/2]:drag.start;
+   if(full&&inFloat(panel))sizeEditor(true);
+   redraw();return
+ }
+ const warn=t=>{redraw();$('checkRead').className='needsFix';$('checkRead').textContent=t};
  if(r[2]<9||r[3]<12)return warn('范围太小，请重新框选。');
- const old=structuredClone(draft);
  if(k==='bag'){
    if(r[2]<290||r[3]<410)return warn('请选中完整背包，包含标题栏和金币。');
+   remember();
    const deltaX=draft.bag[0]-r[0],deltaY=draft.bag[1]-r[1];
    if(draft.coin)draft.coin=add(draft.coin,deltaX,deltaY);
    for(const name of KEYS)for(const a of draft[name]){
      a.r=add(a.r,deltaX,deltaY);a.guard=a.guard.map(([x,y,...rest])=>[x+deltaX,y+deltaY,...rest])
    }
    draft.bag=r;
- }else if(k==='xp'){draft.xp=r;draft.xpAuto=false}
- else{
+ }else if(k==='xp'){
+   remember();draft.xp=r;draft.xpAuto=false;
+   if(!lens){centerXP();scale=0;if(inFloat(panel))sizeEditor(true)}
+ }else{
     if(!contains(draft.bag,r))return warn('请在背包范围内框选。');
     const [x,y]=draft.bag,relative=add(r,-x,-y);
-    if(k==='coin')draft.coin=relative;
+    if(k==='coin'){remember();draft.coin=relative}
     else{
        if(r[2]>140||r[3]>96||r[3]<15)return warn('每次只框一组数量数字，不需要包含物品图标。');
        if(KEYS.some(n=>draft[n].some(({r:[a,b,w,h]})=>Math.min(a+w,relative[0]+r[2])-Math.max(a,relative[0])>7&&Math.min(b+h,relative[1]+r[3])-Math.max(b,relative[1])>9)))return warn('此处已框选，请勿重复。如果需要重选，请先清空该项。');
+       remember();
        const guard=guardFrom(frozen,r).map(([u,v,...rgb])=>[u-x,v-y,...rgb]);
        draft[k].push({r:relative,guard});draft.enabled[k]=true;
     }
  }
- historyEd.push(old);redraw();
+ redraw()
 };
 function applyRanges(confirmed=false){
- const reject=t=>{$('checkRead').textContent=t};
- if(!draft.coin)return reject('请框选金币。');
- if(![draft.coin,...KEYS.flatMap(k=>draft[k].map(a=>a.r))].every(r=>contains([0,0,draft.bag[2],draft.bag[3]],r)))return reject('金币或药水超出背包边界，请调整。');
- const changed=KEYS.some(k=>JSON.stringify(draft[k].map(a=>asAbs(a.r,draft.bag)))!==JSON.stringify(cfg[k].map(a=>add(asAbs(a.r,cfg.bag),draft.anchor[0]-cfg.anchor[0],draft.anchor[1]-cfg.anchor[1]))));
- if(dirty||historyEd.length||changed||JSON.stringify([draft.coin,draft.xp])!==JSON.stringify([cfg.coin,cfg.xp])){
+ const reject=t=>{$('checkRead').className='needsFix';$('checkRead').textContent=t};
+ const xpChanged=!same(draft.xp,cfg.xp)||draft.xpAuto!==cfg.xpAuto;
+ const differentItems=KEYS.some(k=>!same(draft[k],originalBag[k])||draft.enabled[k]!==originalBag.enabled[k]);
+ const bagChanged=differentItems||!same(draft.coin,originalBag.coin)||!same(draft.bag,originalBag.bag);
+ if((focusItem==='xp'||xpChanged)&&!verifiedXp(draft.xp))return reject('请检查经验框，包含完整数字和百分比后再保存。');
+ // Never require a visible inventory, or clear its history, for an EXP-only edit.
+ if(bagChanged){
+   if(!draft.coin)return reject('请框选金币。');
+   if(![draft.coin,...KEYS.flatMap(k=>draft[k].map(a=>a.r))].every(r=>contains([0,0,draft.bag[2],draft.bag[3]],r)))return reject('金币或药水超出背包边界，请调整。');
    const test=detect(frozen,draft,null,true);
    const miss=tracked(draft).find(k=>!draft[k].length);
    if(miss)return reject('请先框选'+NAMES[miss]+'，或取消后在设置里去掉勾选。');
@@ -1090,13 +1498,17 @@ function applyRanges(confirmed=false){
      const tip={closed:'未找到道具栏标题。请打开背包并重新取帧。',tab:'请切换到消耗页并重新取帧。',coin:'请框选浅色金币栏，包括全部数字。'};
      return reject(tip[test.state]||'请检查'+NAMES[test.state]+'的所有数量框，或在设置中取消勾选。')
    }
-   if(JSON.stringify(cfg.xp)!==JSON.stringify(draft.xp)&&!readXp(frozen,draft))return reject('经验数值未识别，请重新框选。');
+   const changed=KEYS.some(k=>!same(draft[k].map(a=>asAbs(a.r,draft.bag)),originalBag[k].map(a=>asAbs(a.r,originalBag.bag))));
    if(changed&&session.snapshots.length&&!confirmed){$('confirmReset').hidden=false;return}
    if(changed)clearLedger();
    else {session.candidate=null;session.review=null;session.problem=''}
-   draft.price=cfg.price;draft.showRate=cfg.showRate;draft.opacity=cfg.opacity;
-   cfg=draft;save();settings();note('范围已保存。');render()
+   cfg={...cfg,bag:draft.bag,coin:draft.coin,tab:draft.tab,anchor:draft.anchor,enabled:draft.enabled,hp:draft.hp,mp:draft.mp,pie:draft.pie};
  }
+ if(xpChanged){
+   cfg.xp=draft.xp;cfg.xpAuto=draft.xpAuto;
+   session.xpCandidate=null;session.xpBox=cfg.xp;session.nextXpScan=0;
+ }
+ if(xpChanged||bagChanged){save();settings();note();render()}
  closeDialog(panel);
 }
 $('apply').onclick=()=>applyRanges();
