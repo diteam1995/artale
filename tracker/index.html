@@ -253,6 +253,185 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
  .settings .sectionHead .selectButtons{gap:4px}
  .selectButtons button{padding-inline:5px}
 }
+/* Compact transport stays visible even when all statistics are hidden. */
+.runControls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff21}
+.runControls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.25;letter-spacing:0;min-height:30px;color:#e7f5fc;background:#ffffff14;padding:6px 8px;border-radius:7px}
+.runControls button::before{content:"";display:block;width:11px;height:11px;flex:none}
+.runControls [data-action=begin]::before{width:0;height:0;border-inline-start:9px solid currentColor;border-block:6px solid transparent}
+.runControls [data-action=pause]::before{box-sizing:border-box;border-inline:3px solid currentColor;width:9px}
+.runControls [data-action=reset]::before{content:"↺";font:18px/11px Arial,sans-serif;transform:translate(-2px,-1px)}
+.runControls button:enabled:hover{background:#ffffff29}
+.runControls button[data-action=begin]:enabled{background:#99e6d5;color:#123c49}
+.runControls button[data-action=begin]:enabled:hover{background:#b7f7e8}
+.runControls button[data-action=pause]:enabled{background:#c0e7f9;color:#10364a}
+.runControls button[data-action=pause]:enabled:hover{background:#d7f5ff}
+.runControls button:disabled{opacity:.44}
+.hud .net10{margin-top:2px}
+.hud .top b:empty{display:none}
+.hud .approx{margin-right:4px}
+.hud .top em{white-space:nowrap}
+.hud .top b{white-space:nowrap}
+.hud .top .gear{flex:none}
+.subtle,.archive h2 small{font-size:12px;color:var(--muted);font-weight:450;line-height:1.6}
+.check .subtle{margin-left:auto}
+.hero{padding-block:26px}
+.hero .intro{max-width:420px}
+#playTime{margin-left:6px}
+#player{font-family:inherit}
+#hint{line-height:1.7}
+#notice{border:1px solid #e6dcc1}
+#notice.success{border-color:#cae5df;background:#e3f5f0;color:#165e54}
+.sectionHead h2{white-space:nowrap}
+.visibility{border-top:1px solid var(--rule);padding-top:9px}
+.visibility summary{color:#1b546a;cursor:pointer;font-weight:600;font-size:13px;line-height:25px}
+.visibility summary:focus-visible{outline:2px solid #42aaba;outline-offset:2px}
+#displayCount{float:right;font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.visibility p{color:var(--muted);font-size:12px}
+.displayGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:7px 0 4px}
+.displayGrid .check{font-size:12.5px;min-height:30px;gap:7px}
+.displayGrid input{width:15px;height:15px;flex:none}
+.displayGrid .selectAll{grid-column:1/-1;display:flex;gap:8px;padding:6px 0}
+.selectAll button{background:var(--ice);font-size:12px;color:#1b5366;padding:5px 12px}
+.selectAll button:hover{background:#d4e8ee}
+#controls .visibility{border-color:#ffffff24;margin-bottom:7px;padding-top:6px}
+#controls summary{color:#c4e9f8}
+#controls .displayGrid{gap:1px 7px}
+#controls .displayGrid .check{font-size:12px;min-height:26px}
+#controls .selectAll button{font-size:11px;padding:5px 9px}
+#controls .floatVerify{display:flex;gap:6px;align-items:stretch;margin-top:7px}
+#controls .floatVerify button{flex:auto;white-space:nowrap;padding:8px 7px;width:auto;margin:0}
+#controls input{min-width:0}
+#controls{min-height:100vh}
+.floating #controls{padding:12px 14px 14px}
+.floating .visibility .check{color:#e4f3fc}
+.floating .compactDialog{max-height:100vh;width:100%;max-width:none;margin:auto;padding:14px;border-radius:12px}
+.floating .compactDialog .sectionHead{margin-bottom:6px}
+.floating .compactDialog p{font-size:12px;line-height:1.55}
+@container(max-width:260px){
+ .runControls{gap:4px}
+ .runControls button{font-size:11.5px;padding:6px 3px}
+}
+@container(max-width:205px){.runControls button::before{display:none}}
+/* The first observation never scrolls out of the comparison. */
+.coinReview{flex-wrap:wrap;color:#47647a;font-size:12px;margin-bottom:8px}
+.coinReview .tools{gap:5px}
+.coinReview button{font-size:12px;padding:6px 10px}
+#balances{background:#f1f7fa;border-radius:10px;padding:9px 14px;margin-bottom:10px}
+#balances>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;align-items:center;padding:4px 0;font-size:13px}
+#balances .cols{color:var(--muted);font-size:12px;padding:0 0 5px;border-bottom:1px solid #dce8ee;margin-bottom:3px}
+#balances span{display:flex;gap:5px;align-items:center}
+#balances .cols span+span{justify-self:end}
+#balances .mini{width:17px;height:17px}
+#balances strong{font:500 13px/1.5 Menlo,Consolas,monospace;letter-spacing:-.025em;text-align:right;overflow-wrap:anywhere}
+#balances strong:last-child{font-weight:650;color:#145e66}
+#journal{max-height:245px;scrollbar-width:thin;overscroll-behavior:contain}
+#journal .empty{padding-block:55px}
+.record>div{min-width:0}
+.record p,.record .num{overflow-wrap:anywhere}
+.book .end{padding-top:12px}
+.compactDialog{width:min(435px,96vw);padding:19px 21px}
+.compactDialog p{font-size:13px;line-height:1.6}
+#stockFields{margin:14px 0;display:grid;gap:9px}
+.stockLine{border-bottom:1px solid var(--rule);padding-bottom:9px}
+.stockLine label{display:flex;gap:7px;align-items:center;font-size:14px}
+.stockLine input,#runEditor input,#historyBar input,#historyBar select{border-radius:8px;padding:8px 10px;border:1px solid #cedeeb;background:#f9fcfd;min-width:0;color:var(--ink);font:inherit}
+.stockLine input{width:45%;margin-left:auto;font:15px/1.4 Menlo,Consolas,monospace}
+.samples{display:flex;gap:5px;flex-wrap:wrap}
+.samples canvas{height:36px;max-width:100%;margin-top:5px;border-radius:3px;cursor:default;image-rendering:pixelated}
+#stockHint,#coinAlert{color:#835b22;font-size:12px}
+#applyStock{margin-top:14px;width:100%}
+#keepLine{margin:14px 0}
+#resetIssue,#runError{color:#b43e54}
+#restart .tools{justify-content:flex-end;margin-top:18px}
+/* Numeric archive and map comparison. */
+.archive{margin-top:20px}
+.archive h2 small{margin-left:8px;vertical-align:middle}
+.archive .sectionHead{flex-wrap:wrap}
+.archive .sectionHead p{margin-top:4px}
+.archive .tools{gap:8px}
+.archive button{font-size:13px;padding-inline:14px}
+.archiveEmpty{padding:27px 0;border-top:1px solid var(--rule)}
+#historyBar{display:flex;gap:8px;margin-bottom:10px;font-size:13px}
+#historyBar input{flex:1}
+#historyBar select{cursor:pointer;max-width:52%}
+#historyList{display:grid}
+#historyNote:empty{display:none}
+#historyNote{margin-bottom:0}
+.runCard{display:grid;grid-template-columns:1.7fr 1fr 1fr .8fr auto;align-items:center;gap:18px;padding:18px 2px;border-top:1px solid var(--rule)}
+.runCard>div{min-width:0}
+.runCard h3{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.runCard p,.runCard span{font-size:12px;color:var(--muted)}
+.runCard p{margin-top:4px}
+.runCard b{display:block;font:650 19px/1.45 Menlo,Consolas,monospace;letter-spacing:-.045em;overflow-wrap:anywhere}
+.runCard .historyXp{color:#15567b}
+.runCard .historyNet{color:#09695e}
+.runCard .historyNet.down{color:#ac3e52}
+.runCard .historySum b{font-size:15px;color:#304f62;line-height:1.82}
+#moreRuns{margin:13px auto 0}
+#runEditor{width:min(680px,96vw);padding:21px 24px;overscroll-behavior:contain}
+#runEditor .sectionHead{margin-bottom:10px}
+#runEditor label{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--muted)}
+#runEditor input{width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#runEditor .mapField{font-weight:600}
+#runEditor #mapName{font-size:16px;font-weight:550}
+#runContext{margin:8px 0 14px}
+.runFields,#runDrugs fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-bottom:14px}
+#runDrugs fieldset{grid-template-columns:repeat(4,minmax(0,1fr));border:0;border-top:1px solid var(--rule);padding:10px 0;margin-inline:0;min-width:0}
+#runDrugs legend{font-size:13px;padding-right:8px;padding-left:0;color:var(--blue);font-weight:600}
+#runLead{grid-template-columns:1fr 1fr;padding:12px;background:#edf6f8;border-radius:12px}
+#runLead label{color:#15567b;font-weight:600}
+#runLead label+label{color:#09695e}
+#runEditor #runLead input{font-size:18px;color:inherit;font-weight:600;background:white}
+#runEditor input.modified{border-color:#49a693;background:#f5fcfa}
+#runEditor input[type=number]{appearance:textfield}
+#runEditor input::-webkit-inner-spin-button{appearance:none}
+#runEditor .editActions{justify-content:flex-end;margin-top:15px}
+#runEditor .delete{color:#ae3645}
+#restoreRun{margin-right:auto;color:var(--blue)}
+@media(max-width:980px){
+ .runCard{grid-template-columns:1.5fr 1fr 1fr auto;gap:14px}
+ .runCard .historySum{display:none}
+ .hero .intro{max-width:45%}
+ .floatArea{flex-shrink:0}
+}
+@media(max-width:740px){
+ .hero .intro{max-width:none}
+ .archive{margin-top:12px}
+ .runCard{grid-template-columns:1fr 1fr;gap:11px 14px}
+ .mapBlock{grid-column:1/-1;grid-row:1;padding-right:65px}
+ .runCard button{grid-column:2;grid-row:1;justify-self:end}
+ .runCard b{font-size:16px}
+ .archive .sectionHead{gap:11px}
+ .archive .tools{margin-left:auto}
+ #runEditor{padding:14px}
+ #runStats,#runDrugs fieldset{grid-template-columns:1fr 1fr}
+ #runEditor #runLead input{font-size:14px}
+ .runFields,#runDrugs fieldset{gap:10px}
+ #runEditor .editActions{gap:5px}
+ #runEditor button{font-size:13px;padding:7px 8px}
+}
+@media(max-width:460px){
+ #balances{padding:8px}
+ #balances>div{font-size:12px;grid-template-columns:1fr 1.1fr 1.1fr}
+ #balances strong{font-size:11.5px}
+ #balances .mini{width:14px;height:14px}
+ .coinReview{gap:7px}
+ .coinReview button{padding:6px 7px}
+ .displayGrid .check{font-size:12px}
+}
+@media(max-width:335px){
+ #controls .displayGrid .check{font-size:11px;gap:4px}
+ #controls .displayGrid{gap:2px 4px}
+ .displayGrid .check{font-size:11px;gap:4px}
+ .displayGrid{gap:0 4px}
+ #balances .mini{display:none}
+}
+#draftNotice{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-radius:10px;background:#eef6f6;padding:9px 14px;margin-bottom:12px;color:#20576b;font-size:13px}
+#draftNotice .small{background:#d6ebec}
+#labelLast{background:#ffffffce;margin-top:14px}
+#labelLast:hover{background:#fff}
+.moreBag{display:block;margin:10px auto 0}
+.floating #controls .ctrlTop{position:sticky;top:0;background:#123347;padding:8px 12px;margin:-12px -14px 10px;z-index:2}
 </style>
 </head>
 <body>
@@ -287,10 +466,11 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <div class="intro">
 <div class="status"><i id="dot"></i><span id="status">待连接</span></div>
 <h1 id="heading">练级追踪</h1>
-<p id="introText">经验持续更新，打开背包时结算金币和药耗。</p>
+<p id="introText">共享游戏窗口后点「开始」，开包时结算金币和药耗。</p>
 <div class="actions"><button class="primary" id="start">共享游戏窗口</button><button id="importBtn">导入录屏</button><input id="clip" type="file" accept="video/*" hidden></div>
 <div class="footnote" id="hint">画面只在本机识别 · 建议使用 Chrome 或 Edge</div>
-<div id="player" hidden><video id="v" muted playsinline></video><button id="play">暂停</button><span id="playTime"></span></div>
+<button id="labelLast" class="small" hidden>填写地图 · 编辑本次</button>
+<div id="player" hidden><video id="v" muted playsinline></video>录屏进度　<span id="playTime"></span></div>
 </div>
 <div class="floatArea"><div id="preview"></div><button id="pop">↗　打开置顶浮窗</button></div>
 </section>
@@ -301,7 +481,8 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <div class="fields"><span>记录项目</span><span>单价（金／个）</span><span>识别范围</span></div>
 <div id="prefs"></div>
 <div class="opts">
-<label class="check"><input type="checkbox" id="showRate">显示每小时净收益</label>
+<label class="check"><input type="checkbox" id="eco">省资源模式<span class="subtle">降低采集频率</span></label>
+<details class="visibility" id="displayOptions"><summary>浮窗显示项目<span id="displayCount"></span></summary><div id="displayGrid" class="displayGrid"></div><p>隐藏只影响显示，统计与记录仍会继续。</p></details>
 <label class="check" title="默认关闭，避免快速移动时出现延迟画面"><input type="checkbox" id="softBg">使用柔化游戏背景</label>
 <label class="shade">浮窗底色不透明度<input id="opacity" aria-label="浮窗不透明度" type="range" min="25" max="100" step="1"><output id="opacityValue"></output></label>
 </div>
@@ -310,13 +491,32 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 </section>
 <section class="sheet book">
 <div class="sectionHead"><h2>背包记录</h2><span id="count">0 次</span></div>
-<div class="coinReview" id="mainReview" hidden><span></span><button class="small" id="fixCoin">核对余额</button></div><div id="journal"></div>
-<div class="tools end"><button id="fresh">新建记录</button><button id="formula">查看计算方式</button></div>
+<div class="coinReview" id="mainReview" hidden><span></span><div class="tools"><button class="small" id="fixCoin">核对金额</button><button class="small" id="fixStock">核对药品</button></div></div>
+<div id="balances" hidden></div>
+<div id="journal"></div>
+<div class="tools end"><button id="fresh">重置本次</button><button id="formula">查看计算方式</button></div>
 </section>
 </div>
-<footer>ARTALE　/　练级追踪　 ·　 网页版 0.3 <span id="saveState">设置自动保存在当前浏览器</span></footer>
+<section id="history" class="sheet archive">
+<div class="sectionHead"><div><h2>追踪记录 <small id="historyCount">0 条</small></h2><p class="subtle">结束时自动保存到本机，可补填地图和修改数据。</p></div>
+<div class="tools"><button id="exportRecords" class="small" disabled>导出 CSV</button><button class="primary" id="saveRun" disabled>保存本次</button></div></div>
+<div id="draftNotice" hidden><span></span><div class="tools"><button id="recoverDraft" class="small">保存到记录</button><button id="dropDraft">忽略</button></div></div>
+<div id="historyBar" hidden>
+<input id="filterMap" type="search" maxlength="60" placeholder="搜索地图" aria-label="搜索地图">
+<select id="sortRuns" aria-label="记录排序"><option value="recent">最近追踪</option><option value="ten">每 10 分钟经验最高</option><option value="tenNet">每 10 分钟净收益最高</option></select></div>
+<div id="historyList"></div><button class="small" id="moreRuns" hidden>显示更多</button>
+<p class="hint" id="historyNote" role="status"></p>
+</section>
+<footer>ARTALE　/　练级追踪　 ·　 网页版 0.4 <span id="saveState">设置自动保存在当前浏览器</span></footer>
 </main>
 <dialog id="guide"><div class="sectionHead"><h2>使用说明</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<h3>准备、开始和暂停</h3>
+<p>先共享游戏窗口，按需要调整范围，再点「开始」。直接点浮窗的「开始」也能共享后立即计时。导入录屏会自动开始。暂停后计时和自动识别都停止，仍可在设置里框选、重新取帧。再点「开始」继续。</p>
+<p>实时游戏暂停时仍可变化。继续后，经验从下一次可靠读数接续，背包请立即打开一次。跨暂停区间默认排除，确认暂停期间没有交易、用药或拾取后，可在背包记录中点「计入本段」。导入的录屏在暂停时会停在原帧。</p>
+<h3>保存与重置</h3>
+<p>点「结束并保存」或等录屏播完，网页会自动保存数值，随后可补填地图或编辑。也可点「保存本次」。同一轮多次保存只更新同一条。重置时可选是否先保存，重置后保留共享、所有设置与历史记录。记录只保存在当前浏览器，可以导出 CSV 备份。</p>
+<h3>省资源模式与浮窗</h3>
+<p>默认开启省资源模式。平时只检查背包标题、经验条等局部区域，首次开包请停留 1～2 秒。若经常快速开关背包，可关闭省资源模式提高识别频率。设置中的「浮窗显示项目」不影响药品勾选和统计。</p>
 <h3>经验条可以单独放大</h3>
 <p>共享游戏窗口后，点击「设置 → 放大经验条」。只框数字、方括号和百分比，检查读数后保存，无需打开背包。可以用加减按钮或滚轮调节 1～6 倍。拖动四角改变大小，方向键移动选框，Shift 加方向键调整右边或下边。按住空格拖动画面，也可以切到「全图」后点击其他位置重新放大。</p>
 <p>累计经验旁显示本次经验条的净变化。比如从 99.80% 升级到 0.50%，累计增长为 +0.70%。升级时经验值按上一等级的进度估算。开局未满 10 分钟或 1 小时时，带有 ≈ 的经验效率按当前速度折算。</p>
@@ -325,13 +525,14 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <p>默认使用静态底色，移动时画面不会分层。不透明度只调节面板底色，浏览器无法直接透出桌面。共享单个游戏窗口时可以勾选柔化游戏背景，显示共享画面的模糊色块，仍会有采集延迟。</p>
 <h3>第一次开包建立起点</h3>
 <p>选择游戏窗口，打开背包「消耗」页并保持 1～2 秒。默认范围对应 1920 像素宽游戏截图，记录第六排前四组樱桃派。HP、MP 请先框选实际使用的物品。试算示例使用模拟数据，导入录屏可按实际时间采样。</p>
+<p>第一次有效读数固定为起始金币和药品数量。点「核对药品」可修正最后一次已记录的剩余总数，药耗、成本和净收益随之重算。若只有一次开包，修正的是起点。补货、用药和换格可能互相抵消。</p>
 <h3>想结算时再打开一次</h3>
-<p>当前净收益按有效区间累计，隐藏每小时净收益不影响记账。金额异常时先暂停该笔，点击「核对余额」确认或修改。两次开包间隔不限。关包期间保留上次收益并标注时间。建议开始和结束各开一次。若错过开头，只从首次识别成功时计算。短于 10 分钟会提醒样本较短。</p>
-<div class="equation">每小时净收益 =（有效区间的金币增量合计 − 勾选药品的消耗成本合计）× 3,600 ÷ 有效秒数合计</div>
+<p>当前净收益按有效区间累计，隐藏每小时净收益不影响记账。金额异常时先暂停该笔，点击「核对余额」确认或修改。两次开包间隔不限。关包期间保留上次收益并标注时间。建议开始和结束各开一次。若错过开头，只从首次识别成功时计算。有效时长不足 10 分钟时，≈ 表示短时折算。比较地图时，请尽量使用足够长的样本。</p>
+<div class="equation">每 10 分钟净收益 = 当前净收益 × 600 ÷ 有效开包秒数<br>每小时净收益 =（有效区间的金币增量合计 − 勾选药品的消耗成本合计）× 3,600 ÷ 有效秒数合计</div>
 <p>这是已观测时段的平均值，包含这段时间内的休息。未勾选的药不计成本，单价空白且有消耗时暂不估算净收益。数量只涵盖框选的可见组，不能区分使用、丢弃和交易。</p>
 <h3>交易、补货和移动格子</h3>
 <p>交易前后各开一次，在记录里排除这段时间。库存增加、余额减少会默认排除。区间内同时捡药、买药或卖装备时，余额与库存可能掩盖真实消耗，需要手动排除。用尽一组、整理或滚动后读数可能失效，请重新框选。只开背包的其他页不结算。</p>
-<p>关闭或刷新网页会清除本次记录。窗口缩放、遮挡或浏览器后台限速可能造成漏读，置顶时请留意同步提示。仅使用单一精简浮窗。</p>
+<p>未结束时会在当前标签页暂存最近的数字摘要。意外刷新后，可到追踪记录下选择是否保存，游戏画面需重新共享。窗口缩放、遮挡或浏览器后台限速可能造成漏读，置顶时请留意同步提示。仅使用单一精简浮窗。</p>
 </dialog>
 <dialog id="editor">
 <div class="sectionHead"><h2>框选识别范围</h2><button id="closeEdit">取消</button></div>
@@ -345,7 +546,7 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <div id="canvasArea"><canvas id="canvas" tabindex="0" aria-label="在画面上拖动框选识别范围"></canvas></div>
 <div class="tools" id="calTools"><button id="undo">撤销</button><button id="clearBox">清空本项</button><button id="retake">重新取帧</button><label class="check" id="bagZoom"><input type="checkbox" id="zoom">放大背包</label><button id="apply" class="primary">保存范围</button></div>
 <div id="checkRead" role="status"></div>
-<div id="confirmReset" hidden>药水范围已改变，保存会重置背包记录，保留经验。<button id="acceptReset" class="primary">确定保存</button></div>
+<div id="confirmReset" hidden>药品范围已改变。将保留已有记录，换框前后这段默认排除。确认统计的是同一批药品时，可在背包记录里计入本段。<button id="acceptReset" class="primary">确定保存</button></div>
 </dialog>
 <dialog id="balance">
 <div class="sectionHead"><h2>核对金币余额</h2><button id="cancelBalance">取消</button></div>
@@ -355,6 +556,29 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:57vh;max-widt
 <p id="coinAlert" role="status"></p>
 <button id="acceptBalance" class="primary">确认余额</button>
 </dialog>
+<dialog id="stock" class="compactDialog">
+<div class="sectionHead"><h2>核对药品剩余量</h2><button id="closeStock">取消</button></div>
+<p id="stockContext"></p><div id="stockFields"></div>
+<p id="stockHint" role="status"></p><button class="primary" id="applyStock">确认剩余数量</button>
+</dialog>
+<dialog id="restart" class="compactDialog">
+<div class="sectionHead"><h2>重置本次追踪？</h2></div>
+<p id="resetHint"></p><label class="check" id="keepLine"><input id="keepRun" type="checkbox" checked>先保存本次到追踪记录</label>
+<p id="resetIssue" role="alert"></p>
+<div class="tools"><button id="cancelReset">取消</button><button class="primary" id="doReset">确认重置</button></div>
+</dialog>
+<dialog id="runEditor">
+<div class="sectionHead"><h2 id="runTitle">编辑追踪记录</h2><button id="cancelRun">取消</button></div>
+<form id="runForm">
+<label class="mapField">地图名称<input id="mapName" type="text" maxlength="60" placeholder="例如 死龙墓地" list="knownMaps" autocomplete="off"></label><datalist id="knownMaps"></datalist>
+<p class="subtle" id="runContext"></p>
+<div id="runLead" class="runFields"></div>
+<div id="runStats" class="runFields"></div>
+<div id="runDrugs"></div>
+<p class="subtle">经验效率沿用浮窗的滚动统计。每 10 分钟净收益按有效开包时长折算。修改数量、金额或时长后关联值自动更新，手填的覆盖值会保留。清空覆盖值可恢复计算。</p>
+<div class="tools editActions"><button type="button" id="restoreRun">恢复原始数据</button><button type="button" class="delete" id="removeRun">删除记录</button><button class="primary" type="submit" id="applyRun">保存记录</button></div>
+<p id="runError" role="alert"></p>
+</form></dialog>
 <script>
 const FEATURES={"xp":{"7":["cfeefedffe7877988dde1222214bbc1222214bbc2122115eeb1111129ee7211113cdd3111116e991111116e99100111ae44100003ec11000008f70001011cd20001011cd20000055f9100000aae70000","7877776776deeefedffd898898bffc1211128ffa1211128ffa212202dff3112215ebb200111af66000003dd33001007f91100011be50000055da20000055da20000099e7000012ccc4000106dd910000","deeefeeffd899998aeed1111115ccc1111115ccc1122128ff9111113cdd6112215faa3011128e772011128e77201003cc44101006f91100011ad50000055ea20010055ea20011099e8100003aac50000","7777786666eeffefeffd788889affc1222227ffa1222227ffa211121cff4111125ecc2011119f66101113dd33000006f91100011ae50000044db20000044db20000088f7100103bbd4000015cca20110","6877776776efeeeedffe898898bffc1211128ee91211128ee9112213dff3112216fbb211112af77111004ed33101007f81110022be40010066ea10000066ea10001099e7000003ddc4100105dd910001","cefffffeee7988989ccf2122113ccd2122113ccd1111125ffb1111129ee7111113dcc4111116faa1111116faa100001be55000003eb11000008e70000011dd30000011dd30000055fa000000aae50000","dfeefffeee7888889cce1111115ccc1111115ccc1111127ff9111113aee6111115ebb3111128e881111128e88101002cd55100115ea11000229e70000022dc20000022dc20000066f9000001bbd50000","dfffffeffd7999999dde1111115ddb1111115ddb2111118ff8111114bdd5111116eaa3111129f771111129f77110114cc44000006e91100022ad50000044db20000044db20001177e8000002bbd40000","dffffefffd888888affd1211128ff91211128ff9111112cff4111115ecc211111af66211003ce33011003ce33000007e91100011ae50000044dc20000088e710000088e7100002bbd4011005dd920000","deeeeeeeee7888889dde1211215ccc1211215ccc1111117ff9111113add6111115ebb3001118e881001118e88100002cc44000005ea11000229d60000033eb20000033eb20000177f8100001bbd40000"],"0":["325888974328efffffd67ed76669fdaf923302efaf923302efbe511111dfbe511111dfbe501101dfbe500001cfbe500000cfbd400000cfad400001dfad400001dfbe501112fe9eb7446df93adfeedd93","34779a85536bfffdfdd9bebb868ccefc3302199ef91121188ef91111199ff91110088ff90000088ef90000088ef90000088ef90000077ef90000088ff900002aafee7756aeeb8cdddddcc50377865330","335899885236deffffe86cfa7778ed9f921111cf9f921111cf9f712221bf9e711111bf9e710001bfae600001bf9e600000af9e600000af9e700001bf9e700001bf8f600012cf7ea8556bf948edeeed94","336a9997434aeeeefea58fd8557cfbef512205dcef512205dcfd121113ecde201113ecdd211113ecec121113ecee111103dced000003dced000003eced000003ecde101114fccf85667ce74bedcced71","335899984327deffffd66de96669feaf722211dfaf722211dfbe511111dfbe511111dfbe511111dfbe400000dfbe400000dfbd400000dfbe400000dfbe400000dfbe500003ef9fa6556bf939eeddee92","335899984336dffffed65df96669feaf821122cfaf821122cfae611111cfae611111cfae611111cfae500011cfae500000bfae500000cfae500000cfae500000cfae501103ef8eb6556bfa39eeddee92","335899985326cffffed65cfa7769ef9f932211cf9f932211cfae611111bfae711111bf9e611111bfae600011af9e600000bf9e600000af9e600000bf9e600000bf9e600003df7eb7666afa28deddee93","336899973439efeeeeb59fe7666afbef511114edef511114eded211113dded211113dddd211113dddd211113dddd110002dcdd100002dcdd100002ecdd100002ecde100005fcbf96556ce74bfdddee71","336999963339effffeb49ee7667afbdf411114ecdf411114eced211114dded211113dced211113dced211113dcdd100013dcdd100003dcdd100002ecdd100002ecdd100005fccf85557de75beddded71","335899984327dfffffd66de96669feaf822211dfaf822211dfbe511111dfbe511111dfbe511111dfbe500000dfbe400000dfbd400000dfbe400000dfbe400000dfbe500013ef9fa6556bf939eeddee92"],"5":["8efffefffb8edd8889979f991211119f991211118faa1210018f992122218fcc9788846dcceddffc6dcceddffc2555556aae000001177f000000177e000000299e000000299e587777aeebaeffdeecc6","5777777885afeeefeeebafcc998886af88211221af882112219f881211129f882221119fcc8887748ddddddeec2444556cce0100101aae000000199e000000199e0100013aae677767bccbceffeeeaa5","6777766884cfffffeff7ceaa889883cd55121112cd55121112dc55111222cc55211220cdaa888883bddddedee84555559ffc0000003ddd0000004ddd0000004ddd0000007eec767788dee8cfeeefd882","beeeeeeff9bfbb888885ae77121111ae77121111ae77111111ae77222222afbb8887739deeeeeffa9deeeeeffa3544457ddd0000002bbe0000002aae0000003ccd0000003ccd677778bee9deeeffeaa3","aefffefeebafbb8888869f881111119f881111119f881211119f991222219fcc8887748dddddeffc8dddddeffc3444446cce000000299e000000299e0000003bbe0000003bbe677777aeebceeeeeeaa4","dffffffdd5ed99888883ea22111222ea22111222fa22121111ea33222111ed99888552ceeeddfee6ceeeddfee64544459ff90000006ffa0000006ffa0000009ff90000009ff9777779edd4eeeeefc660","8defeeefd58fc88888728fa21111118fa21111118fa11111117fa22222118ed88898416ceedddfd56ceedddfd52455555af800000006f900000017f900000019f800000019f84777889ed4aeeeeefc51","aeffeffffaafbb889886af88211111af88211111af77111111af88222111afbb8887748deeeeeffb8deeeeeffb3455456cce0000002aae0000002aae0100003bbd0100003bbd677778beeaceeeeeeaa3"],"3":["6777866443ceeeedfbb7798899cffa2111115ddb2111115ddb1111114bbd0222236eea4aaaabedd54ccccdedd71544456ddc0100001aae0000002bbe0000002bbe0000014ccd776679bee8cffffed883","6777887533aefeeeed93699999aed42102112af82102112af811121129e81321114cd529aaaabfa12acdddcea20443335ae700000006fa00001116f900001116f90000002af8568766cfb3adeeffea40","cfeeefe99579888aeee82122117eeb2122117eeb1122206ffa311112aff75aaaabecc35cccddecc55cccddecc52433448eeb0000003eed0000104eed0000017eec0000017eec877769ddd6cfffefd771","cfeeeeedd6688899cffa2111314ddd2111314ddd2111214bbd0322227ccb29bb9addd64ceeddedd74ceeddedd70333335aac0100002aaf0000002aad0100004ddd0100004ddd687769ddd9ceffeed993","dfffffe993799999eff71111117eeb1111117eeb1111126eeb1222229ff85a99abfcc36dddddecc46dddddecc41333337ffb0000003ddd0000004eed0000007eec0000007eec677779dee5eeeeefd661","cfffffebb5688888cff91122225ddc1122225ddc1111115ddc1222227eea39aaabedd54dddddecc54dddddecc51333336ddc0000102bbe0000002cce0000016ddc0000016ddc777778cee7dfeeffd772","cffffeebb5788889cffa1111125ccc1111125ccc1111115ccd1222226ddb3aaaaadee64cddddedd64cddddedd61433347ccd0000002aae0000002aae0000005ccd0000005ccd677778cee8deeeefd882","aefefffd72689888afd41112112af81112112af811111129e81222223ce6289aaacfa11bdcddde931bdcddde930343333ae800000006fa00000006fa0000002ae80000002ae8477777aec39eefeefb40"],"4":["332237cdd721114bfff721227efdd721227efdd71255cecee721aaf99ee615eec48ee73dee429ff73dee429ff78f88019dd6fd5524aee8fd99a9dffbacccbceffdacccbceffd343335aee80000028ee5","323333cfb3121288ffc11213eeffd11213eeffd1122affafc1116eaa6fc114df554fc008e8224fc008e8224fc05db2005fb0be72116fc3eeba99cfd99accbbcfeb9accbbcfeb2332447fc30100113fa1","334344de93121399ff921204ffff921204ffff92213dffaf92118f997fa215ee337e901bf7007f901bf7007f908fa1007fa0df52228ea3ff9a99dfc8abbcbbdfeaabbcbbdfea2343448fa20010115e81","233337ddd722114bfee712226ffee712226ffee71144decee712aae99ee616ffb39ee62ddd529ee62ddd529ee68f88029ee6ed4423aee7fd99aadffcbbbbbceffdbbbbbceffd333345aee80000029ee6","333344dea3232299ffa22213ffffb12213ffffb1212cffafa1117fbb6fa113de336fa12af7115fa12af7115fa16eb1115fa0be63226fb2deaaaacfd9abbbcccfeaabbbcccfea3333337fb30000005fa0","333344de93222299ff921224ffff921224ffff92112dffbf91118faa7f9114fd336f912bf6116f912bf6116f917ea1117f90df52227fa2eeaaaacfd8bbbbbbdfeabbbbbbdfea3333338fa30000006f90","333344dea2222299ffb21214ffffa11214ffffa1112cffbfa1117fbb6fb113de335fa12af7115fa12af7115fa16eb2115fa1be62226fb2debaaabfd9acbbbbdfeaacbbbbdfea3333337fb30000005fa0"],"2":["9efffffdd6588888beec1211212bbf1211212bbf1111211aae1111113ccf1122139eec20115bfcc420115bfcc40177dea3302aeed710007fbb5110009f772000009f772000009fbb7767779feeefeffe","9efffeddd6578898affb2111203bbf2111203bbf1200222aae1211103cce1100139ffb10116cebb510116cebb50277dea22129eed720007fdd5001109f770000019f77000001afbb7786669fffeefeee","8dfffffcc75899999ffc1122122bbf1122122bbf1211221aaf1022202cce111113affc11115bfcc611115bfcc61266de933028eed720006fdd5001109f771100009f771100008fbb7777789fffefeeee","afffffebb6588878cffb2022304ccd2022304ccd2222213bbd1111114dde110005affb01116ceaa401116ceaa40277ee933039eec610009fdd400001bf55011000bf55011000bfaa787777bfeeefeeed","efffefd66389999afdd3121121bff7121121bff7111112aff7111112bff7111138fdd31144bfc5511144bfc55126ddea20008edd810000ed66000000e811000000e811000000fb77777774ffffeeeeea","8eeefefdd6588888affc1211112bbe1211112bbe1111112bbe1111112cce1111139ffc11115cfbb411115cfbb40266eea22129eed710007ecc5000009f770000009f770000009faa7777779fffeeeeee","bfffefeaa5689989cff82111126ddb2111126ddb1111115ddb1111116ddb111126cee801337de88301337de8830399ec61104beeb51000bfaa310000dd55010000dd55010000df99777776dfeeeeeeec","aeeefeecc5688888bffb1122113ccd1122113ccd1111113bbd1111114ccd111114affb11115cfaa411115cfaa40277ee822039ffc610009fcc400000bf66000000bf66000000bfaa777776bfffeeeeed","ceeeeee772788889eee42122119ff82122119ff81111119ff9111112aff8111127edd400339fd66000339fd66015cceb40006dee920000de77200000ea22000000ea22000000ed88777776efeeeefeeb","eeffefd66388998afdd3112212bff7112212bff7111111aff7111112bff7111138fdd41144bfd5511144bfd55126ddea21108edd810000ed66000000e811000000e811000000fb88777774ffeeeeeeea"],"6":["24676686334aefeeeb649fea889742ff62002111fd11221221fc35554421feaeeeed71ffca999dd7ffca999dd7ff600017fafd001116f8fe000005f9fe100028f8cf96557de54afceeec810266887310","29efeeed637efa888742ef81111221ef81111221ef21111111ef23554321ef8efffe83efea778ce8efea778ce8df700004fbdf100003fbef000004fbef200015fbef200015fbbf95557be73afdddee82","3aeeeefc638ffa888731ff71111111ff71111111fe21111111fd24554321fe9efffd82ffda889ce6ffda889ce6ff500016f9fe000005f9fe000005f9fe100017f9fe100017f9cf96667dd64bfdeeed71","38dfeeee735dfb998942afa3111211afa3111211bf52111212bf53445421bfadffffa3bfeb998bfabfeb998bfabf810001febf400000febf400000febf500002febf500002fe8eb6556bf939eeddefa3"],"8":["34799998525aefffeec68ec85557ebaf711122eeaf711122eeaf521121eeaf611124ed7fb6556af94ceeeeeff47fc85568fbbd400000cecc201110cecc201110cecd300001debf744459dc5cdeddcec5","2589aa97425afeeefec5afc85558e9cf422213eccf422213eccf421123edcf412205fc8e96557cf73dfedddfe48fb87769f9de300002edcc101101cccc101101cced000012dcce655549fa7dddccedb4","35889986648efffefdd8beaa756dddfc3310288ffc3310288ffc2222199efc22122aafbd88678ddc8fffddeffabeaa768ccefa1100077ff80011066ef80011066ef80010077eec55545bbdaedddceee9","34899997434ceffffeb49fd65559f9cf412213eccf412213eccf311113ecbf411125fc8f95556ce83dfeeeefe48eb66669eadd200002dcdc100002ccdc100002ccdc100002dcce755558eb6ddddddec4","35888986636eeefffee8ceaa656ccefd3311188ffd3311188ffc1111188ffc22112aafbd88569ddc6feeeeeff9ce99667ccefa1100077ef80000066ef80000066ee90010077ffc66446bbe9eddddddd8","35889986646dffffeee8cebb656bbefd3311188ffd3311188ffc2211288eec2211299fbe88569ddc6feeeeefface99667bbefb0000077ef90000077ef90000077ef90000077efc55446bbe9eddcdedd8","346999985339efffffd66de85557ed7f922211cf7f922211cf7f811111bf7f921123df5dc6556afb29feeeeef75dc86667ee8e700000bf9e600000af9e600000af9e500001bf8f954447ee3aedccded6","34799998434aefffffd57ed85557fc8f821112df8f821112df8f721111cf8f721112ef6db6556bfa3afeeeeef66dc76668fd9e500000cfad400000afad400000afad400001cf9e854456ed4bedddded6"],"9":["246999884249cfffffc66dda557afc9fa12211ff9fa12211ff9f612220ef8f721111ef9f700016ef8ec7668cef27dfeedbff01688872ff10000000ef10000000ef00100016df1057888df803bfeefe82","337999974339eeffffc48ee8666dfbbf622212febf622212febf511112febf511111febf511115fe8fa5556dfe39eeffebfe02677761fe00000001fe00000001fe00000006fd0267778ef704deeefe81","36889984437dfffffdd5deaa67bffdf922122ddff922122ddff822112ccff811112ccff822114ddfec6656cfff8deeeebeef1577872ccf0000001ccf0000001ccf0000015ddf157778cff92aeeefe993","336899984338dfffffd46ee9666bfd9f822212ef9f822212ef9f711121df9f711111df9f811124ef7fb6556cff28deeeebff01588872df00000000df00000000df01000015ef0157778df803beeefe92","36889984438deefffdd5de9966bffdf922123ddff922123ddff822112ccff811111ccff911114ddfec7756bfff8deeeebeef1577872ccf0000001ccf0000001ccf0000005ddf257778cff92aeeeeeaa2","336899984338dfffffd46ee9666bfd9f822212ef9f822212ef9f711111df9f711111df9f811114ef7fb6556cff28deeeebff01588872df00000000df00000000df01000015ef0157778df803beeefe92"],"1":["335599ddcc88ddffffccaaffffffccaaffffffcc112255ddcc112255ddcc112244ddcc001144ddcc001144ddcc000033cccc000033cccc000033ddcc000033ddcc000033ddcc000044ddcc111144bbbb","2277aaeebbaaeeffffaaccffffffaaccffffffaa222288eeaa111188eeaa111177eeaa001177ee99001177ee99000077ee99000077ee99000077ee99000077ee99000077ee99000077ee99000077dd99","334499eebb99ddffffccbbffffffccbbffffffcc112266ddcc111155ddcc111155ddcc000044ccbb000044ccbb000044ddbb000044ddbb000044ddbb000044ddbb000044ddbb000044ddbb000044ccbb","3355bbff99aaeeffffaaccffffffaaccffffffaa222288eeaa111177eeaa111177ee99111177ee99111177ee99000077ee99000077ee99000077ee99000077ee99000077ee99000077ee99000077ee99","33666eeeeeddffffffffffffffffffffffffffff22222bbfff11111bbfff11111bbfff11111bbfff11111bbfff00000bbfff00000aafff00000aafff00000aafff00000aafff00000aaeee00000aaeee"]},"cash":{"4":["000003ac2000000aff3000004fff3000019fff300005dbdf30000bf5bf30005fb0bf30029e60bf2006f810cf300cf400bf304fc223bf427fdaabefc88ffffffffd5baaaaefc7000000bf41000001bf20","000000cc90000014ffc000005fffc00100efffd00100ffffb00005fcffb0009f71ffc105df30ffc00aff00ffc00ef901ffc09f9342ffc2cfbaaafff9cfffffffff7aa9bbffe9000001ffb0000000efc0","000000cc90000014ffc000005fffc00100dfffd00100ffffb00005fdffb0009f81ffc005df30ffc00aff00ffc01ff901ffc09f8342ffc3cfbaaafff9bfffffffff7aaacafff9000001ffc0000000efc0","000004cc2000002aff200000cfff300001ffff300005fbff30003be5ff3004df30ff300aff00ff300ff900ff303fd400ff30fc5222ff52fdbbbaffc8fffffffffdaaaaaaffb8000000ff30000000ff30","000000cc90000003ffc000006fffc00000efffc00000ffffc00006fcffc0009f90ffc005ef10ffc00bff00ffc00efa00ffc09f8322ffc2cfbbbbffeacfffffffff7aaaaaffe9000000ffc0000000ffc0"],"5":["bccccccca0efffffffc1ef30100000ef30000000ef20000010ef20000000ffa8889720ffffffffc2dffffeeff82122223ffb0000100ffc0100000ffc0000001ffb0000003ff8eeeeeffd60fffffff700","bccccccca0efffffffd0ef30111100ef20000000ef20000000ef20000000efa9889600efffffffd1dffffffff72222212ffb0000000efc0000000ffc0000000ffc0000002ff8deeeeefe60fffffff610","7bccccccb69ffffffff89f711110109f700000009f700000009f700000009fc88888409ffffffff88efffffffd1222222cfe00000009ff00000009fe0000000afe0000000dfdadedeeffc3cffffffa40","bccccccca3efffffffd3ef41000110ef40000000ef40000000ef40000000efa9888620efffffffd3dffffffffa2212122efc0000000cfd0000000dfd0000000dfd0000001efaeeeeeeff82fffffff720","bccccccca0efffffffd0ef30111100ef20000000ef20000000ef20000000efa9889600ffffffffd1dffffffff72222212ffb0000000ffc0000000ffc0000000ffc0000002ff8deeeeefe60fffffff610"],"1":["000033ccca1337bbfffedffffffffe9aabaafffe222211fffd000000fffe000000fffe000000fffe000000fffe000000fffe000000fffe000000fffe000000fffe000000fffe000000fffe000011fffe","000177ccc72447ddfff9fffffffff9bbbbddfff9222277fff9000055fff9000055fff9000066fff9000055fff9000055fff9000055fff9000055fff9000055fff9000066fff9000055fff9000055fff9"],"7":["cccccccccafffffffffd1001011ef90000001ff60000003fc30000017f81000005d920000018f71000003cf40000005ff1000003dfb0000017ff8000002afd5000003ffb210000dfc3000011ff810000","9cccccccb5cffffffff81111112cd50000004fb10000009f70000001ef3000000bfe0000000ffc0000000ff80000001fe3000000bf60000002fd10000007f90000001df3000000aff0000000dfe00000"],"3":["ccccccb600fffffffc611010102ff70010000ef90000000efa0000000ff71cacccfe603ffffffb503ceeffefd50000000efa0000001dfd0000000cfe0000000dfd0000003ff9fdeeeefc51fffffff510"],"8":["08bfeeeb500effeeffc05fb20018f57f810007f67f700007e66f80002bf41fe534bff20fffffffd03ff9547ef4af710008e7fe200005e9ff000006d8fe100006f7cf62215bf51dfffffe900468897520"],"6":["008bcccc2002ffffff305fe7211100afa1000000cf60000000cf517aa910cf9dffff81cffffffff9cfb10000ffcf600000ffcf500000ffcf600000ffbf800003ff7fd7435afc02efffff510047888600","01accccb0017ffffff00bfa3111100ef30000000ff10000000ef159a9600efbfffff40efffffffc4ff400004fbff100003fbef100003fbff100003fbef200018facf94347ee615fffffe200068887500","008bcccc2002ffffff305fe7211100afa1000000cf60000000cf527aa810cf9dffff81cffffffff8cfc10000ffcf600000ffcf500000ffcf600000ffbf910003ff7fd7435afb02efffff510047888600"],"9":["00aeffed3005ffffffb49fb30004ffcf700000ffcf500000ffcf500000ffcf600002ffbfa0002aff3ffc9adfff06fffffdff00012100ff00000000ff00000002ff00000018fe00eeeeffa200fffffe30","00aeeeed3005ffffffb49fb20004ffcf700000ffcf600000ffcf500000ffcf600002ffbf90002aff4ffc9adfff06fffffdff00012200ff00000000ff00000002ff00000017fe00eeeeffa200fffffe30"],"2":["09aaaa84000effeffc000000001bb033333009c3efeef007e3deee9008c2ee61028e70ee000bed1084007ec700002aeb400407fd7000ed0dc4006aed2f8006cfee2f800010112feccccdb43effffffd6"],"0":["006cdddc0002feeeef608e800000fdcf000200eecf006a00edcf006b00fdef006b00efdf006c00fdcf006c00fdcf006b00eedf006b00eedf007800fecf008200ffcf000002fc2aec9acf5001effffc00"]},"items":{"2":["ca877766667777addc612333333321029dc605abbbbbb96204ac616eeeeeeeed8214c5027777779bed611c62011111126dfa20c97543323203bfb30cbccbaa9a403bfb30cceeeeec9303cfb30cceeedd72026dfa20cceeda72037bed710ccdda51149ded7204ccc83125adeb62049ca61027bed941029bc71138ded831049bbc603aeec62015adccc517efa52016abcbbc618fe71000233349c618fe50000000003c618fe96666666531c518ffedddddddc60c518ffffffffffd71c5013333333333210ca877666766665567","9abbbabbb9aa9888899edeeeeedddefd8888eaeeeeedddceeb878e9deeeeeeedbeea78ebbbbbbbbcedced79dfeeeeeedbcfadd78cccccccdfcbebdc7899777899dcbebdc78998889ccecbfbdc78998999dfeccfbdc78999bccfdcdedcec79999aeedcdedcdec78aacdeddeedcdecc78bdfdddeedcdfcab89deccdfddceecab978ecceedcdecb999577e9dfcceec98888578e9eeaefc754555688e9ee9ffdcbbbbbb78e9deceeeeedeeec78e8dfeeeeeeeedcc78e8dfffffffffdbc79edcccccccdccdeddc98999999a9aa989"],"0":["7887433322233334558630136777641005232116adeeeed931110016cfecbbdeeb401015ced511126efa2102aed6100001bfd4103cfa20665118ed4104ef8108cb218ed4104df8107db218ed4103df8108db219ed4004df8108d9119ed4304df8108ca219ed4305df811bdc319ed4415ef810bdb329ee4305ef911bdc419ed4315ef8119aa319ed4405ef9109a6119ed4304df81165202afd3104df92000015dec2002aee954448dfc500003aeeedeeeec510231027ceeeeea30015652001233221013578752111111111478","569aaabbbbbbbaaa8579beecbbbbccefdb88addaaceeeedbceebaedabeeddddeebbecdeabeb9abbaace9dcebaecadeefecaeabbeabe9dd9878d9dbbbe9ce9dc5777d9dbbbe9ce9dc5777d9dbbbe9ce9dc5777dadbbae9ce9dc5447dadbbae9ce9dc4447dadbb9d9ceadc8878dadbb8c9ceadc8988daecb8d9ceadc99a8d9dcb8c9ceaddaab8d9dbb9c9ceaddaabcd9dbc8c9ceadeaacec9ebcceabebcfccedabe9deecbedbddedbbebbecdebbeedcccdebbdfabeecbdeeeedabeed9bcdfeddccccdeecc9abcdeeeeeeeedbcc"],"6":["89a912222233333339a8400123333311339420138abbbbb601492014befeeeed60149103afe85444310238328ee72100000034723aeb20000023554834be910000011223934be921111211122834bea44788863001514beb9deeeeec710414bffeca989ced60a44bffb511026dfb1a44bfc5100002cfd2b44cea3159921bfd2a34bea206cb21bfd2a33be9216a921bfd1943bea2048301bfc2943aec4101015efc1a317dfb74347cfd5094028efdccdefe710851016cfffffc51009862001334332002498752000011100146","24778aaabbbbbaa894669eeeccdddcdec9569deddccccdbaec948eeddefeeeecadca49ecdeebbbbbbceec49edeeaceeeeefeba5addecbefffed99795aedeacfffffeb75859edeaceddddddcb969edeabcccccbcdfd49ddecdeeeeedb9de39ddfeedbbbbcebad49edeecbddddcde9c59edfcbdffefdce9b49edeabeb77cdce9b59edeacea66bdcf9b6aedeacea77cdcf9c79edeaceb79ddcf9c69dceaaeddeeddf8c5adcddabdddddecae5aedbeeddccdecbef89dedbceeeeecbefdb9adfedddddddefeaccdadeeeeeeeeedaa"],"9":["ccbb843444435557d79841135655431027653216bdeeedb731344016cfedddefea404214cfc74445aee925119ee7200013bfd3621bfc50344119fd3311afb417a9319fe3301afb31689219fd44119fb31443119fd4211bfc4122014bfd42009ee832224aefd43104beda999cdffd441015aeeeeed8cfd452301357777529fd441640011211119fd381675100000018fd3b168610000003bfd26168300000028efa1116502555669dfd40157304cdeddffd510466204efffffb31036875111111011001588775443311112466","889ac899abbbbbbbca8abeeeddddddefd898ccedeeeeeeedeeb77fedeffeeeefedee76edefdcbcbbceede87edeecefffecdfdd88edfddedbcddcfdc78ecfddea8aaecfed78ecfdde87abecfed78ecedde97bdecfdd78dcfeeedcdeddedd76dceeedeeedcefed66edcfeededdeffdd66fecdeeeeeecdfed55bfecbbcccdbdfdd638beedddddeedfdd7367879bcdefedeed736974468aefddfdc537accbccdfeeefed4489eeeeedddefdce4696eeeedeeefecdf79a7fedeeeeedbdfc9bb8eeccccccdefdabbbacbbbccccbbdc8"],"8":["aaba855444445577699830134444441006363026bdddddc930221027dfdccccdeb303114cfb755557cf915116ee71000018ed26116ed60435107ee36116ec5095a208ee36116ec50423019ee36115ed7101103bfd16103bea54335aee7161017eedccddefb2061017eedcbbbded416116ce9754227bec2612aeb42101117ee4613cfa30133105ee4513dfa107aa505ee4513df910acc605ee5402dfa20333108ee5202afc6222225cfc20004cedbaaaacee4022015beffffffb4107730124555544210498620000110000015","55889aabbbbbba996669beedddddddefec57ceecdeeeeedcced56eddeeeddddeecce66ecdfcbcbcbbdecd77ecedadeeffccfcb68ecebadc9abfceac67eceaac8447eceac67ecebaeb9abeceac67daec9eefeebcebc56ebdeaddccccedbd66ecceeeeeedeecbf76ecbeeddddddfdbe88dcdebbcbccbdecc89ddecbeeeeeedecc89ddeadfddddededb7addeadc8689fdeba7addeadb5368fdeba79ddeadedcccfdeba78ddfddeeeddedecc67eddeeddddddedbd67eecdeeeeeeecade9acfedccccccccedbaabbeeeeeeeeeeecb"],"4":["cbceeecdb8655568bcbceeecc711233126cbddedb8304ab8216ccded99302bffb214abeddc6017effb313bbddc8314cfffb312bbdd9312aeeefb312bbdc7016deacfb212ccc9414bea6bfb315bb94129ed62bfc315bb7117de921bfb312b8314bec402bfb30283128ed7101bfc3028016dea3001bfc302703aec50001afb300517eea53334cfc632529ffdbaaabefeba5529fffeeeeeffffe761366777778cfd96360111111113bfc411a5300000001bfb201cbcbbbbb602bfb215ccdddddda40122027ccdeddedb97645669","85457435799abba96644574477cedddeb755575347adbcebbb855753368edaefaac95564459ceacff9bc9454346cecaeffabc845689aecaeeefaac7568cbbdbcdbceaac7568cbdbbeabae9ab6569aec9dcac9e9ab657bbdabdacc9eabd767aebaebbec9eabc79bdd9cdbdfc9eabd7aeeabebcefc9eabd8bdcadcbeffc9eabfdaeabecddddbaebcde9dadfedccdccfedcb9dadffeeeeeeffee98ecccccccccbecbcc9eeeeeeeeeb9ebade68989999cec9ebaec45997799a9c9eabca57aa669998deddecbabaaaa677768998ab"],"5":["cc755343544533343ca103444444444212ca01accccccccb810ca01dffeeeeeed920ca01dfd7554443211ca02dfc3010000013ca01dfb3013434335ca01dfb204966a566ba01efb2013223245ca01dfc4222221002ca01efe98888874104001dffeeeeeeda4091019aaa99aaced71c400222112127dea2ca43001000005cea2cbbbaaa998214cfa2bcacbbbbb9214cea29a63233331005cea2ba20000000029ee81ca137777778beeb30ca14deeeddeffc511ca15efffffed83013ca012221111110158cb533331133355679","67dbbabaccccbbbab68eedcddccccccced55eadddddddddb9de55e9cfefeeeeed9de45e9cebcccccccdee65e9ce8dfeeffefea65e8ce9dfdbaa997675e8ce9dea855654465e9ce8decbbabca645e9ce9bddedeeeeb44e8cfbcdddcccbee44e9dfeeeeeeed9ce44ebcdddddccceb9e46eeedddddddaddad45989bcccdfebcdad5457b887777abcdae54547ba889adbbdae6574444446debcdae67ddeededefdcebae45edbbbcccceeeace45ebdddeddefebbee44d9deeeeeedccedb44deeeeeeedeeedb9a9a889989aaa99a99"],"1":["ccceedb9654557acacccedc72025422698cccb533139cb513a8ccca0136aefe61398ccc616bdeffd61399ccc617eeeefe613a8ccca04888cfe613a9ccca012228fe613a9cccd732017fe613accccedba817fe61299ccceeee817fe6139accceeee817fe613abccceeee817fe512abccceeee817fe513aaccceeee817fe613a9ccceeee917fe61399ccceeee917fe613abccceeee917fe6139bccceeee917fe6139bccceeee917fe6139accceeee807fe6139accceeee817fd5149accceeee80111027aaccceeeeb5767899ba","645e7368bbbba98656447548cfddddda6666549adedcdcaec876665feddddfc9ec878ec5ecddeffc9d7988ec5daffeefc9e7778ec5ebccccfc9e7458ed6eeddc9fc9e7458ed7887ad9fc9e7568ed757a7e8fd9ea578ed747b6d8fd9eb749ed757b6d8fcaea95bedf7576d8ecae976bedf7575d8ecae9869cdf7576d8fcae97699ce77c6d9fcaea86b8ae77c6d9fd9ea86c8ae77c6d8fd9ea9788ae77c6d8fd9e9866acd7786e8edae9a87ddd7776e8fdae9988dd755b6e8edae9cb8cc77777eeddecabbccbaaa56667768bbb"],"7":["832211111112222226511232222222222033049baaaaaaaaa713304ceeeeeeeeffa13302566666537cf917620011110005cf60bb75322110017ed20cdcb76633003bf900bdddccc00005ee4006aaa99900029fc4022aaa9990005cf811427999894006ed50242799989302afa20242799999204de600442888887117fc40164288887402bf91037478cbb5116ed502773a8ccb3029ea20496337ccc305de710ab6606997228ec40277771698513bf920478885777515de6126888877776212110588888abbbb976668abcccc","49abbbcdddddddddc47dedddddddddddee57fedddddddddddde56eeefffffeffffde46fedccccccccdfce69dffeefeeeebdfbe6abbaaa9aefeaeebf468877778afbbfcdc567777746afadebe878777778bedcedcf96bbaaaa8dfcdfbdd98aa9999bfdbeecfb89aaaaa9cfbcfccb888aaaaa9de9efbeaa9888a9a9dc9eecf9bc8759acdfacfdefacb7658ccedaeecf9b89755559fdcecdf9b8a444448fbdebec996934457cdcedbfb899c3579cedcfbded999a5789bededbedc888878999ceeeefea8888aa99999aaa9988888"],"3":["b8333000333333459c602533355542017ac505ccdddddc94113b605ddeeeeeeea301c60113344458ee810c70000000001bfb21cb10066441018eb31bc30156542019eb31cb7011111101be920bb2012222226dc410c8005bbbbbcee7200c8007eeeeeffea400c83046544457ce821ca81000000006ec51cbc9600000004dd61cccedcccc6115ee71ccbccbbbb5005ee71cc97767772018ed51c50000000016dfa31b514998988adfc500c618eeeeeeffc5102c619eeeeeeda40036c6001111111000278c8522222222225798","89dcdeeddddeddc6376eccedcdccddfd9766fbdddcdddcbcedc66eafefefffeebcec65fecddddeecdeadd67cffffeeefdaebcd686ee777cdfebdbbe685dd999bcfeadbce795cededeefdbebdd788fdddddddcddbed56afadddcddeebcfd56be8eefeeefebbed56aebbccccccceadd68abfeeeeeeebccbd56732fffffffcbdbd6566633367cebcead8546633367edbce9e9543232227fdbddae56effeefeedacebae56eccbcccbcdfcbde46dbdeeedeefdceec76dbdddedddcceec9b6fffffffffffeb87db989aaaabbbaaaaa"]},"bag":[[712,157,248,246,244],[716,157,2,0,0],[720,157,250,247,246],[724,157,3,0,0],[728,157,251,248,247],[732,157,250,247,246],[736,157,252,249,248],[740,157,250,247,246],[744,157,250,247,248],[748,157,247,245,246],[752,157,2,0,2],[756,157,3,0,3],[760,157,3,0,1],[764,157,2,0,0],[768,157,250,247,246],[772,157,250,247,246],[776,157,2,0,0],[780,157,250,247,248],[784,157,3,0,0],[788,157,2,0,0],[792,157,250,247,246],[796,157,2,0,0],[800,157,5,2,1],[804,157,250,247,246],[712,161,251,248,247],[716,161,253,251,249],[720,161,248,248,246],[724,161,0,0,0],[728,161,0,0,0],[732,161,0,0,0],[736,161,0,0,0],[740,161,5,3,0],[744,161,248,246,244],[748,161,248,246,244],[752,161,1,1,3],[756,161,0,0,4],[760,161,0,0,4],[764,161,0,0,0],[768,161,248,248,248],[772,161,246,246,243],[776,161,3,3,3],[780,161,2,2,4],[784,161,0,0,0],[788,161,0,0,0],[792,161,249,249,249],[796,161,1,1,1],[800,161,0,0,0],[804,161,250,247,246],[712,165,248,246,244],[716,165,250,247,246],[720,165,247,247,247],[724,165,197,195,203],[728,165,191,189,197],[732,165,194,193,198],[736,165,195,191,199],[740,165,196,193,196],[744,165,250,247,246],[748,165,248,246,244],[752,165,194,192,206],[756,165,194,192,206],[760,165,194,193,200],[764,165,0,0,0],[768,165,248,248,246],[772,165,249,249,247],[776,165,3,3,3],[780,165,197,196,199],[784,165,194,193,200],[788,165,194,193,200],[792,165,0,0,2],[796,165,196,196,196],[800,165,0,0,0],[804,165,250,247,246],[712,169,250,247,246],[716,169,197,195,193],[720,169,248,249,244],[724,169,0,0,0],[728,169,196,195,200],[732,169,196,194,204],[736,169,195,192,195],[740,169,248,246,247],[744,169,250,248,244],[748,169,250,247,246],[752,169,194,193,198],[756,169,194,192,202],[760,169,194,193,198],[764,169,0,0,0],[768,169,250,247,246],[772,169,250,247,246],[776,169,3,0,1],[780,169,2,0,2],[784,169,194,193,198],[788,169,0,0,4],[792,169,0,0,0],[796,169,194,194,194],[800,169,0,0,0],[804,169,250,247,246],[712,173,248,246,244],[716,173,250,247,246],[720,173,248,248,246],[724,173,1,1,0],[728,173,194,194,196],[732,173,194,193,198],[736,173,195,192,195],[740,173,248,246,247],[744,173,246,244,242],[748,173,247,245,243],[752,173,196,195,198],[756,173,196,195,200],[760,173,196,195,200],[764,173,0,0,0],[768,173,248,246,244],[772,173,251,248,247],[776,173,2,0,0],[780,173,243,240,241],[784,173,247,247,244],[788,173,0,0,0],[792,173,0,0,0],[796,173,247,247,247],[800,173,0,0,0],[804,173,250,247,246],[712,177,247,247,247],[716,177,250,250,250],[720,177,247,247,247],[724,177,1,1,3],[728,177,1,1,1],[732,177,1,1,3],[736,177,0,0,4],[740,177,247,247,247],[744,177,0,0,0],[748,177,0,0,2],[752,177,1,1,1],[756,177,1,1,0],[760,177,1,1,0],[764,177,0,0,0],[768,177,1,1,0],[772,177,248,249,242],[776,177,0,0,0],[780,177,248,248,248],[784,177,246,246,246],[788,177,194,193,200],[792,177,0,0,0],[796,177,247,246,249],[800,177,0,0,0],[804,177,250,247,246],[712,181,248,248,248],[716,181,1,1,1],[720,181,197,196,201],[724,181,0,0,0],[728,181,0,0,0],[732,181,0,0,0],[736,181,0,0,0],[740,181,0,1,0],[744,181,0,1,0],[748,181,0,0,0],[752,181,192,192,192],[756,181,248,248,248],[760,181,248,248,248],[764,181,196,196,196],[768,181,0,0,0],[772,181,248,249,244],[776,181,0,0,0],[780,181,246,246,246],[784,181,252,252,249],[788,181,194,193,198],[792,181,0,0,0],[796,181,0,0,2],[800,181,7,5,6],[804,181,250,247,246],[1072,158,255,169,53],[1092,158,226,135,0],[1107,158,255,114,80],[1122,158,255,112,74],[1139,158,255,101,67],[1147,158,255,99,63],[1166,158,72,190,248],[1185,158,63,180,245],[1072,165,220,121,0],[1092,165,255,132,0],[1107,165,200,49,39],[1122,165,201,46,21],[1139,165,225,77,59],[1147,165,219,66,52],[1166,165,57,163,210],[1185,165,45,156,219],[1072,175,253,154,49],[1092,175,255,150,49],[1107,175,225,80,88],[1122,175,233,85,70],[1139,175,218,73,70],[1147,175,219,71,67],[1166,175,87,180,224],[1185,175,79,178,227],[1072,180,252,168,51],[1092,180,255,168,54],[1107,180,235,84,90],[1122,180,227,89,70],[1139,180,231,94,81],[1147,180,229,92,79],[1166,180,103,193,243],[1185,180,95,198,239]],"tab":[[794,209,254,132,155],[798,209,237,102,136],[812,209,236,102,138],[826,209,235,104,137],[844,209,239,101,136],[855,209,237,102,136],[862,209,220,84,121],[1174,209,187,187,187],[794,218,251,137,164],[798,218,237,102,134],[812,218,162,67,90],[826,218,169,73,101],[844,218,168,73,98],[855,218,237,102,136],[862,218,221,85,122],[1174,218,156,156,156],[794,226,255,134,157],[798,226,237,102,136],[812,226,145,81,98],[826,226,240,166,184],[844,226,126,90,100],[855,226,237,103,137],[862,226,219,85,124],[1174,226,151,151,151],[794,240,242,118,135],[798,240,236,103,123],[812,240,236,103,123],[826,240,235,102,122],[844,240,235,102,120],[855,240,238,103,117],[862,240,198,86,115],[1174,240,187,187,187],[1168,264,87,169,224],[1176,264,87,153,208],[1180,264,82,156,204],[1168,281,89,158,206],[1176,281,74,136,186],[1180,281,72,144,204],[1168,306,75,154,201],[1176,306,84,150,208],[1180,306,66,137,200],[1168,330,72,140,201],[1176,330,70,136,179],[1180,330,65,135,194],[1168,350,68,119,182],[1176,350,73,119,181],[1180,350,66,123,179],[1168,380,238,238,238],[1176,380,236,236,236],[1180,380,238,238,238],[1168,540,238,238,238],[1176,540,236,236,236],[1180,540,238,238,238],[1168,655,238,238,238],[1176,655,238,238,238],[1180,655,238,238,238]],"xpTag":[[974,977,225,225,225],[976,977,255,255,255],[978,977,255,255,255],[980,977,241,241,241],[982,977,255,255,255],[984,977,254,254,254],[986,977,250,250,250],[988,977,251,251,251],[990,977,255,255,255],[992,977,4,4,4],[994,977,9,9,9],[996,977,217,217,217],[998,977,255,255,255],[1000,977,253,253,253],[1002,977,33,33,33],[1004,977,255,255,255],[1006,977,255,255,255],[1008,977,251,251,251],[1010,977,255,255,255],[1012,977,238,238,238],[1014,977,182,182,182],[1016,977,0,1,0],[974,981,238,238,238],[976,981,242,242,242],[978,981,255,255,255],[980,981,252,252,252],[982,981,246,246,246],[984,981,248,248,248],[986,981,255,255,255],[988,981,255,255,255],[990,981,250,250,250],[992,981,254,254,254],[994,981,13,13,13],[996,981,245,245,245],[998,981,255,255,255],[1000,981,255,255,255],[1002,981,6,6,6],[1004,981,233,233,233],[1006,981,255,255,255],[1008,981,255,255,255],[1010,981,187,187,187],[1012,981,255,255,255],[1014,981,248,248,248],[1016,981,254,255,253],[974,984,255,255,255],[976,984,255,255,255],[978,984,255,255,255],[980,984,2,2,2],[982,984,40,40,40],[984,984,9,8,6],[986,984,23,27,30],[988,984,11,16,20],[990,984,255,255,255],[992,984,255,255,255],[994,984,253,253,253],[996,984,245,245,245],[998,984,255,255,255],[1000,984,5,10,13],[1002,984,0,1,2],[1004,984,253,255,254],[1006,984,255,255,253],[1008,984,176,176,176],[1010,984,23,23,23],[1012,984,165,165,165],[1014,984,249,249,249],[1016,984,248,244,243],[974,987,255,255,255],[976,987,249,249,249],[978,987,242,242,242],[980,987,252,252,252],[982,987,234,234,234],[984,987,253,252,250],[986,987,12,16,19],[988,987,57,62,66],[990,987,79,79,79],[992,987,248,248,248],[994,987,249,249,249],[996,987,254,254,254],[998,987,1,1,1],[1000,987,62,67,70],[1002,987,0,1,2],[1004,987,252,254,253],[1006,987,255,255,253],[1008,987,255,255,255],[1010,987,173,173,173],[1012,987,255,255,255],[1014,987,255,255,255],[1016,987,255,254,255],[974,990,255,255,255],[976,990,255,255,255],[978,990,255,255,255],[980,990,242,242,242],[982,990,255,255,255],[984,990,255,255,253],[986,990,8,12,15],[988,990,63,68,72],[990,990,40,40,40],[992,990,245,245,245],[994,990,255,255,255],[996,990,248,248,248],[998,990,31,31,31],[1000,990,47,52,55],[1002,990,0,1,2],[1004,990,254,255,255],[1006,990,250,250,248],[1008,990,252,252,252],[1010,990,252,252,252],[1012,990,255,255,255],[1014,990,243,243,243],[1016,990,46,41,47],[974,993,255,255,255],[976,993,255,255,255],[978,993,254,254,254],[980,993,17,17,17],[982,993,22,22,22],[984,993,21,21,21],[986,993,18,18,18],[988,993,0,0,0],[990,993,255,255,255],[992,993,246,246,246],[994,993,255,255,255],[996,993,243,243,243],[998,993,255,255,255],[1000,993,14,14,14],[1002,993,0,0,0],[1004,993,255,255,255],[1006,993,250,250,250],[1008,993,185,185,185],[1010,993,21,21,21],[1012,993,0,0,0],[1014,993,0,0,0],[1016,993,0,0,0],[974,995,255,255,255],[976,995,251,251,251],[978,995,255,255,255],[980,995,0,0,0],[982,995,27,27,27],[984,995,1,1,1],[986,995,0,0,0],[988,995,200,200,200],[990,995,255,255,255],[992,995,253,253,253],[994,995,149,149,149],[996,995,255,255,255],[998,995,254,254,254],[1000,995,95,95,95],[1002,995,18,18,18],[1004,995,255,255,255],[1006,995,255,255,255],[1008,995,128,128,128],[1010,995,20,20,20],[1012,995,8,8,8],[1014,995,3,3,3],[1016,995,0,0,0]],"pie":[[[718,677,238,238,222],[725,677,238,238,222],[732,677,238,238,222],[739,677,238,238,222],[746,677,237,232,224],[753,677,255,253,255],[760,677,0,0,0],[767,677,3,0,0],[774,677,236,236,220],[781,677,238,238,222],[718,683,238,238,222],[725,683,238,238,220],[732,683,238,238,222],[739,683,239,239,223],[746,683,255,150,175],[753,683,255,148,167],[760,683,215,139,158],[767,683,244,230,228],[774,683,241,210,216],[781,683,238,240,225],[718,689,238,238,222],[725,689,238,238,222],[732,689,238,237,224],[739,689,212,174,171],[746,689,240,213,222],[753,689,248,68,106],[760,689,237,85,123],[767,689,252,133,151],[774,689,255,222,218],[781,689,228,112,142],[718,695,238,238,222],[725,695,238,238,222],[732,695,237,236,223],[739,695,255,153,164],[746,695,255,188,212],[753,695,255,131,160],[760,695,255,219,220],[767,695,249,84,119],[774,695,234,111,137],[781,695,255,254,255],[718,701,238,238,222],[725,701,238,238,222],[732,701,255,118,147],[739,701,241,105,140],[746,701,255,206,229],[753,701,253,148,176],[760,701,255,186,200],[767,701,249,187,206],[774,701,216,108,129],[781,701,136,10,30],[718,707,239,237,222],[725,707,5,4,0],[732,707,255,183,208],[739,707,186,76,92],[746,707,215,128,144],[753,707,255,217,234],[760,707,178,71,82],[767,707,165,20,26],[774,707,241,79,91],[781,707,233,52,77]],[[806,677,238,238,222],[813,677,238,238,222],[820,677,238,238,222],[827,677,238,238,222],[834,677,9,0,0],[841,677,252,251,255],[848,677,0,0,0],[855,677,234,235,230],[862,677,238,238,222],[869,677,238,238,222],[806,683,238,238,222],[813,683,238,238,222],[820,683,238,238,222],[827,683,241,236,224],[834,683,253,138,156],[841,683,255,147,169],[848,683,219,139,169],[855,683,255,235,239],[862,683,244,206,214],[869,683,236,238,226],[806,689,238,238,222],[813,689,238,238,222],[820,689,239,236,224],[827,689,223,167,175],[834,689,254,251,255],[841,689,255,65,103],[848,689,236,86,123],[855,689,223,74,104],[862,689,254,221,216],[869,689,254,105,139],[806,695,238,238,222],[813,695,238,238,222],[820,695,239,236,226],[827,695,251,152,169],[834,695,255,105,146],[841,695,253,134,154],[848,695,254,222,219],[855,695,255,101,138],[862,695,229,116,138],[869,695,255,254,255],[806,701,238,238,222],[813,701,238,238,222],[820,701,230,131,149],[827,701,243,109,138],[834,701,255,168,197],[841,701,252,147,175],[848,701,255,185,201],[855,701,254,184,206],[862,701,222,112,126],[869,701,143,9,32],[806,707,238,238,222],[813,707,3,2,0],[820,707,255,180,201],[827,707,188,75,95],[834,707,224,132,147],[841,707,255,212,229],[848,707,180,74,85],[855,707,162,6,11],[862,707,240,88,97],[869,707,234,56,82]],[[893,677,238,238,222],[900,677,238,238,222],[907,677,238,238,222],[914,677,239,237,222],[921,677,237,236,223],[928,677,254,255,255],[935,677,31,0,0],[942,677,0,0,0],[949,677,236,238,224],[956,677,238,238,222],[893,683,238,238,222],[900,683,238,238,220],[907,683,238,238,222],[914,683,238,238,220],[921,683,245,150,175],[928,683,255,145,167],[935,683,234,130,152],[942,683,250,222,224],[949,683,241,213,216],[956,683,233,239,217],[893,689,238,238,222],[900,689,238,238,222],[907,689,238,237,224],[914,689,249,152,171],[921,689,255,204,219],[928,689,255,67,101],[935,689,240,85,117],[942,689,255,124,158],[949,689,255,218,224],[956,689,251,101,138],[893,695,238,238,222],[900,695,238,238,222],[907,695,238,237,224],[914,695,250,149,167],[921,695,254,201,216],[928,695,252,133,155],[935,695,244,231,222],[942,695,249,86,120],[949,695,252,103,122],[956,695,252,255,255],[893,701,238,238,222],[900,701,238,238,222],[907,701,254,113,140],[914,701,255,98,133],[921,701,255,212,227],[928,701,255,153,179],[935,701,255,177,200],[942,701,255,193,210],[949,701,220,101,132],[956,701,139,6,30],[893,707,238,238,222],[900,707,13,0,0],[907,707,255,182,202],[914,707,220,66,100],[921,707,213,122,148],[928,707,255,216,233],[935,707,178,71,84],[942,707,170,14,19],[949,707,242,82,97],[956,707,238,53,81]],[[981,677,238,238,222],[988,677,238,238,222],[995,677,238,238,222],[1002,677,238,238,222],[1009,677,238,235,225],[1016,677,255,245,251],[1023,677,27,0,0],[1030,677,240,239,228],[1037,677,236,239,222],[1044,677,238,237,224],[981,683,238,238,222],[988,683,238,238,222],[995,683,238,238,222],[1002,683,242,237,214],[1009,683,250,150,174],[1016,683,255,144,165],[1023,683,235,134,154],[1030,683,255,233,250],[1037,683,236,211,208],[1044,683,236,239,220],[981,689,238,238,222],[988,689,238,238,222],[995,689,236,238,224],[1002,689,255,151,175],[1009,689,252,209,224],[1016,689,247,74,112],[1023,689,242,86,123],[1030,689,231,68,101],[1037,689,255,220,222],[1044,689,255,102,142],[981,695,238,238,222],[988,695,238,238,222],[995,695,236,238,224],[1002,695,253,155,170],[1009,695,254,201,219],[1016,695,235,147,165],[1023,695,247,228,228],[1030,695,254,101,130],[1037,695,255,103,128],[1044,695,254,255,255],[981,701,238,238,222],[988,701,238,238,222],[995,701,255,114,140],[1002,701,255,96,131],[1009,701,255,213,232],[1016,701,255,151,178],[1023,701,255,178,196],[1030,701,255,183,201],[1037,701,222,101,132],[1044,701,143,2,27],[981,707,239,237,222],[988,707,13,0,0],[995,707,255,182,201],[1002,707,218,65,96],[1009,707,216,118,147],[1016,707,255,217,234],[1023,707,184,70,95],[1030,707,171,3,12],[1037,707,244,83,103],[1044,707,239,52,81]]]};
 
@@ -364,7 +588,7 @@ const KEYS=['hp','mp','pie'], NAMES={hp:'HP 药水',mp:'MP 药水',pie:'樱桃�
 function defaults(){
   return {bag:[690,141,516,708], xp:[1020,978,198,20], coin:[101,654,333,33],
    hp:[],mp:[],pie:[713,801,888,976].map((x,i)=>({r:[x-690,571,72,30],guard:FEATURES.pie[i].map(([u,v,...c])=>[u-690,v-141,...c])})),
-   enabled:{hp:false,mp:false,pie:true},price:{hp:'',mp:'',pie:''},anchor:[0,0],xpAuto:true,showRate:true,opacity:92,softBg:false};
+   enabled:{hp:false,mp:false,pie:true},price:{hp:'',mp:'',pie:''},anchor:[0,0],xpAuto:true,showRate:true,opacity:92,softBg:false,eco:true,visible:{}};
 }
 const unhex=s=>Float32Array.from([...s],c=>parseInt(c,16)/15);
 const loadFont=o=>Object.entries(o).flatMap(([n,list])=>list.map(v=>[n,unhex(v)]));
@@ -553,6 +777,9 @@ function quantity(img,r){
 }
 function detect(img,cfg,preferred,wide=true){
  const relative=locate(img,preferred,wide);
+ return detectAt(img,cfg,relative);
+}
+function detectAt(img,cfg,relative){
  if(!relative)return {state:'closed'};
  const [dx,dy]=relative;
  const bag=add(cfg.bag,dx-cfg.anchor[0],dy-cfg.anchor[1]);
@@ -599,6 +826,10 @@ function findXp(img,near=null,wide=true){
  const testPts=FEATURES.xpTag.filter((_,i)=>i%11===1||i%13===2);
  for(let y=Math.max(0,img.height-260);y<=img.height-21;y++){
    for(let x=Math.round(img.width*.18);x<img.width-198;x++){
+     // Check the alternating white strokes and black gap in the top
+     // row of EXP before comparing the entire label.
+     const j=((y-1)*img.width+x-44)*4,pixels=img.data;
+     if(pixels[j]<135||pixels[j+32]<135||pixels[j+64]>146||pixels[j+88]<135)continue;
      const dx=x-1020,dy=y-978;
      if(errorAt(img,testPts,dx,dy,34)>34)continue;
      const found=match([x,y,198,20]);if(found)return found;
@@ -620,15 +851,21 @@ function readXp(img,cfg,cache=null,time=0){
 const tracked=cfg=>KEYS.filter(k=>cfg.enabled[k]);
 function createSession(){
  return {snapshots:[],candidate:null,active:false,lastSeen:-Infinity,now:0,
-         xp:[],xpCandidate:null,reason:'closed',pos:null,problem:''};
+         xp:[],xpCandidate:null,reason:'closed',pos:null,problem:'',bagBreak:false,xpBreak:false,revision:0};
 }
 function actualRecord(s,point,continuing){
  const last=s.snapshots.at(-1);
- if(continuing&&last){
+ // Preserve the first observation of a session and the first one after
+ // a pause, including when the bag remains open and its values change.
+ if(continuing&&last&&s.snapshots.length>1&&!last.boundary&&!s.bagBreak){
    point.time=Math.max(point.time,last.time);
    point.skip=last.skip;
    s.snapshots[s.snapshots.length-1]=point;
- }else s.snapshots.push(point);
+ }else{
+   if(s.bagBreak&&last)point.boundary=s.bagBreak;
+   s.snapshots.push(point);
+ }
+ s.bagBreak=false;s.revision++;
  s.active=true;s.review=null;s.problem='';
 }
 function sampleBag(s,reading,time){
@@ -654,7 +891,7 @@ function sampleBag(s,reading,time){
  const point={time:s.candidate.time,coin:reading.coin,totals:{...reading.totals},key};
  // A large balance movement may be a trade or a shifted decimal place.
  // Hold it outside the ledger until checked or superseded by a normal sample.
- if(reading.coin==null||last&&Math.abs(reading.coin-last.coin)>Math.max(50000,(time-last.time)*5000)){
+ if(reading.coin==null||!s.bagBreak&&last&&Math.abs(reading.coin-last.coin)>Math.max(50000,(time-last.time)*5000)){
    // Keep the object stable while the user is verifying the same amount.
    // Replacing it on every tick made an open confirmation impossible to accept.
    const changed=s.review?.point.key!==key||s.review?.point.time!==point.time;
@@ -666,14 +903,30 @@ function sampleBag(s,reading,time){
  actualRecord(s,point,continuing);
  return true;
 }
+function lockManual(s){
+ s.manualLock=s.now-s.lastSeen<1.55;s.candidate=null;
+}
 function correctCoin(s,value){
  if(!Number.isSafeInteger(value)||value<0||value>999999999999)return false;
  const review=s.review,last=s.snapshots.at(-1);
  if(!review&&!last)return false;
- const point={...(review?review.point:last),coin:value,key:'manual-'+value};
- actualRecord(s,point,review?review.continuing:true);
- s.manualLock=s.now-s.lastSeen<1.55;s.candidate=null;
- return true;
+ const point={...(review?review.point:last),coin:value,key:'manual-'+value,adjusted:true};
+ if(review)actualRecord(s,point,review.continuing);
+ else{s.snapshots[s.snapshots.length-1]=point;s.revision++}
+ lockManual(s);return true;
+}
+function correctStock(s,changes){
+ const last=s.snapshots.at(-1),entries=Object.entries(changes);
+ if(!last||!entries.length||entries.some(([k,n])=>!KEYS.includes(k)||!Number.isSafeInteger(n)||n<0||n>99999999))return false;
+ s.snapshots[s.snapshots.length-1]={...last,totals:{...last.totals,...changes},adjusted:true,key:'stock-manual'};
+ s.revision++;lockManual(s);return true;
+}
+// A paused live window may still change. On resume, never charge those
+// changes automatically. A cross-pause inventory interval can be opted in.
+function resumeBoundary(s){
+ s.bagBreak=s.bagBreak||(s.snapshots.length>0);s.xpBreak=s.xp.length>0;
+ s.candidate=null;s.xpCandidate=null;s.manualLock=false;s.active=false;
+ s.lastSeen=-Infinity;s.problem=s.review?s.problem:'';s.reason='closed';
 }
 function summarize(points,cfg){
  const chosen=tracked(cfg),counts=Object.fromEntries(chosen.map(k=>[k,0]));
@@ -682,9 +935,9 @@ function summarize(points,cfg){
     const a=points[i-1],b=points[i],elapsed=b.time-a.time;
     const missing=chosen.some(k=>a.totals[k]==null||b.totals[k]==null);
     const restock=chosen.some(k=>b.totals[k]>a.totals[k]);
-    const problem=missing?'数据不全':restock?'库存增加':b.coin<a.coin?'余额减少':'';
+    const problem=missing?'数据不全':restock?'库存增加':b.boundary==='roi'?'框选变更':b.boundary?'跨暂停':b.coin<a.coin?'余额减少':'';
     const omit=!!(b.skip??problem)||missing||restock||elapsed<=0;
-    steps.push({omit,problem,forced:missing||restock});
+    steps.push({omit,problem,forced:missing||restock||elapsed<=0});
     if(omit){excluded++;continue}
     span+=elapsed;coin+=b.coin-a.coin;
     for(const k of chosen)counts[k]+=a.totals[k]-b.totals[k];
@@ -692,7 +945,7 @@ function summarize(points,cfg){
  const priced=chosen.every(k=>!counts[k]||(String(cfg.price[k]).trim()!==''&&Number.isFinite(+cfg.price[k])&&+cfg.price[k]>=0));
  const cost=priced?chosen.reduce((acc,k)=>acc+counts[k]*Number(cfg.price[k]),0):null;
  const net=span>0&&priced?coin-cost:null;
- return {counts,span,coin,cost,net,rate:net===null?null:net*3600/span,excluded,steps};
+ return {counts,span,coin,cost,net,tenNet:net===null?null:net*600/span,rate:net===null?null:net*3600/span,excluded,steps};
 }
 function sampleExp(s,r,time){
  if(!r||!Number.isFinite(r.pct)||r.pct<0||r.pct>=100||!Number.isSafeInteger(r.value)||r.value<0||(!r.value&&r.pct))return;
@@ -707,7 +960,7 @@ function sampleExp(s,r,time){
  // level contributes 10,000 units; death penalties reduce this total.
  const pct100=Math.round(r.pct*100);
  let added=0,progress=prev?.progress??0,levels=prev?.levels??0;
- if(prev){
+ if(prev&&!s.xpBreak){
     const wrap=prev.pct>=90&&r.pct<10&&r.value<prev.value*.5;
     const size=prev.pct>0?prev.value*100/(prev.pct+.005):null;
     if(wrap){
@@ -724,6 +977,7 @@ function sampleExp(s,r,time){
     }
     progress+=pct100-Math.round(prev.pct*100)+(wrap?10000:0);
  }
+ s.xpBreak=false;
  s.xp.push({...r,time,total:(prev?.total||0)+added,progress,levels});
  // Retain a little over one hour; lifetime progress travels with each point.
  if(s.xp.length>10000){
@@ -762,13 +1016,14 @@ function icon(k){
 }
 const KEY='artale-tracker-offline-v01';
 let cfg=defaults();
-try{const stored=JSON.parse(localStorage.getItem(KEY));if(stored?.anchor)cfg={...cfg,...stored}}catch{}
-let session=createSession(),mode='idle',pip=null,sourceURL='',stream=null,started=0,timer=null,playing=false,latestBag=null,lastRender=0,liveFrame=null,ended=false,refPic=null;
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(stored?.anchor)cfg={...cfg,...stored,visible:{...stored.visible}}}catch{}
+let session=createSession(),mode='idle',pip=null,sourceURL='',stream=null,timer=null,playing=false,lastRender=0,ended=false,refPic=null;
 const vid=$('v'),surface=document.createElement('canvas'),ctx=surface.getContext('2d',{willReadFrequently:true});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch{$('saveState').textContent='浏览器未允许保存设置'}}
-function note(msg=''){$('notice').hidden=!msg;$('notice').textContent=msg}
-function resetSession(){cropForReview=null;session=createSession();lastRender=0;note();render()}
+function note(msg=''){$('notice').hidden=!msg;$('notice').textContent=msg;$('notice').classList.toggle('success',/^(已保存|已修正|已保留)/.test(msg))}
+
 function settings(){
+ if(!$('displayGrid').firstElementChild)displayForm($('displayGrid'));
  syncDisplay();
  $('prefs').innerHTML=KEYS.map(k=>'<div class="field"><label><input id="toggle-'+k+'" type="checkbox" '+(cfg.enabled[k]?'checked':'')+'>'+icon(k)+NAMES[k]+'</label><input aria-label="'+NAMES[k]+'单价" id="price-'+k+'" min="0" max="999999999" step="1" type="number" placeholder="未填"><button id="roi-'+k+'">'+(cfg[k].length?cfg[k].length+' 组 ›':'去框选 ›')+'</button></div>').join('');
  for(const k of KEYS){
@@ -782,29 +1037,80 @@ function settings(){
    $('roi-'+k).onclick=()=>startEdit(k);
  }
 }
+const DISPLAY={
+ ten:'每 10 分钟经验',net:'当前净收益',tenNet:'每 10 分钟净收益',rate:'每小时净收益',
+ total:'累计经验',growth:'成长百分比',hour:'每小时经验',eta:'预计升级',
+ hp:'HP 药水',mp:'MP 药水',pie:'樱桃派',used:'药品已用量',left:'药品剩余量',
+ cost:'消耗成本',coin:'金币变化',time:'追踪时长',sync:'开包同步时间'
+};
+function visible(k){return k==='rate'?cfg.showRate!==false:cfg.visible?.[k]!==false}
+function displayForm(el,float=false){
+ const id=k=>k==='rate'?(float?'floatRate':'showRate'):(float?'float-':'show-')+k;
+ el.innerHTML=Object.entries(DISPLAY).map(([k,name])=>'<label class="check"><input type="checkbox" data-visible="'+k+'" id="'+id(k)+'">'+name+'</label>').join('')+
+ '<div class="selectAll"><button type="button" data-set="all">全部显示</button><button type="button" data-set="main">只看重点</button></div>';
+ el.onchange=e=>{
+   const k=e.target.dataset.visible;if(!Object.hasOwn(DISPLAY,k))return;
+   if(k==='rate')cfg.showRate=e.target.checked;else cfg.visible[k]=e.target.checked;
+   syncDisplay();save();render()
+ };
+ el.onclick=e=>{
+   const set=e.target.dataset.set;if(!set)return;
+   for(const k of Object.keys(DISPLAY)){
+     const on=set==='all'||['ten','net','tenNet','time'].includes(k);
+     if(k==='rate')cfg.showRate=on;else cfg.visible[k]=on;
+   }
+   syncDisplay();save();render()
+ }
+}
+function syncChoices(root){
+ for(const el of root.querySelectorAll('[data-visible]'))el.checked=visible(el.dataset.visible)
+}
 function hud(s=session,list=tracked(cfg),m=summarize(s.snapshots,cfg)){
  const x=xpStats(s),last=s.snapshots.at(-1);
  const row=(name,val,cls='',tip='')=>'<div class="line '+cls+'"'+(tip?' title="'+tip+'"':'')+'><span>'+name+'</span><strong>'+val+'</strong></div>';
  const efficiency=(n,est)=>(est&&Number.isFinite(n)?'<small class="approx">≈</small>':'')+fmt(n);
- const growth=x.latest?'<small class="growth'+(x.growth<0?' down':'')+'">'+(x.growth>0?'+':'')+x.growth.toFixed(2)+'%</small>':'';
+ const growth=x.latest?(x.growth>0?'+':'')+x.growth.toFixed(2)+'%':'—';
  const stale=last?(mode==='example'?'试算示例':('同步于 '+clock(last.time)+(s.now-last.time>=2?' · '+age(s.now-last.time)+'前':''))):'等待首次开包';
- const caption=(!last?'':!m.span?' · 等待下次':m.cost===null?' · 请填单价':!cfg.showRate?'':m.span<600?' · 短时估算':' · 区间均值')+(m.excluded?' · 已排除 '+m.excluded+' 段':'');
- const warn=s.review?'<button class="reviewNow" data-action="balance">'+(s.problem==='jump'?'金额跳变':'未读清金额')+' · 核对余额 ›</button>':!ended&&playing&&s.problem?'<div class="sync bad">未结算 · 检查'+(NAMES[s.problem]||'消耗页与滚动位置')+'</div>':'';
+ const caption=(!last?'':!m.span?' · 等待下次':m.cost===null?' · 请填单价':!visible('tenNet')&&!visible('rate')?'':m.span<600?' · 短时估算':' · 区间均值')+(m.excluded?' · 已排除 '+m.excluded+' 段':'');
+ const warn=s.review?'<button class="reviewNow" data-action="balance">'+(s.problem==='jump'?'金额跳变':'未读清金额')+' · 核对余额 ›</button>':
+   playing&&s.bagBreak?'<div class="sync bad">'+(s.bagBreak==='roi'?'已换框':'已继续')+' · 请开包建立续接起点</div>':
+   playing&&s.problem?'<div class="sync bad">未结算 · 检查'+(NAMES[s.problem]||'消耗页与滚动位置')+'</div>':'';
  const lost=playing&&!ended&&s.now-(x.latest?.time||0)>5;
  const noPrice=m.span&&m.cost===null;
- const reading=row('每 10 分钟经验',efficiency(x.ten,x.estimateTen),'focus ten',x.estimateTen?'未满 10 分钟，按当前速度折算':'近 10 分钟经验')+
- row('当前净收益',noPrice?'<small class="missing">待填单价</small>':signed(m.net),'focus money'+(m.net<0?' loss':''),'截至最近一次有效开包，金币变化减去勾选的药品成本')+
- '<hr>'+row('累计经验',signed(x.latest?.total)+growth,'total','从首次识别起，经验条累计变化。每升一级计入 100%')+
- row('每小时经验',efficiency(x.hr,x.estimateHour),'',x.estimateHour?'未满 1 小时，按当前速度折算':'近 1 小时经验')+
- row('预计升级',x.eta>0?clock(x.eta):'—')+
- (list.length?'<hr><div class="label">药水消耗<span>已用 / 剩余</span></div>'+list.map(k=>row(icon(k)+NAMES[k],(m.span?fmt(m.counts[k]):'—')+' / '+fmt(last?.totals[k]))).join('')+row('消耗成本',m.span?fmt(m.cost):'—'):'')+
- '<hr>'+row('金币变化',m.span?signed(m.coin):'—')+(cfg.showRate?row('每小时净收益',signed(m.rate),'rate'+(m.rate<0?' loss':'')):'')+'<div class="sync">'+stale+caption+'</div>'+warn+
+ const groups=[];
+ function group(rows){const html=rows.filter(Boolean).join('');if(html)groups.push(html)}
+ group([
+  visible('ten')&&row(DISPLAY.ten,efficiency(x.ten,x.estimateTen),'focus ten',x.estimateTen?'未满 10 分钟，按当前速度折算':'近 10 分钟经验'),
+  visible('net')&&row(DISPLAY.net,noPrice?'<small class="missing">待填单价</small>':signed(m.net),'focus money'+(m.net<0?' loss':''),'截至最近一次有效开包，金币变化减去勾选的药品成本'),
+  visible('tenNet')&&row(DISPLAY.tenNet,(m.span<600&&m.tenNet!==null?'<small class="approx">≈</small>':'')+signed(m.tenNet),'rate net10'+(m.tenNet<0?' loss':''),'有效开包区间的平均净收益，折算为 10 分钟')
+ ]);
+ group([
+  visible('total')?row(DISPLAY.total,signed(x.latest?.total)+(visible('growth')&&x.latest?'<small class="growth'+(x.growth<0?' down':'')+'">'+growth+'</small>':''),'total','从首次识别起，经验条累计变化。每升一级计入 100%'):
+    visible('growth')&&row(DISPLAY.growth,growth,'total'+(x.growth<0?' loss':'')),
+  visible('hour')&&row(DISPLAY.hour,efficiency(x.hr,x.estimateHour),'',x.estimateHour?'未满 1 小时，按当前速度折算':'近 1 小时经验'),
+  visible('eta')&&row(DISPLAY.eta,x.eta>0?clock(x.eta):'—')
+ ]);
+ const drugs=list.filter(visible),used=visible('used'),left=visible('left');
+ group([
+  !!drugs.length&&(used||left)&&'<div class="label">药水消耗<span>'+[used&&'已用',left&&'剩余'].filter(Boolean).join(' / ')+'</span></div>'+
+   drugs.map(k=>row(icon(k)+NAMES[k],[used&&(m.span?fmt(m.counts[k]):'—'),left&&fmt(last?.totals[k])].filter(Boolean).join(' / '))).join(''),
+  !!list.length&&visible('cost')&&row(DISPLAY.cost,m.span?fmt(m.cost):'—')
+ ]);
+ group([
+  visible('coin')&&row(DISPLAY.coin,m.span?signed(m.coin):'—'),
+  visible('rate')&&row(DISPLAY.rate,signed(m.rate),'rate'+(m.rate<0?' loss':'')),
+  visible('sync')&&'<div class="sync">'+stale+caption+'</div>'
+ ]);
+ const reading=(groups.join('<hr>')||'<div class="sync">在设置中选择要显示的数据</div>')+warn+
  (lost?'<button class="reviewNow" data-action="xp">经验未更新 · 放大校准 ›</button>':'');
- return {reading,time:clock(s.now),label:mode==='example'?'示例':ended?'已结束':playing?'追踪中':'',on:playing};
+ return {reading,time:visible('time')?clock(s.now):'',label:mode==='example'?'示例':ended?'已结束':playing?'追踪中':connected()?(hasRun?'已暂停':'待开始'):'',on:playing};
 }
 // Keep the settings button mounted, even if a reading changes during a click.
 function paintHud(root,data){
- if(!root.firstElementChild)root.innerHTML='<div class="hud"><div class="line top"><span><i></i>ARTALE <em></em></span><b></b><button class="gear" data-action="settings" title="浮窗设置" aria-label="设置"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></svg>设置</button></div><hr><div class="readings"></div></div>';
+ if(!root.firstElementChild)root.innerHTML='<div class="hud"><div class="line top"><span><i></i>ARTALE <em></em></span><b></b><button class="gear" data-action="settings" title="浮窗设置" aria-label="设置"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></svg>设置</button></div><hr><div class="readings"></div><div class="runControls"><button data-action="begin" title="开始或继续本次追踪">开始</button><button data-action="pause">暂停</button><button data-action="reset">重置</button></div></div>';
+ root.querySelector('[data-action="begin"]').disabled=playing||connecting;
+ root.querySelector('[data-action="pause"]').disabled=!playing;
+ root.querySelector('[data-action="reset"]').disabled=connecting||(!connected()&&!hasData()&&!session.review);
  const prev=root._lastHud;
  if(data.label!==prev?.label)root.querySelector('em').textContent=data.label;
  if(data.on!==prev?.on)root.querySelector('i').className=data.on?'on':'';
@@ -818,41 +1124,55 @@ function paintHud(root,data){
  }
  root._lastHud=data;
 }
+let journalLimit=24,summaryCache=null;
 function render(){
- const s=session, list=tracked(cfg), m=summarize(s.snapshots,cfg);
- $('status').textContent=mode==='example'?'试算示例 · 仅作演示':ended?'已结束':mode==='idle'?'待连接':mode==='file'?(playing?'录屏识别中':'录屏暂停'):'正在追踪';
+ const s=session,list=tracked(cfg),last=s.snapshots.at(-1);
+ const summaryKey=JSON.stringify([runId,s.revision,s.snapshots.length,list,cfg.price]);
+ if(summaryCache?.key!==summaryKey)summaryCache={key:summaryKey,result:summarize(s.snapshots,cfg)};
+ const m=summaryCache.result;
+ $('status').textContent=connecting?'连接中':mode==='example'?'试算示例 · 仅作演示':ended?'已结束':mode==='idle'?'待连接':!playing?(hasRun?'已暂停':'待开始'):mode==='file'?'录屏识别中':'正在追踪';
  $('dot').className=playing?'on':'';
- const result=hud(s,list,m);paintHud($('preview'),result);
- renderOverlay(result);
- $('mainReview').hidden=!s.review&&!s.snapshots.length;
- $('mainReview').querySelector('span').textContent=s.review?(s.problem==='jump'?'余额变化较大，等待核对':'未读清金额，等待核对'):'最新余额　'+fmt(s.snapshots.at(-1)?.coin);
+ const result=hud(s,list,m);paintHud($('preview'),result);renderOverlay(result);
+ $('mainReview').hidden=!s.review&&!last;
+ $('mainReview').querySelector('span').textContent=s.review?(s.problem==='jump'?'余额变化较大，等待核对':'未读清金额，等待核对'):('最近同步　'+clock(last?.time));
+ $('fixStock').disabled=!last||!list.length;
  $('count').textContent=s.snapshots.length+' 次';
  const journal=$('journal');
- const journalKey=JSON.stringify([s.snapshots.length,s.snapshots.at(-1),list,cfg.price,m.excluded,m.net,s.snapshots.map(p=>p.skip)]);
+ const journalKey=summaryKey+'-'+journalLimit;
  if(journal._key!==journalKey&&!journal.querySelector('button:active')){
- journal._key=journalKey;
- journal.innerHTML=s.snapshots.length?
- (m.span?'<div class="summary">有效时长　'+precise(m.span)+'　 ·　 金币 '+signed(m.coin)+'<br>区间净收益　'+(m.net===null?'待填写单价':signed(m.net))+(m.excluded?'　 ·　 已排除 '+m.excluded+' 段':'')+'</div>':'')+
- s.snapshots.map((p,i)=>{
-    const step=m.steps[i-1];
-    return '<div class="record '+(step?.omit?'excl':'')+'"><div><div class="num">'+precise(p.time)+'　'+fmt(p.coin)+' 金</div><p>'+list.map(k=>NAMES[k]+' '+fmt(p.totals[k])).join('　')+
-     (step?.problem?' · '+step.problem:'')+'</p></div>'+(i?step.forced?'<small>已排除</small>':'<button data-index="'+i+'">'+(step.omit?'恢复本段':'排除本段')+'</button>':'<small>起点</small>')+'</div>'
- }).reverse().join(''):
- '<div class="empty">'+icon('bag')+'<b>等待第一次打开背包</b><span>在「消耗」页停留约 1 秒，再次打开时结算。</span></div>';
+   journal._key=journalKey;
+   const first=s.snapshots[0];
+   $('balances').hidden=!first;
+   const balanceLine=(name,start,end)=>'<div><span>'+name+'</span><strong>'+fmt(start)+'</strong><strong>'+fmt(end)+'</strong></div>';
+   $('balances').innerHTML=first?'<div class="cols"><span>项目</span><span>起始数量</span><span>最后剩余</span></div>'+
+     balanceLine(icon('coin')+'金币',first.coin,last.coin)+list.map(k=>balanceLine(icon(k)+NAMES[k],first.totals[k],last.totals[k])).join(''):'';
+   journal.innerHTML=first?
+   (m.span?'<div class="summary">有效时长　'+precise(m.span)+'　 ·　 金币 '+signed(m.coin)+'<br>区间净收益　'+(m.net===null?'待填写单价':signed(m.net))+(m.excluded?'　 ·　 已排除 '+m.excluded+' 段':'')+'</div>':'')+
+   s.snapshots.slice(-journalLimit).map((p,j)=>{
+     const i=j+Math.max(0,s.snapshots.length-journalLimit);
+     const step=m.steps[i-1];
+     return '<div class="record '+(step?.omit?'excl':'')+'"><div><div class="num">'+precise(p.time)+'　'+fmt(p.coin)+' 金</div><p>'+list.map(k=>NAMES[k]+' '+fmt(p.totals[k])).join('　')+
+       (step?.problem?' · '+step.problem:'')+(p.adjusted?' · 已核对':'')+'</p></div>'+(i?step.forced?'<small>已排除</small>':'<button data-index="'+i+'">'+(step.omit?'计入本段':'排除本段')+'</button>':'<small>起点</small>')+'</div>'
+   }).reverse().join('')+(s.snapshots.length>journalLimit?'<button class="small moreBag" data-older="true">查看更早的开包记录</button>':''):
+   '<div class="empty">'+icon('bag')+'<b>等待第一次打开背包</b><span>开始后，在「消耗」页停留 1～2 秒。</span><span>首次读数作为起点，再次打开时结算。</span></div>';
  }
- $('start').textContent=['live','file'].includes(mode)&&!ended?'停止追踪':'共享游戏窗口';
+ $('start').textContent=connected()?(hasData()?'结束并保存':mode==='live'?'停止共享':'结束录屏'):'共享游戏窗口';
+ $('start').disabled=connecting;$('importBtn').disabled=connecting;
+ $('labelLast').hidden=!(ended&&hasData());
+ $('saveRun').disabled=!hasData();
+ $('saveRun').textContent=runId&&records.some(r=>r.id===runId)?'编辑本次':'保存本次';
  $('player').hidden=mode!=='file'||ended;
- $('play').textContent=playing?'暂停':'继续';
- $('playTime').textContent=clock(s.now)+' / '+clock(vid.duration);
+ $('playTime').textContent=clock(vid.currentTime)+' / '+clock(vid.duration);
  if(['live','file'].includes(mode)){
-   let desc= {closed:'等待打开消耗页',ok:'已检测到消耗页',tab:'请回到消耗页原滚动位置',coin:'金币未读清，请检查范围'}[s.reason]||'请检查'+NAMES[s.reason]+'的位置或遮挡';
-   $('hint').textContent=(ended?'本次追踪已结束':desc)+' · '+(s.xp.length?'经验 '+fmt(s.xp.at(-1).value):'等待识别经验');
+   const desc= {closed:'等待打开消耗页',ok:'已检测到消耗页',tab:'请回到消耗页原滚动位置',coin:'金币未读清，请检查范围'}[s.reason]||'请检查'+NAMES[s.reason]+'的位置或遮挡';
+   $('hint').textContent=(ended?'本次追踪已结束':!playing?(hasRun?'已暂停，可设置或框选，点「开始」继续':'已连接，可先框选，再点「开始」'):s.bagBreak?'请重新开包，已排除的区间可手动计入':desc)+' · '+(s.xp.length?'经验 '+fmt(s.xp.at(-1).value):'等待识别经验');
  }else $('hint').textContent=mode==='example'?'使用两次模拟开包的读数，可填入单价试算。':'画面只在本机识别 · 建议使用 Chrome 或 Edge';
+ if(ended&&runId&&records.some(r=>r.id===runId))syncFinished();
 }
-$('journal').onclick=e=>{const i=e.target.dataset.index;if(!i)return;
- session.snapshots[i].skip=!summarize(session.snapshots,cfg).steps[i-1].omit;render()};
+$('journal').onclick=e=>{if(e.target.dataset.older){journalLimit+=24;render();return}const i=e.target.dataset.index;if(!i||!session.snapshots[i])return;
+ session.snapshots[i].skip=!summarize(session.snapshots,cfg).steps[i-1].omit;session.revision++;render()};
 function example(){
- if(!canReplace())return;shutdown();mode='example';ended=false;resetSession();
+ if(!canReplace())return;if(connected())finishRun();else releaseMedia();mode='example';ended=false;clearRun();newRunIdentity();
  for(const [t,value,pct,coin,pie] of [[0,40000000,40,1000000,9000],[600,41500000,41.5,1200000,8920]]){
     const totals={pie,hp:t===0?500:470,mp:t===0?500:480};
     session.snapshots.push({time:t,coin,totals});
@@ -862,94 +1182,310 @@ function example(){
 }
 $('demo').onclick=example;
 $('guideBtn').onclick=$('formula').onclick=()=>$('guide').showModal();
-function canReplace(){return mode==='example'||(!session.snapshots.length&&!session.xp.length)||confirm('开始新记录会清空本次统计，继续吗？')}
-function clearLedger(){
- const fresh=createSession();
- session={...fresh,xp:session.xp,xpCandidate:session.xpCandidate,now:session.now,pos:session.pos};
- cropForReview=null;
-}
-function shutdown(){
- stopTimer();playing=false;
- if(stream){for(const tr of stream.getTracks())tr.stop();stream=null}
- vid.pause();vid.srcObject=null;vid.removeAttribute('src');vid.load();
- if(sourceURL){URL.revokeObjectURL(sourceURL);sourceURL=''}
- ended=true;render();
+
+// Keep only the pixels needed by the numeric readers. Sub-images use
+// normalized 1920px coordinates so captures and the editor agree exactly.
+const tiles=new Map();
+let nextBagSearch=0,nextBagRead=0,nextXpRead=0,mediaOrigin=0,activeOrigin=0;
+let connecting=false,hasRun=false,pausedAt=null,runId='',runDate=0,beat=null;
+const connected=()=>!ended&&(mode==='live'||mode==='file');
+const readyFrame=()=>connected()&&vid.readyState>=2;
+const hasData=()=>!!(session.xp.length||session.snapshots.length);
+function mediaSize(media){
+ const sourceW=media.videoWidth||media.naturalWidth,sourceH=media.videoHeight||media.naturalHeight;
+ const height=Math.round(1920*sourceH/sourceW);
+ if(!Number.isFinite(height)||height<400||height>2500)throw new Error('请使用横向游戏画面');
+ return {width:1920,height,sx:sourceW/1920,sy:sourceH/height}
 }
 function drawFrame(media){
- const width=1920,height=Math.round(width*(media.videoHeight||media.naturalHeight)/(media.videoWidth||media.naturalWidth));
- if(!Number.isFinite(height)||height<400||height>2500)throw new Error('请使用横向游戏画面');
+ // A full image is materialized only for an explicit calibration.
+ const {width,height}=mediaSize(media);
  if(surface.height!==height||surface.width!==width){surface.width=width;surface.height=height}
- ctx.drawImage(media,0,0,width,height);return ctx.getImageData(0,0,width,height)
+ ctx.drawImage(media,0,0,width,height);
+ const img=ctx.getImageData(0,0,width,height);
+ surface.width=surface.height=1;
+ return img
 }
-let beat=null,frameRequest=null;
+function tile(name,size,x,y,w,h,step=1){
+ if(x<0||y<0||x+w>size.width||y+h>size.height||w<=0||h<=0)return null;
+ const W=Math.floor(w/step),H=Math.floor(h/step);
+ let c=tiles.get(name);
+ if(!c){
+   c=document.createElement('canvas').getContext('2d',{willReadFrequently:true,alpha:false});
+   tiles.set(name,c)
+ }
+ if(c.canvas.width!==W||c.canvas.height!==H){c.canvas.width=W;c.canvas.height=H}
+ c.imageSmoothingEnabled=step===1;
+ c.drawImage(vid,x*size.sx,y*size.sy,W*step*size.sx,H*step*size.sy,0,0,W,H);
+ return c.getImageData(0,0,W,H)
+}
+function releaseTiles(){
+ for(const c of tiles.values()){c.canvas.width=c.canvas.height=1}
+ tiles.clear();nextBagSearch=nextBagRead=nextXpRead=0;
+}
+const titleButtons=FEATURES.bag.filter(p=>p[0]>=1070);
+function titlePosition(size,origin){
+ const [dx,dy]=origin,left=706+dx,top=128+dy;
+ const markers=tile('markers',size,1058+dx,top,138,62);
+ if(!markers)return null;
+ let small=null;
+ for(const delta of [0,-23,-24,-22]){
+   if(errorAt(markers,titleButtons,-1058,dy+delta-top,62)>62)continue;
+   small||=tile('title',size,left,top,486,62);
+   if(small&&errorAt(small,FEATURES.bag,dx-left,dy+delta-top,40)<40)return [dx,dy+delta]
+ }
+ return null
+}
+function seekBag(size){
+ // Search the upper band at half scale only when the title moves. Test
+ // color candidates against the original title to reject scene objects.
+ const {width:w,height:h}=size,bandH=h-650;
+ if(bandH<20)return null;
+ const sm=tile('overview',size,340,0,w-340,bandH,2),d=sm.data,W=sm.width;
+ let tested=0;
+ for(let y=0;y<sm.height-6;y++)for(let x=54;x<W-10;x++){
+   let i=(y*W+x)*4;
+   if(d[i]>155||d[i+2]<130||d[i+2]-d[i]<67)continue;
+   i-=31*4;
+   if(d[i]<145||d[i+2]>155||d[i+1]>176)continue;
+   i-=15*4;
+   if(d[i]<163||d[i+1]<72||d[i+2]>160)continue;
+   // A warm scene may contain the same three colors. Confirm the two
+   // red buttons and the second blue edge before reading another region.
+   const p=(y*W+x)*4,b=p+6*4,r=p-16*4,below=p+W*5*4;
+   if(d[b+2]-d[b]<54||d[r]-d[r+2]<58||d[below+2]-d[below]<54)continue;
+   if(x>=165){
+     const white=p-154*4,white2=p-120*4;
+     if(d[white]<198||d[white+1]<198||d[white+2]<198||d[white2]<198||d[white2+1]<198||d[white2+2]<198)continue;
+   }
+   if(++tested>8)return null;
+   const dx=340+2*x+1-1166,dy=2*y+1-159;
+   const l=700+dx,t=145+dy;
+   const title=tile('candidate',size,l,t,500,49);
+   if(!title)continue;
+   let score=41,best;
+   for(let u=dx-5;u<=dx+5;u++)for(let v=dy-5;v<=dy+5;v++){
+     const e=errorAt(title,FEATURES.bag,u-l,v-t,score);
+     if(e<score){score=e;best=[u,v]}
+   }
+   if(best)return best;
+
+   x+=4;
+ }
+ return null;
+}
+function inventoryFrame(size,t){
+ const pos=session.pos||cfg.anchor||[0,0];
+ let rel=titlePosition(size,pos);
+ if(!rel&&(pos[0]||pos[1]))rel=titlePosition(size,[0,0]);
+ if(!rel&&t>=nextBagSearch){
+   nextBagSearch=t+(cfg.eco ? .8 : .48);
+   rel=seekBag(size);
+ }
+ if(!rel){nextBagRead=0;return {reading:{state:'closed'}}}
+ const [dx,dy]=rel;
+ if(t<nextBagRead&&session.active&&session.pos?.[0]===dx&&session.pos?.[1]===dy){
+   session.lastSeen=t;return null
+ }
+ // Enclose both the status markers and user-selected slots, even when
+ // calibration moved the rectangle a little beyond the stock boundaries.
+ const [x,y,w,h]=add(cfg.bag,dx-cfg.anchor[0],dy-cfg.anchor[1]);
+ const l=Math.max(0,Math.min(x-10,688+dx)),top=Math.max(0,Math.min(y-38,140+dy));
+ const right=Math.min(size.width,Math.max(x+w+10,1207+dx)),bottom=Math.min(size.height,Math.max(y+h+10,850+dy));
+ const img=tile('bag',size,l,top,right-l,bottom-top);
+ if(!img)return {reading:{state:'closed'}};
+ const reading=detectAt(img,cfg,[dx-l,dy-top]);
+ reading.relative=rel;
+ return {reading,img}
+}
+function quickXp(size,t){
+ const box=cfg.xpAuto?(session.xpBox||cfg.xp):cfg.xp;
+ const [x,y,w,h]=box,margin=cfg.xpAuto?50:0;
+ const small=tile('xp',size,x-margin,y-2,w+margin,h+4);
+ if(small&&(!cfg.xpAuto||errorAt(small,FEATURES.xpTag,margin-1020,2-978,36)<=36)){
+   const result=xpAt(small,[margin,2,w,h]);
+   if(result)return result;
+ }
+ if(!cfg.xpAuto||t<(session.nextXpScan||0))return null;
+ session.nextXpScan=t+(cfg.eco?2:1.1);
+ const top=Math.max(0,size.height-270);
+ const bottom=tile('bottom',size,0,top,size.width,size.height-top);
+ const found=findXp(bottom,null,true);
+ if(found){session.xpBox=add(found.box,0,top);return found.reading}
+ return null
+}
 function stopTimer(){
-  if(frameRequest!=null){vid.cancelVideoFrameCallback(frameRequest);frameRequest=null}
-  if(beat){beat.terminate();beat=null}
-  clearInterval(timer);timer=null
+ if(beat){beat.terminate();beat=null}
+ clearInterval(timer);timer=null
 }
 function startTimer(){
-  stopTimer();
-  // Use presented frames for brief openings, plus a heartbeat when hidden.
-  if(vid.requestVideoFrameCallback){
-    const arrived=()=>{frameRequest=vid.requestVideoFrameCallback(arrived);tick()};
-    frameRequest=vid.requestVideoFrameCallback(arrived);
-  }
-  // A background tab may throttle window timers. Use a worker heartbeat
-  // with a single outstanding tick, and a visible fallback for unsupported browsers.
-  try{
-    const code='let waiting=false; onmessage=()=>{waiting=false}; setInterval(()=>{if(!waiting){waiting=true;postMessage(1)}},105)';
-    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
-    beat=new Worker(url); URL.revokeObjectURL(url);
-    beat.onmessage=()=>{try{tick()}finally{beat?.postMessage(1)}};
-    beat.onerror=()=>{stopTimer();timer=setInterval(tick,105)}
-  }catch{timer=setInterval(tick,105)}
-}
-function tick(){
- if(!playing||vid.readyState<2||vid.paused)return;
- const t=mode==='file'?vid.currentTime:(performance.now()-started)/1000;
- if(t-session.now<.07&&session.now)return;
- let img;
- try{img=drawFrame(vid)}catch(e){shutdown();note('无法取得可识别的游戏画面。'+e.message);return}
- liveFrame=img;
- const r=detect(img,cfg,session.pos,true);
- if(r.relative)latestBag=img;
- const changed=sampleBag(session,r,t);
- if(changed&&r.box)captureCoin(img,r.box);
- // The ledger samples EXP at most once per 400 ms. Leave inventory
- // recognition responsive without repeating EXP OCR in between.
- if(!session.xp.length||t-session.xp.at(-1).time>=.4)sampleExp(session,readXp(img,cfg,session,t),t);
- if(changed||t-lastRender>.4){lastRender=t;render()}
-}
-async function begin(file){
- if(!canReplace())return;
- let capture;
+ stopTimer();
+ const ms=cfg.eco?220:125;
+ // One bounded heartbeat replaces per-frame callbacks and a second timer.
+ // It cannot queue an unbounded backlog when the game saturates the CPU.
  try{
-    if(!file){
-      if(!navigator.mediaDevices?.getDisplayMedia)throw new Error('当前浏览器不支持窗口共享，请用桌面 Chrome 或 Edge 打开。');
-      const media=pip?.document.hasFocus()?pip.navigator.mediaDevices:navigator.mediaDevices;
-      capture=await media.getDisplayMedia({video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:24,max:30},displaySurface:'window'},audio:false});
-      const track=capture.getVideoTracks()[0];if('contentHint' in track)track.contentHint='detail';
-    }
-    shutdown();refPic=null;latestBag=liveFrame=null;mode=file?'file':'live';ended=false;
-    resetSession();
-    if(file){sourceURL=URL.createObjectURL(file);vid.src=sourceURL}
-    else {stream=capture;vid.srcObject=stream;stream.getVideoTracks()[0].onended=()=>{if(stream===capture)shutdown()}}
-    await vid.play();started=performance.now();playing=true;startTimer();render();
- }catch(e){if(capture)capture.getTracks().forEach(t=>t.stop());
-    if(e.name!=='NotAllowedError'){shutdown();note('无法读取画面。'+e.message)}else note('未获得窗口共享权限，可以重新选择游戏窗口。')}
+   const code='let waiting=false; onmessage=()=>{waiting=false}; setInterval(()=>{if(!waiting){waiting=true;postMessage(1)}},'+ms+')';
+   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+   try{beat=new Worker(url)}finally{URL.revokeObjectURL(url)}
+   const worker=beat;
+   worker.onmessage=()=>{if(worker!==beat)return;try{tick()}finally{if(beat===worker)worker.postMessage(1)}};
+   worker.onerror=()=>{if(beat!==worker)return;stopTimer();if(playing)timer=setInterval(tick,ms)}
+ }catch{timer=setInterval(tick,ms)}
 }
-vid.addEventListener('ended',()=>{if(mode==='file')shutdown()});
-$('start').onclick=()=>{if(['live','file'].includes(mode)&&!ended)shutdown();else begin()};
-$('play').onclick=async()=>{if(vid.paused){await vid.play();playing=true}else{vid.pause();playing=false}render()};
+function sourceSeconds(){return mode==='file'?vid.currentTime:performance.now()/1000}
+function activeSeconds(){return playing?Math.max(session.now,activeOrigin+sourceSeconds()-mediaOrigin):session.now}
+function tick(final=false){
+ if(!playing||vid.readyState<2||vid.seeking||vid.paused&&!final)return;
+ const t=activeSeconds();
+ if(t-session.now<.06&&session.now&&!final)return;
+ let changed=false;
+ try{
+   const size=mediaSize(vid);
+   session.now=t;
+   const result=inventoryFrame(size,t);
+   if(result){
+     const {reading:r,img}=result;
+     changed=sampleBag(session,r,t);
+     if(changed&&img&&r.box)captureProof(img,r);
+     if(session.active&&r.state==='ok'&&session.snapshots.at(-1)?.key===session.candidate?.key){
+       nextBagRead=t+(cfg.eco ? .55 : .32)
+     }else nextBagRead=0;
+   }
+   if(t>=nextXpRead||final){
+     const xp=quickXp(size,t);
+     sampleExp(session,xp,t);
+     nextXpRead=t+(session.xp.at(-1)?.time===t ? .39 : .08);
+   }
+ }catch(e){finishRun(false);note('画面读取中断。'+e.message);return}
+ if(changed||t-lastRender>=(cfg.eco ? .75 : .42)||final){lastRender=t;render();checkpoint()}
+}
+
+function tuneCapture(){
+ const tr=stream?.getVideoTracks()[0];
+ if(!tr?.applyConstraints)return;
+ const limit=!playing?2:cfg.eco?6:12;
+ tr.applyConstraints({width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:limit,max:limit}}).catch(()=>{});
+}
+function setEco(e){
+ cfg.eco=e.target.checked;save();syncDisplay();
+ tuneCapture();if(playing)startTimer();
+ render();
+}
+function releaseMedia(){
+ stopTimer();playing=false;
+ if(stream){for(const tr of stream.getTracks()){tr.onended=null;tr.stop()}stream=null}
+ vid.pause();vid.srcObject=null;vid.removeAttribute('src');vid.load();
+ if(sourceURL){URL.revokeObjectURL(sourceURL);sourceURL=''}
+ releaseTiles();refPic=null;
+}
+function clearRun(){
+ clearCheckpoint(runId);journalLimit=24;
+ hasRun=false;runId='';runDate=0;pausedAt=null;
+ session=createSession();activeOrigin=mediaOrigin=lastRender=0;
+ clearProof();releaseTiles();note();
+}
+function clearLedger(){
+ const s=session;
+ session={...createSession(),xp:s.xp,xpCandidate:s.xpCandidate,now:s.now,pos:s.pos,xpBox:s.xpBox,xpBreak:s.xpBreak};
+ clearProof();nextBagRead=nextBagSearch=0;
+}
+function pauseRun(){
+ if(!playing)return;
+ session.now=activeSeconds();pausedAt=sourceSeconds();
+ playing=false;stopTimer();releaseTiles();
+ if(mode==='file')vid.pause();
+ tuneCapture();render();checkpoint(true)
+}
+async function playRun(){
+ if(playing||connecting)return;
+ if(!connected()){await begin(null,true);return}
+ const resuming=hasRun;
+ try{
+   if(vid.paused)await vid.play();
+   if(!connected())return;
+   if(resuming&&(mode==='live'||Math.abs(sourceSeconds()-pausedAt)>.5))resumeBoundary(session);
+   if(!resuming)newRunIdentity();
+   hasRun=true;playing=true;
+   mediaOrigin=mode==='file'&&!resuming?0:sourceSeconds();activeOrigin=session.now;
+   nextBagRead=nextBagSearch=nextXpRead=0;
+   session.nextXpScan=0;note();
+   tuneCapture();startTimer();tick();render()
+ }catch(e){note('无法开始追踪。'+e.message)}
+}
+function finishRun(sample=true){
+ if(!connected())return;
+ if(playing&&sample){tick(true);if(!connected())return}
+ if(playing)session.now=activeSeconds();
+ ended=true;releaseMedia();
+ if(hasData())archiveRun();
+ render()
+}
+function performReset(keep){
+ if(keep&&hasData()&&!archiveRun())return false;
+ const open=connected();
+ if(open&&mode==='file'){vid.pause();vid.currentTime=0}
+ stopTimer();playing=false;
+ if(!open){releaseMedia();mode='idle';ended=false}
+ clearRun();tuneCapture();render();return true
+}
+function canReplace(){
+ return mode==='example'||!connected()||!hasData()||confirm('当前追踪将结束并保存到本机，继续吗？')
+}
+function changeActivity(action,float){
+ if(action==='begin')playRun();
+ if(action==='pause')pauseRun();
+ if(action==='reset')askReset(float);
+}
+async function begin(file,immediate=!!file){
+ if(connecting||!canReplace())return;
+ let capture=null;
+ connecting=true;render();
+ try{
+   if(!file){
+     const media=pip?.document.hasFocus()?pip.navigator.mediaDevices:navigator.mediaDevices;
+     if(!media?.getDisplayMedia)throw new Error('当前浏览器不支持窗口共享，请用桌面 Chrome 或 Edge 打开。');
+     const fps=cfg.eco?6:12;
+     capture=await media.getDisplayMedia({video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:fps,max:fps},displaySurface:'window'},audio:false});
+     const track=capture.getVideoTracks()[0];if('contentHint' in track)track.contentHint='detail';
+   }
+   if(connected())finishRun();else releaseMedia();
+   clearRun();mode=file?'file':'live';ended=false;
+   if(file){sourceURL=URL.createObjectURL(file);vid.src=sourceURL}
+   else{
+     stream=capture;vid.srcObject=stream;
+     stream.getVideoTracks()[0].onended=()=>{if(stream===capture)finishRun(false)};
+   }
+   await vid.play();
+   connecting=false;
+   if(!connected())return;
+   if(immediate)await playRun();
+   else{tuneCapture();render()}
+ }catch(e){
+   if(capture)capture.getTracks().forEach(t=>t.stop());
+   if(e.name!=='NotAllowedError'){
+     if((capture&&stream===capture)||(file&&mode==='file')){releaseMedia();ended=true}
+     note('无法读取画面。'+e.message)
+   }else note('未获得共享权限，可以重新选择游戏窗口。')
+ }finally{connecting=false;render()}
+}
+vid.addEventListener('ended',()=>{if(mode==='file'&&playing)finishRun()});
+vid.addEventListener('loadeddata',()=>{if(connected())render()});
+vid.addEventListener('seeked',()=>{if(connected()&&!playing)render()});
+$('start').onclick=()=>{if(connected())finishRun();else begin(null,false)};
 $('clip').onchange=e=>{const f=e.target.files[0];if(f)begin(f);e.target.value=''};
 $('importBtn').onclick=()=>$('clip').click();
-$('fresh').onclick=()=>{if(!canReplace())return;shutdown();mode='idle';ended=false;latestBag=liveFrame=null;resetSession()};
-$('reset').onclick=()=>{if(!confirm('恢复截图预设范围并重置背包记录？保留单价和勾选项。'))return;
- cfg={...defaults(),enabled:cfg.enabled,price:cfg.price,opacity:cfg.opacity,softBg:cfg.softBg,showRate:cfg.showRate};clearLedger();settings();save();render()};
+$('eco').onchange=setEco;
+$('fresh').onclick=()=>askReset(false);
+$('reset').onclick=()=>{
+ if(!confirm('恢复预设范围并重置本次背包记录？保留经验、显示设置和单价。'))return;
+ const {enabled,price,opacity,softBg,showRate,visible,eco}=cfg;
+ cfg={...defaults(),enabled,price,opacity,softBg,showRate,visible,eco};
+ clearLedger();settings();save();render()
+};
 
 // The overlay owns a stable settings panel. Only the dashboard is replaced on ticks.
-let overlay=null,cropForReview=null,reviewTarget=null;
-const panel=$('editor'),balance=$('balance');
+let overlay=null,reviewTarget=null;
+const panel=$('editor'),balance=$('balance'),stock=$('stock'),restart=$('restart');
 const inFloat=el=>!!pip&&el.ownerDocument===pip.document;
 function resizeFloat(w,h){
  if(!pip||pip.closed)return;
@@ -962,14 +1498,14 @@ function sizeEditor(zoom){
 function compact(){
  if(!overlay)return;
  overlay.controls.hidden=true;overlay.readout.hidden=false;paintHud(overlay.readout,hud());
- resizeFloat(326,Math.max(318,$('preview').offsetHeight+8));
+ resizeFloat(326,Math.max(180,$('preview').offsetHeight+8));
  updateBackdrop();
 }
 function moveDialog(el,toFloat){
  if(el.open)el.close();
  if(toFloat&&pip){
    pip.document.body.append(el);
-   if(el!==panel)resizeFloat(370,355);
+   if(el!==panel)resizeFloat(380,el===restart?260:el===stock?Math.min(540,260+92*tracked(cfg).length):360);
  }else document.body.append(el);
 }
 function closeDialog(el){
@@ -978,18 +1514,19 @@ function closeDialog(el){
  if(el.ownerDocument!==document)document.body.append(el);
  if(floating)compact();
 }
-for(const el of [panel,balance])el.addEventListener('cancel',e=>{e.preventDefault();closeDialog(el)});
+for(const el of [panel,balance,stock,restart])el.addEventListener('cancel',e=>{e.preventDefault();closeDialog(el)});
 function syncDisplay(){
  const ratio=Math.max(25,Math.min(100,Number(cfg.opacity)||92));
  const alpha=ratio/100;
  document.documentElement.style.setProperty('--shade',alpha);
- $('opacity').value=ratio;$('opacityValue').textContent=ratio+'%';$('showRate').checked=cfg.showRate;$('softBg').checked=cfg.softBg;
+ $('opacity').value=ratio;$('opacityValue').textContent=ratio+'%';$('eco').checked=cfg.eco;syncChoices($('displayGrid'));
+ $('displayCount').textContent=Object.keys(DISPLAY).filter(visible).length+' / '+Object.keys(DISPLAY).length;$('softBg').checked=cfg.softBg;
  if(!overlay)return;
  const d=overlay.doc;
  d.documentElement.style.setProperty('--shade',alpha);
  d.getElementById('floatShade').value=ratio;
  d.getElementById('shadeValue').textContent=ratio+'%';
- d.getElementById('floatRate').checked=cfg.showRate;
+ d.getElementById('floatEco').checked=cfg.eco;syncChoices(d.getElementById('floatGrid'));
  d.getElementById('floatSoft').checked=cfg.softBg;
  for(const k of KEYS){
    d.getElementById('f-'+k).checked=cfg.enabled[k];
@@ -1002,8 +1539,7 @@ function syncDisplay(){
 function adjustShade(e){
  cfg.opacity=+e.target.value;syncDisplay();save()
 }
-function setRate(e){cfg.showRate=e.target.checked;syncDisplay();render();save()}
-$('opacity').oninput=adjustShade;$('showRate').onchange=setRate;
+$('opacity').oninput=adjustShade;
 
 function setSoft(e){cfg.softBg=e.target.checked;syncDisplay();save()}
 $('softBg').onchange=setSoft;
@@ -1014,8 +1550,8 @@ function updateBackdrop(){
  const single=!ended&&mode==='live'&&track?.getSettings().displaySurface==='window';
  // Default to a stable tint. A browser PiP window has no transparent desktop
  // surface. Never loop a monitor capture (it may include this same window).
- const active=single&&cfg.softBg&&cfg.opacity<100;
- const info=!cfg.softBg?'静态底色 · 不重播游戏画面':cfg.opacity===100?'调低不透明度可查看柔化背景':!single?'仅共享单个游戏窗口时可用，当前为静态底色':'柔化背景来自共享画面，可能有轻微延迟';
+ const active=single&&cfg.softBg&&cfg.opacity<100&&playing;
+ const info=!playing&&cfg.softBg?'暂停和准备期间使用静态底色':!cfg.softBg?'静态底色 · 不重播游戏画面':cfg.opacity===100?'调低不透明度可查看柔化背景':!single?'仅共享单个游戏窗口时可用，当前为静态底色':'柔化背景来自共享画面，可能有轻微延迟';
  const label=doc.getElementById('backInfo');
  if(label.textContent!==info)label.textContent=info;
  if(!active){
@@ -1045,42 +1581,102 @@ function renderOverlay(html){
  updateBackdrop();
  if(!overlay.readout.hidden)paintHud(overlay.readout,html);
  const d=overlay.doc;
- const ready=!!liveFrame&&!ended;
+ const ready=readyFrame();
  d.getElementById('selectLive').textContent=ready?'框选当前画面':playing?'正在等待画面…':'共享游戏窗口';
- d.getElementById('selectLive').disabled=!ready&&playing;
+ d.getElementById('selectLive').disabled=!ready&&(playing||connecting);
  d.getElementById('xpLive').disabled=!ready;
  d.getElementById('floatCheck').hidden=!session.review&&!session.snapshots.length;
  d.getElementById('floatCheck').textContent=session.review?'待核对金币 ›':'核对余额　'+fmt(session.snapshots.at(-1)?.coin)+' ›';
- d.getElementById('floatInfo').textContent=ready?(session.reason==='ok'?'背包已定位 · 可框选金币或药水':'经验可直接放大。框选金币或药水请打开消耗页。'):'先共享游戏窗口，即可在浮窗里放大经验条。';
+ d.getElementById('floatStock').hidden=!session.snapshots.length||!tracked(cfg).length;
+ d.getElementById('floatInfo').textContent=ready&&!playing?'计时已停。可框选和重新取帧，保存后仍保持暂停。':ready?(session.reason==='ok'?'背包已定位 · 可框选金币或药水':'经验可直接放大。框选金币或药水请打开消耗页。'):'先共享游戏窗口，即可在浮窗里放大经验条。';
 }
 function showPanel(){
  if(!overlay)return;
  overlay.controls.hidden=false;overlay.readout.hidden=true;
  syncDisplay();renderOverlay(hud());
- resizeFloat(358,Math.max(430,overlay.controls.scrollHeight+14));
+ fitControls();
+}
+function fitControls(){
+ if(!overlay||overlay.controls.hidden)return;
+ const bottom=overlay.controls.lastElementChild;
+ resizeFloat(372,Math.min(pip.screen.availHeight*.86,Math.max(450,bottom.offsetTop+bottom.offsetHeight+18)));
 }
 function instantFrame(){
  if(!ended&&vid.readyState>=2){
    try{return drawFrame(vid)}catch{}
  }
- return !ended?liveFrame:null;
+ return null;
 }
 function floatEdit(k='bag'){
  const img=instantFrame();
  if(img){startEdit(k,img,true);return}
- if(!playing)begin().then(()=>{if(overlay&&playing)showPanel()});
+ if(!connected())begin().then(()=>{if(overlay&&connected())showPanel()});
 }
-function captureCoin(img,r){
- const [x,y,w,h]=r, L=Math.max(0,x-45),T=Math.max(0,y-6);
- const a=Math.min(img.width-L,w+70),b=Math.min(img.height-T,h+12);
- if(a<=0||b<=0)return;
+let acceptedProof=null,pendingProof=null,stockTarget=null,stockKeys=[];
+function clearProof(){acceptedProof=pendingProof=stockTarget=reviewTarget=null;stockKeys=[]}
+function patchOf(img,[x,y,w,h],padX=0,padY=0){
+ const L=Math.max(0,x-padX),T=Math.max(0,y-padY);
+ const a=Math.min(img.width-L,x+w+padX-L),b=Math.min(img.height-T,y+h+padY-T);
+ if(a<=0||b<=0)return null;
  const patch=ctx.createImageData(a,b);
  for(let j=0;j<b;j++){
-   const ix=((T+j)*img.width+L)*4;
-   patch.data.set(img.data.subarray(ix,ix+a*4),j*a*4)
+   const i=((T+j)*img.width+L)*4;
+   patch.data.set(img.data.subarray(i,i+a*4),j*a*4)
  }
- cropForReview=patch;
+ return patch;
 }
+function captureProof(img,r){
+ const proof={coin:patchOf(img,r.box,40,6)};
+ for(const k of tracked(cfg))proof[k]=cfg[k].map(a=>patchOf(img,asAbs(a.r,r.bag),2,3)).filter(Boolean);
+ if(session.review)pendingProof=proof;else{acceptedProof=proof;pendingProof=null}
+}
+function askReset(float){
+ if(!hasData()&&!session.review){performReset(false);return}
+ moveDialog(restart,float);
+ const alreadySaved=ended&&records.some(r=>r.id===runId);
+ $('keepLine').hidden=!hasData()||alreadySaved;
+ $('keepRun').checked=hasData()&&!alreadySaved&&mode!=='example';
+ $('resetHint').textContent='清空本次时间、经验和背包读数。'+(connected()?(mode==='file'?'录屏回到开头。':'游戏共享保持连接。'):'')+'设置和已保存的记录都会保留。';
+ $('resetIssue').textContent='';
+ restart.showModal();
+}
+$('cancelReset').onclick=()=>closeDialog(restart);
+$('doReset').onclick=()=>{
+ if(performReset($('keepRun').checked))closeDialog(restart);
+ else $('resetIssue').textContent='保存失败，已保留当前数据。请检查浏览器存储空间。'
+};
+function reviewStock(float=false){
+ const point=session.snapshots.at(-1);if(!point)return;
+ stockTarget=point;stockKeys=tracked(cfg);if(!stockKeys.length)return;
+ moveDialog(stock,float);
+ $('stockContext').textContent=precise(point.time)+' · '+(session.snapshots.length===1?'目前只有起点，修改会同步更新起始数量。':'请填入最后一次开包时各药品的剩余总数。')+(session.review?' 尚有待核对的金币，本次只调整已结算记录。':'');
+ $('stockFields').innerHTML=stockKeys.map(k=>'<div class="stockLine"><label>'+icon(k)+NAMES[k]+'<input id="stock-'+k+'" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="剩余总数" value="'+(point.totals[k]??'')+'"></label><div class="samples" id="proof-'+k+'"></div></div>').join('');
+ for(const k of stockKeys){
+   for(const patch of acceptedProof?.[k]||[]){
+     const c=stock.ownerDocument.createElement('canvas');c.width=patch.width;c.height=patch.height;c.getContext('2d').putImageData(patch,0,0);
+     $('proof-'+k).append(c)
+   }
+ }
+ $('stockHint').textContent='输入各组的合计数量。确认后重算药耗、成本和净收益。';
+ stock.showModal();$('stock-'+stockKeys[0]).select()
+}
+$('fixStock').onclick=()=>reviewStock(false);
+$('closeStock').onclick=()=>closeDialog(stock);
+$('applyStock').onclick=()=>{
+ if(session.snapshots.at(-1)!==stockTarget||stockKeys.join()!==tracked(cfg).join()){
+   $('stockHint').textContent='背包读数或追踪项已变化，请重新打开核对。';return
+ }
+ const changes={};
+ for(const k of stockKeys){
+   const input=$('stock-'+k),raw=input.value.trim().replace(/[,，\s]/g,'');
+   if(!/^\d{1,8}$/.test(raw)){$('stockHint').textContent='请将'+NAMES[k]+'填为 0 至 99,999,999 的整数。';input.focus();return}
+   changes[k]=Number(raw);
+ }
+ if(!correctStock(session,changes))return;
+ const m=summarize(session.snapshots,cfg);
+ note(m.steps.at(-1)?.problem==='库存增加'?'已修正药品，剩余量高于上一笔，按补货排除此段。':'已修正最后一次药品余量，相关统计已更新。');
+ render();closeDialog(stock)
+};
 function reviewCoin(float=false){
  const point=session.review?.point||session.snapshots.at(-1);
  if(!point)return;
@@ -1088,6 +1684,7 @@ function reviewCoin(float=false){
  $('whichBalance').textContent=precise(point.time)+' · '+(session.review?'待核对，两次读数差异较大或金额未读清。':'修改最后一次记录并重新计算净收益。');
  $('coinAlert').textContent='请输入金币总额，不能填写增量。';
  $('corrected').value=point.coin??'';
+ const cropForReview=(session.review?pendingProof:acceptedProof)?.coin;
  const img=$('coinCrop');img.hidden=!cropForReview;
  if(cropForReview){img.width=cropForReview.width;img.height=cropForReview.height;img.getContext('2d').putImageData(cropForReview,0,0)}
  balance.showModal();$('corrected').select();
@@ -1095,6 +1692,7 @@ function reviewCoin(float=false){
 $('fixCoin').onclick=()=>reviewCoin(false);
 $('cancelBalance').onclick=()=>closeDialog(balance);
 $('acceptBalance').onclick=()=>{
+ const pending=!!session.review;
  const v=$('corrected').value.trim().replace(/[,，\s]/g,'');
  if((session.review?.point||session.snapshots.at(-1))!==reviewTarget){
     $('coinAlert').textContent='画面已更新，请关闭后重新核对。';return
@@ -1102,13 +1700,15 @@ $('acceptBalance').onclick=()=>{
  if(!/^\d{1,12}$/.test(v)||!correctCoin(session,Number(v))){
     $('coinAlert').textContent='请输入正确的整数金额。';return
  }
+ if(pending){acceptedProof=pendingProof;pendingProof=null}
  render();closeDialog(balance);
 };
 $('preview').onclick=e=>{
  const a=e.target.closest('[data-action]')?.dataset.action;
+ changeActivity(a,false);
  if(a==='balance')reviewCoin();
  if(a==='xp')startEdit('xp');
- if(a==='settings'){$('showRate').scrollIntoView({block:'center'});$('opacity').focus({preventScroll:true})}
+ if(a==='settings'){$('displayOptions').open=true;$('displayOptions').scrollIntoView({block:'center'});$('displayOptions').querySelector('summary').focus({preventScroll:true})}
 };
 function mountOverlay(win){
  const d=win.document;
@@ -1118,13 +1718,16 @@ function mountOverlay(win){
  '<section id="controls" hidden><div class="ctrlTop"><strong>浮窗设置</strong><button id="back">返回统计</button></div>'+
  '<div class="selectFloat"><button id="xpLive" class="liveButton">放大经验条</button><button id="selectLive" class="liveButton">框选当前画面</button></div><div id="floatInfo"></div>'+
  '<label class="shade">底色不透明度<input id="floatShade" aria-label="浮窗不透明度" type="range" min="25" max="100" step="1"><output id="shadeValue"></output></label>'+
- '<label class="check"><input id="floatSoft" type="checkbox">使用柔化游戏背景</label><div id="backInfo"></div><label class="check"><input id="floatRate" type="checkbox">显示每小时净收益</label>'+
+ '<label class="check"><input id="floatSoft" type="checkbox">使用柔化游戏背景</label><div id="backInfo"></div><label class="check"><input id="floatEco" type="checkbox">省资源模式</label><details class="visibility"><summary>浮窗显示项目</summary><div class="displayGrid" id="floatGrid"></div></details>'+
  KEYS.map(k=>'<div class="fDrug"><label class="check"><input id="f-'+k+'" type="checkbox">'+NAMES[k]+'</label><input id="unit-'+k+'" type="number" step="1" min="0" max="999999999" aria-label="'+NAMES[k]+'单价" placeholder="单价"><button data-pick="'+k+'">框选</button></div>').join('')+
- '<button id="floatCheck"></button></section>';
+ '<div class="floatVerify"><button id="floatCheck"></button><button id="floatStock">核对药品</button></div></section>';
  const id=x=>d.getElementById(x);
  overlay={doc:d,readout:id('floatReadout'),controls:id('controls'),bg:id('backdrop')};
+ displayForm(id('floatGrid'),true);
+ id('floatGrid').closest('details').ontoggle=fitControls;
  id('floatReadout').onclick=e=>{
    const a=e.target.closest('[data-action]')?.dataset.action;
+   changeActivity(a,true);
    if(a==='settings')showPanel();
    if(a==='balance')reviewCoin(true);
    if(a==='xp')floatEdit('xp');
@@ -1135,7 +1738,8 @@ function mountOverlay(win){
  id('floatCheck').onclick=()=>reviewCoin(true);
  id('back').onclick=()=>{compact();render()};
  id('floatShade').oninput=adjustShade;
- id('floatRate').onchange=setRate;
+ id('floatEco').onchange=setEco;
+ id('floatStock').onclick=()=>reviewStock(true);
  for(const k of KEYS){
    id('f-'+k).onchange=e=>{$('toggle-'+k).checked=e.target.checked;$('toggle-'+k).onchange(e);syncDisplay()};
    id('unit-'+k).oninput=e=>{$('price-'+k).value=e.target.value;$('price-'+k).oninput()};
@@ -1144,7 +1748,7 @@ function mountOverlay(win){
  win.addEventListener('resize',()=>{if(inFloat(panel))fitEditor();updateBackdrop()});
  win.addEventListener('pagehide',()=>{
    id('backdrop').srcObject=null;
-   for(const el of [panel,balance])if(el.ownerDocument===d){el.close();document.body.append(el)}
+   for(const el of [panel,balance,stock,restart])if(el.ownerDocument===d){el.close();document.body.append(el)}
    if(pip===win){pip=null;overlay=null;$('pop').textContent='↗　打开置顶浮窗'}
  });
  syncDisplay();render();
@@ -1157,6 +1761,265 @@ $('pop').onclick=async()=>{
    mountOverlay(pip);$('pop').textContent='关闭置顶浮窗';
  }catch(e){if(pip&&!pip.closed)pip.close();note('无法开启画中画。'+e.message)}
 };
+
+// One numeric snapshot per run, with optional user corrections stored apart
+// from the original measurements. No frame, MediaStream or icon is saved.
+const HISTORY_KEY='artale-tracker-history-v1';
+const historyFields={
+ ten:'每 10 分钟经验',tenNet:'每 10 分钟净收益',net:'当前净收益',total:'累计经验',growth:'成长百分比（%）',
+ hr:'每小时经验',rate:'每小时净收益',eta:'预计升级（秒）',duration:'追踪时长（秒）',span:'有效开包时长（秒）',
+ coin:'金币变化',cost:'消耗成本',startCoin:'起始金币',lastCoin:'最后金币'
+};
+const numericFields=Object.keys(historyFields);
+function newRunIdentity(){
+ runDate=Date.now();
+ runId=globalThis.crypto?.randomUUID?.()||runDate.toString(36)+'-'+Math.random().toString(36).slice(2);
+}
+const rounded=n=>Number.isFinite(n)?Math.round(n):null;
+function measureRun(s,options){
+ const m=summarize(s.snapshots,options),x=xpStats(s),a=s.snapshots[0],b=s.snapshots.at(-1);
+ const base={duration:s.now,span:m.span||null,ten:rounded(x.ten),tenNet:rounded(m.tenNet),net:m.net,
+  total:x.latest?.total??null,growth:x.growth??null,hr:rounded(x.hr),rate:rounded(m.rate),eta:x.eta>0?rounded(x.eta):null,
+  startCoin:a?.coin??null,lastCoin:b?.coin??null,coin:m.span?m.coin:null,cost:m.span?m.cost:null,
+  groups:tracked(options),excluded:m.excluded,estimateTen:!!x.estimateTen,estimateHour:!!x.estimateHour,
+  pending:!!s.review,points:s.snapshots.length};
+ for(const k of base.groups){
+    base[k+'First']=a?.totals[k]??null;base[k+'Left']=b?.totals[k]??null;
+    base[k+'Used']=m.span?m.counts[k]:null;
+    base[k+'Price']=options.price[k]===''?null:Number(options.price[k]);
+ }
+ return base
+}
+function resolveStats(base,edits={}){
+ const v={...base,...edits};
+ const has=k=>Object.hasOwn(edits,k);
+ const set=(k,n)=>{if(!has(k))v[k]=n};
+ const num=Number.isFinite;
+ // Intervals excluded for trading or restocking cannot be reconstructed
+ // by subtracting the first and last readings. Keep their measured totals.
+ if(!base.excluded&&num(v.span)&&v.span>0){
+   if((has('startCoin')||has('lastCoin'))&&num(v.startCoin)&&num(v.lastCoin))set('coin',v.lastCoin-v.startCoin);
+   for(const k of base.groups){
+     if((has(k+'First')||has(k+'Left'))&&num(v[k+'First'])&&num(v[k+'Left'])){
+        set(k+'Used',v[k+'First']>=v[k+'Left']?v[k+'First']-v[k+'Left']:null);
+     }
+   }
+ }
+ if(base.groups.some(k=>['First','Used','Left','Price'].some(f=>has(k+f)))){
+   const priced=base.groups.every(k=>num(v[k+'Used'])&&(!v[k+'Used']||num(v[k+'Price'])));
+   set('cost',priced?base.groups.reduce((n,k)=>n+v[k+'Used']*(v[k+'Price']||0),0):null)
+ }
+ if(num(v.coin)&&num(v.cost))set('net',v.coin-v.cost);
+ else if(has('coin')||has('cost')||v.cost==null)set('net',null);
+ set('rate',num(v.net)&&v.span>0?rounded(v.net*3600/v.span):null);
+ set('tenNet',num(v.net)&&v.span>0?rounded(v.net*600/v.span):null);
+ return v
+}
+function validRecord(r){
+ return !!r&&typeof r.id==='string'&&/^[a-z0-9-]+$/i.test(r.id)&&Number.isFinite(r.date)&&typeof r.map==='string'&&Array.isArray(r.base?.groups)&&r.base.groups.every(k=>KEYS.includes(k))
+}
+function readRecords(){
+ const data=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');
+ if(!Array.isArray(data)||data.some(r=>!validRecord(r)))throw new Error('invalid record');
+ return data
+}
+let records=[],storageIssue=false,historyLimit=10,editing=null,finalRevision='';
+try{records=readRecords()}catch{storageIssue=true}
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+function commitRecord(record,remove=false){
+ try{
+   const next=readRecords().filter(r=>r.id!==record.id);
+   if(!remove)next.unshift(record);
+   localStorage.setItem(HISTORY_KEY,JSON.stringify(next));
+   records=next;storageIssue=false;
+ }catch{
+   storageIssue=true;
+   $('historyNote').textContent='未能写入记录，请检查当前浏览器是否允许本地存储或仍有可用空间。';
+   note('记录尚未保存，请保留本页并检查浏览器的本地存储权限及空间。');
+   return false
+ }
+ renderHistory();
+ return true
+}
+function measuredRecord(){
+ const existing=records.find(r=>r.id===runId);
+ return {id:runId,date:runDate,map:existing?.map||'',source:mode,base:measureRun(session,cfg),edits:existing?.edits||{}}
+}
+function archiveRun(){
+ if(!hasData())return false;
+ if(!runId)newRunIdentity();
+ const record=measuredRecord();
+ if(!commitRecord(record))return false;
+ finalRevision=runId+'-'+session.revision;
+ clearCheckpoint(runId);
+ $('historyNote').textContent='本次已保存。点「编辑」可补填地图、核对数据。';
+ note(record.base.pending?'已保存确认过的读数，另有金币待核对。':'已保存到「追踪记录」，可在下方补填地图和编辑数据。');
+ return true
+}
+function syncFinished(){
+ const key=runId+'-'+session.revision;
+ if(key===finalRevision)return;
+ finalRevision=key;
+ archiveRun()
+}
+function timeLabel(t){
+ const d=new Date(t);
+ return d.getFullYear()+'/'+two(d.getMonth()+1)+'/'+two(d.getDate())+' '+two(d.getHours())+':'+two(d.getMinutes())
+}
+function renderHistory(){
+ const term=$('filterMap').value.trim().toLowerCase(),sort=$('sortRuns').value;
+ const all=records.filter(r=>(r.map||'未填写地图').toLowerCase().includes(term)).map(r=>({r,v:resolveStats(r.base,r.edits)}));
+ all.sort((a,b)=>sort==='recent'?b.r.date-a.r.date:((b.v[sort]??-Infinity)-(a.v[sort]??-Infinity))||b.r.date-a.r.date);
+ $('historyCount').textContent=records.length+' 条';
+ $('historyBar').hidden=!records.length;
+ $('exportRecords').disabled=!records.length;
+ $('moreRuns').hidden=all.length<=historyLimit;
+ $('historyNote').textContent=storageIssue?'当前浏览器的本地存储不可用，请保留此页。':'';
+ $('historyList').innerHTML=all.length?all.slice(0,historyLimit).map(({r,v})=>{
+    const estimated=v.estimateTen&&!Object.hasOwn(r.edits||{},'ten')&&v.ten!=null;
+    const hasEdits=Object.keys(r.edits||{}).length>0;
+    const estimateNet=v.tenNet!=null&&v.span>0&&v.span<600&&!Object.hasOwn(r.edits||{},'tenNet');
+    const source=r.source==='example'?'示例 · ':r.source==='file'?'录屏 · ':'';
+    return '<article class="runCard"><div class="mapBlock"><h3>'+escapeHTML(r.map||'未填写地图')+'</h3><p>'+source+timeLabel(r.date)+' · '+clock(v.duration)+(hasEdits?' · 已编辑':'')+'</p></div>'+
+       '<div class="historyXp"><span>每 10 分钟经验</span><b>'+(estimated?'≈ ':'')+fmt(v.ten)+'</b></div>'+
+       '<div class="historyNet'+(v.tenNet<0?' down':'')+'"><span>每 10 分钟净收益</span><b>'+(estimateNet?'≈ ':'')+signed(v.tenNet)+'</b></div>'+
+       '<div class="historySum"><span>当前净收益</span><b>'+signed(v.net)+'</b></div>'+
+       '<button class="small" data-run="'+r.id+'">编辑</button></article>'
+ }).join(''):'<div class="empty archiveEmpty"><b>'+(records.length?'没有符合的地图':'还没有追踪记录')+'</b><span>'+(records.length?'试试其他地图名称。':'完成追踪后，可在这里比较不同地图的经验和净收益。')+'</span></div>';
+}
+function inputRow(k,label){
+ const step=['growth','span','duration'].includes(k)?'0.01':'1';
+ const min=['growth','coin','net','total','tenNet','rate','hr','ten'].includes(k)?'-9999999999999':k==='span'?'0.01':'0';
+ return '<label>'+label+'<input type="number" id="stat-'+k+'" data-stat="'+k+'" step="'+step+'" min="'+min+'" max="9999999999999" placeholder="—"></label>';
+}
+function editRun(id,fromCurrent=false){
+ let r=records.find(q=>q.id===id);
+ if(fromCurrent&&hasData()){
+   if(!runId)newRunIdentity();
+   r=ended&&r?r:measuredRecord()
+ }
+ if(!r)return;
+ editing=structuredClone(r);editing.edits||={};
+ const b=r.base;
+ $('runTitle').textContent=records.some(q=>q.id===r.id)?'编辑追踪记录':'保存本次追踪';
+ $('removeRun').hidden=!records.some(q=>q.id===r.id);
+ $('mapName').value=r.map;
+ $('knownMaps').innerHTML=Array.from(new Set(records.map(q=>q.map).filter(Boolean))).slice(0,100).map(v=>'<option value="'+escapeHTML(v)+'"></option>').join('');
+ $('runContext').textContent=timeLabel(r.date)+' · '+clock(b.duration)+' · '+b.points+' 次开包'+(b.excluded?' · 排除 '+b.excluded+' 段，消耗以有效区间为准':'')+(b.pending?' · 有未核对的金币':'')+(b.estimateTen?' · 经验不足 10 分钟，已折算':'');
+ $('runLead').innerHTML=numericFields.slice(0,2).map(k=>inputRow(k,historyFields[k])).join('');
+ $('runStats').innerHTML=numericFields.slice(2).map(k=>inputRow(k,historyFields[k])).join('');
+ $('runDrugs').innerHTML=b.groups.map(k=>'<fieldset><legend>'+NAMES[k]+'</legend>'+['First','Left','Used','Price'].map((f,i)=>inputRow(k+f,['起始','剩余','已用','单价'][i])).join('')+'</fieldset>').join('');
+ $('runError').textContent='';fillStats();
+ $('runEditor').showModal();$('runEditor').scrollTop=0;$('mapName').focus()
+}
+function fillStats(except=null){
+ const {base,edits}=editing,v=resolveStats(base,edits);
+ for(const input of $('runForm').querySelectorAll('[data-stat]')){
+   const k=input.dataset.stat,n=v[k];
+   input.classList.toggle('modified',Object.hasOwn(edits,k));
+   if(input!==except)input.value=Number.isFinite(n)?Number(n.toFixed(2)):''
+ }
+}
+$('runForm').oninput=e=>{
+ const k=e.target.dataset.stat;if(!k||!editing)return;
+ if(e.target.value==='')delete editing.edits[k];
+ else if(!e.target.validity.valid)return;
+ else editing.edits[k]=Number(e.target.value);
+ fillStats(e.target)
+};
+$('runForm').addEventListener('focusout',e=>{
+ if(editing&&e.target.dataset.stat&&e.target.value===''&&!e.target.validity.badInput)fillStats()
+});
+$('runForm').onsubmit=e=>{
+ e.preventDefault();if(!editing)return;
+ editing.map=$('mapName').value.trim();
+ const old=records.find(r=>r.id===editing.id);
+ if(ended&&old&&runId===editing.id)editing.base=old.base;
+ const v=resolveStats(editing.base,editing.edits);
+ if(Number.isFinite(v.span)&&v.span>v.duration+.01){
+   $('runError').textContent='有效开包时长不能超过追踪时长，请核对这两个数字。';return
+ }
+ if(['cost','rate','tenNet','net'].some(k=>v[k]!=null&&!Number.isSafeInteger(v[k]))){
+   $('runError').textContent='数字超出可精确计算的范围，请检查数量和单价。';return
+ }
+ if(!commitRecord(editing)){$('runError').textContent='保存失败，请检查浏览器存储权限或空间。';return}
+ $('runEditor').close();editing=null;
+ $('historyNote').textContent='追踪记录已保存。编辑内容仅用于历史对比。';render()
+};
+$('cancelRun').onclick=()=>$('runEditor').close();
+$('restoreRun').onclick=()=>{editing.edits={};fillStats();$('runError').textContent='已恢复本次原始读数，保存后生效。'};
+$('removeRun').onclick=()=>{
+ if(!editing||!confirm('确认删除这条追踪记录？删除后无法恢复。'))return;
+ if(commitRecord(editing,true)){$('runEditor').close();editing=null;render()}
+};
+$('labelLast').onclick=$('saveRun').onclick=()=>editRun(runId,true);
+$('historyList').onclick=e=>{const id=e.target.closest('[data-run]')?.dataset.run;if(id)editRun(id)};
+$('moreRuns').onclick=()=>{historyLimit+=10;renderHistory()};
+$('filterMap').oninput=$('sortRuns').onchange=()=>{historyLimit=10;renderHistory()};
+window.addEventListener('storage',e=>{
+ if(e.key===HISTORY_KEY||e.key===null){try{records=readRecords();renderHistory()}catch{storageIssue=true}}
+});
+function csvCell(x){
+ if(x==null)return '';
+ if(typeof x==='number')return String(Number(x.toFixed(2)));
+ const raw=String(x);
+ return '"'+(/^\s*[=+@-]/.test(raw)?"'":'')+raw.replaceAll('"','""')+'"';
+}
+$('exportRecords').onclick=()=>{
+ if(!records.length)return;
+ const fields={...historyFields};
+ for(const k of KEYS)for(const [key,label] of Object.entries({First:'起始',Left:'剩余',Used:'已用',Price:'单价'}))fields[k+key]=NAMES[k]+label;
+ const lines=[['开始时间','地图','来源',...Object.values(fields),'开包次数','排除区间数','已编辑','经验为短时折算','收益为短时折算']];
+ for(const r of records){
+   const v=resolveStats(r.base,r.edits);
+   lines.push([timeLabel(r.date),r.map,({live:'共享游戏',file:'录屏',example:'示例'})[r.source],...Object.keys(fields).map(k=>v[k]),v.points,v.excluded,Object.keys(r.edits||{}).length?'是':'否',v.estimateTen?'是':'否',v.span>0&&v.span<600?'是':'否'])
+ }
+ const blob=new Blob(['\ufeff'+lines.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Artale-追踪记录.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+
+// Only a numeric summary in this tab survives an accidental reload. Use
+// the existing sampling loop, with no extra timer or periodic image work.
+const CHECKPOINT='artale-tracker-tab-summary-v1';
+let nextCheckpoint=0,recovery=null;
+function checkpoint(force=false){
+ if(!connected()||!hasRun||!runId||!hasData()||(!force&&session.now<nextCheckpoint))return;
+ nextCheckpoint=session.now+30;
+ try{sessionStorage.setItem(CHECKPOINT,JSON.stringify(measuredRecord()))}catch{}
+}
+function clearCheckpoint(id){
+ nextCheckpoint=0;
+ try{
+   const entry=JSON.parse(sessionStorage.getItem(CHECKPOINT)||'null');
+   if(entry?.id===id)sessionStorage.removeItem(CHECKPOINT)
+ }catch{}
+}
+function initRecovery(){
+ try{
+   const entry=JSON.parse(sessionStorage.getItem(CHECKPOINT)||'null');
+   if(!validRecord(entry))return;
+   recovery=entry;
+   $('draftNotice').hidden=false;
+   $('draftNotice').querySelector('span').textContent='发现上次未结束的追踪 · '+timeLabel(entry.date)+' · '+clock(entry.base.duration);
+ }catch{}
+}
+function discardRecovery(){
+ if(!recovery)return;
+ clearCheckpoint(recovery.id);recovery=null;$('draftNotice').hidden=true;
+}
+$('dropDraft').onclick=discardRecovery;
+$('recoverDraft').onclick=()=>{
+ if(!recovery)return;
+ const old=records.find(r=>r.id===recovery.id);
+ if(old){recovery.map=old.map;recovery.edits=old.edits}
+ if(commitRecord(recovery)){
+   discardRecovery();
+   $('historyNote').textContent='已保存上次暂存的统计。点「编辑」可补填地图。'
+ }
+};
+window.addEventListener('pagehide',()=>checkpoint(true));
+initRecovery();
 
 const canvas=$('canvas'),paint=canvas.getContext('2d');
 const xpPatch=document.createElement('canvas'),pixels=xpPatch.getContext('2d');
@@ -1196,7 +2059,7 @@ function freezeImage(img){
 }
 function startEdit(k,picture,float=false){
  want=k;
- const img=picture||instantFrame()||(k==='xp'?liveFrame:latestBag)||refPic||liveFrame;
+ const img=picture||instantFrame()||refPic;
  if(!img){
    note(k==='xp'?'请共享游戏窗口，或选择一张能看清经验数字的原图。':'请共享游戏窗口并打开背包，或选择一张「消耗」页截图。');
    pickImage();return;
@@ -1225,7 +2088,7 @@ function fitEditor(){
  if(frozen&&panel.open&&focusItem==='xp'&&lens&&!pointer)redraw()
 }
 window.addEventListener('resize',()=>{if(!inFloat(panel))fitEditor()});
-panel.addEventListener('close',()=>{if(!panel.open){editObserver?.disconnect();pointer=null;frozen=null;historyEd=[]}});
+panel.addEventListener('close',()=>{if(!panel.open){editObserver?.disconnect();pointer=null;frozen=null;historyEd=[];canvas.width=canvas.height=xpPatch.width=xpPatch.height=1}});
 function remember(){historyEd.push(structuredClone(draft));if(historyEd.length>50)historyEd.shift()}
 function centerXP(box=draft.xp){
  const [x,y,w,h]=box;
@@ -1347,7 +2210,7 @@ function redraw(){
  '每组单独拖一个框，紧贴左边第一位数字，向右留够四位，避开下一格。点击「清空本项」可重新框选。';
  $('undo').disabled=!historyEd.length;$('clearBox').hidden=xp;
  $('clearBox').disabled=!KEYS.includes(focusItem)&&focusItem!=='coin';
- $('retake').disabled=!liveFrame||ended;
+ $('retake').disabled=!readyFrame();
  view=currentView();
  if(mag&&draft.xp[2]>view[2])$('instructions').textContent='当前只显示局部。点击「放大经验条」恢复完整视图，或按住空格拖动画面。';
  canvas.style.width=mag?(view[2]*zoom)+'px':'';
@@ -1500,20 +2363,22 @@ function applyRanges(confirmed=false){
    }
    const changed=KEYS.some(k=>!same(draft[k].map(a=>asAbs(a.r,draft.bag)),originalBag[k].map(a=>asAbs(a.r,originalBag.bag))));
    if(changed&&session.snapshots.length&&!confirmed){$('confirmReset').hidden=false;return}
-   if(changed)clearLedger();
-   else {session.candidate=null;session.review=null;session.problem=''}
+   if(changed&&session.snapshots.length){
+     session.bagBreak='roi';session.active=false;session.manualLock=false;
+   }
+   session.candidate=null;session.review=null;session.problem='';
    cfg={...cfg,bag:draft.bag,coin:draft.coin,tab:draft.tab,anchor:draft.anchor,enabled:draft.enabled,hp:draft.hp,mp:draft.mp,pie:draft.pie};
  }
  if(xpChanged){
    cfg.xp=draft.xp;cfg.xpAuto=draft.xpAuto;
    session.xpCandidate=null;session.xpBox=cfg.xp;session.nextXpScan=0;
  }
- if(xpChanged||bagChanged){save();settings();note();render()}
+ if(xpChanged||bagChanged){nextXpRead=nextBagRead=nextBagSearch=0;session.nextXpScan=0;save();settings();note(session.bagBreak==='roi'?'已保留起始数量和已有记录。下次开包将按新范围建立起点，确认是同一组药品后可手动计入本段。':'');render()}
  closeDialog(panel);
 }
 $('apply').onclick=()=>applyRanges();
 $('acceptReset').onclick=()=>applyRanges(true);
-settings();render();
+settings();renderHistory();render();
 
 </script>
 </body></html>
